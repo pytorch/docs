@@ -1,6 +1,6 @@
 # ScalingAlgorithm
 
-*class*torch.nn.functional.ScalingAlgorithm(*value*, *names=None*, ***, *module=None*, *qualname=None*, *type=None*, *start=1*, *boundary=None*)[[source]](https://github.com/pytorch/pytorch/blob/83e3e8add0ddb03f2c26481b528c463acdc7fb00/torch/nn/functional.py#L42)
+*class*torch.nn.functional.ScalingAlgorithm(*value*, *names=None*, ***, *module=None*, *qualname=None*, *type=None*, *start=1*, *boundary=None*)[[source]](https://github.com/pytorch/pytorch/blob/e4ca36bf64a12d54ffd0f5e18753f6530355840f/torch/nn/functional.py#L42)
 
 Algorithm used to compute and encode block scales for [`quantize_tensor()`](torch.nn.functional.quantize_tensor.html#torch.nn.functional.quantize_tensor).
 

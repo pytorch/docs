@@ -1,0 +1,6 @@
+﻿torch.Tensor.clamp\_max
+=======================
+
+.. currentmodule:: torch
+
+.. automethod:: Tensor.clamp_max

@@ -1,6 +1,6 @@
 # torch.get_device_module
 
-torch.get_device_module(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/83e3e8add0ddb03f2c26481b528c463acdc7fb00/torch/__init__.py#L3475)
+torch.get_device_module(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/e4ca36bf64a12d54ffd0f5e18753f6530355840f/torch/__init__.py#L3495)
 
 Returns the module associated with a given device(e.g., torch.device('cuda'), "mtia:0", "xpu", ...).
 If no device is given, return the module for the current accelerator or CPU if none is present.

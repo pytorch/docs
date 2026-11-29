@@ -1,6 +1,6 @@
 # torch.fx.experimental.proxy_tensor.is_sym_node
 
-torch.fx.experimental.proxy_tensor.is_sym_node(*node*)[[source]](https://github.com/pytorch/pytorch/blob/83e3e8add0ddb03f2c26481b528c463acdc7fb00/torch/fx/experimental/proxy_tensor.py#L212)
+torch.fx.experimental.proxy_tensor.is_sym_node(*node*)[[source]](https://github.com/pytorch/pytorch/blob/e4ca36bf64a12d54ffd0f5e18753f6530355840f/torch/fx/experimental/proxy_tensor.py#L212)
 
 Return type:
 

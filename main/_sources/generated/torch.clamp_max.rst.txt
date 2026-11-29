@@ -1,0 +1,6 @@
+﻿torch.clamp\_max
+================
+
+.. currentmodule:: torch
+
+.. autofunction:: clamp_max

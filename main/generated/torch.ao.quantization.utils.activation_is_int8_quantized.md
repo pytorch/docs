@@ -1,6 +1,6 @@
 # activation_is_int8_quantized
 
-*class*torch.ao.quantization.utils.activation_is_int8_quantized(*qconfig*)[[source]](https://github.com/pytorch/pytorch/blob/83e3e8add0ddb03f2c26481b528c463acdc7fb00/torch/ao/quantization/utils.py#L307)
+*class*torch.ao.quantization.utils.activation_is_int8_quantized(*qconfig*)[[source]](https://github.com/pytorch/pytorch/blob/e4ca36bf64a12d54ffd0f5e18753f6530355840f/torch/ao/quantization/utils.py#L307)
 
 Given a qconfig, decide if the activation needs to be
 quantized to int8 or not, this includes quantizing to quint8, qint8

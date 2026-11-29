@@ -1,5 +1,5 @@
 # Stream
 
-*class*torch.cpu.Stream(*priority=-1*)[[source]](https://github.com/pytorch/pytorch/blob/83e3e8add0ddb03f2c26481b528c463acdc7fb00/torch/cpu/__init__.py#L136)
+*class*torch.cpu.Stream(*priority=-1*)[[source]](https://github.com/pytorch/pytorch/blob/e4ca36bf64a12d54ffd0f5e18753f6530355840f/torch/cpu/__init__.py#L136)
 
 N.B. This class only exists to facilitate device-agnostic code
