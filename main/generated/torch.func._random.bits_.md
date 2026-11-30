@@ -1,6 +1,6 @@
 # torch.func._random.bits_
 
-torch.func._random.bits_(*key*, *result*)[[source]](https://github.com/pytorch/pytorch/blob/e4ca36bf64a12d54ffd0f5e18753f6530355840f/torch/func/_random.py#L582)
+torch.func._random.bits_(*key*, *result*)[[source]](https://github.com/pytorch/pytorch/blob/2c9eb074335952230b1fcc57e16d42f72c9c1c3a/torch/func/_random.py#L582)
 
 Fill `result` in-place with raw random bits from a PRNG key.
 

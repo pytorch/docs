@@ -1,6 +1,6 @@
 # torch.mtia.snapshot
 
-torch.mtia.snapshot()[[source]](https://github.com/pytorch/pytorch/blob/e4ca36bf64a12d54ffd0f5e18753f6530355840f/torch/mtia/__init__.py#L224)
+torch.mtia.snapshot()[[source]](https://github.com/pytorch/pytorch/blob/2c9eb074335952230b1fcc57e16d42f72c9c1c3a/torch/mtia/__init__.py#L224)
 
 Return a dictionary of MTIA memory allocator history
 

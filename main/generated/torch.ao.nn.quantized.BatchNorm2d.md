@@ -1,5 +1,5 @@
 # BatchNorm2d
 
-*class*torch.ao.nn.quantized.BatchNorm2d(*num_features*, *eps=1e-05*, *momentum=0.1*, *device=None*, *dtype=None*)[[source]](https://github.com/pytorch/pytorch/blob/e4ca36bf64a12d54ffd0f5e18753f6530355840f/torch/ao/nn/quantized/modules/batchnorm.py#L51)
+*class*torch.ao.nn.quantized.BatchNorm2d(*num_features*, *eps=1e-05*, *momentum=0.1*, *device=None*, *dtype=None*)[[source]](https://github.com/pytorch/pytorch/blob/2c9eb074335952230b1fcc57e16d42f72c9c1c3a/torch/ao/nn/quantized/modules/batchnorm.py#L51)
 
 This is the quantized version of [`BatchNorm2d`](torch.nn.BatchNorm2d.html#torch.nn.BatchNorm2d).
