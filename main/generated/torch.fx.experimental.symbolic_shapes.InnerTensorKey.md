@@ -1,8 +1,8 @@
 # InnerTensorKey
 
-*class*torch.fx.experimental.symbolic_shapes.InnerTensorKey(*inner_name: 'str'*)[[source]](https://github.com/pytorch/pytorch/blob/2c9eb074335952230b1fcc57e16d42f72c9c1c3a/torch/fx/experimental/symbolic_shapes.py#L1260)
+*class*torch.fx.experimental.symbolic_shapes.InnerTensorKey(*inner_name: 'str'*)[[source]](https://github.com/pytorch/pytorch/blob/384670d26c7c7c02c9f2d37fc951cfdb0a703417/torch/fx/experimental/symbolic_shapes.py#L1260)
 
-get(*o*)[[source]](https://github.com/pytorch/pytorch/blob/2c9eb074335952230b1fcc57e16d42f72c9c1c3a/torch/fx/experimental/symbolic_shapes.py#L1267)
+get(*o*)[[source]](https://github.com/pytorch/pytorch/blob/384670d26c7c7c02c9f2d37fc951cfdb0a703417/torch/fx/experimental/symbolic_shapes.py#L1267)
 
 Get the inner tensor attribute
 

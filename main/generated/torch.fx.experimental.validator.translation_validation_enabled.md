@@ -1,6 +1,6 @@
 # torch.fx.experimental.validator.translation_validation_enabled
 
-torch.fx.experimental.validator.translation_validation_enabled()[[source]](https://github.com/pytorch/pytorch/blob/2c9eb074335952230b1fcc57e16d42f72c9c1c3a/torch/fx/experimental/validator.py#L679)
+torch.fx.experimental.validator.translation_validation_enabled()[[source]](https://github.com/pytorch/pytorch/blob/384670d26c7c7c02c9f2d37fc951cfdb0a703417/torch/fx/experimental/validator.py#L679)
 
 Return type:
 
