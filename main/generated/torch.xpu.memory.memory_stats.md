@@ -1,6 +1,6 @@
 # torch.xpu.memory.memory_stats
 
-torch.xpu.memory.memory_stats(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/384670d26c7c7c02c9f2d37fc951cfdb0a703417/torch/xpu/memory.py#L89)
+torch.xpu.memory.memory_stats(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/61036822b4f42f41d8c7da9ef5c127c4bb3ab581/torch/xpu/memory.py#L90)
 
 Return a dictionary of XPU memory allocator statistics for a given device.
 
@@ -33,6 +33,10 @@ Metric type:
 - `peak`: maximum value of this metric.
 - `allocated`: historical total increase in this metric.
 - `freed`: historical total decrease in this metric.
+
+Event counters:
+
+- `"num_ooms"`: number of out-of-memory errors thrown.
 
 Parameters:
 

@@ -1,0 +1,6 @@
+﻿torch.cuda.green\_contexts.get\_num\_sms\_per\_locality\_domain
+===============================================================
+
+.. currentmodule:: torch.cuda.green_contexts
+
+.. autofunction:: get_num_sms_per_locality_domain

@@ -80,7 +80,7 @@
 
 <meta name="llm:navigation-file" content="https://docs.pytorch.org/docs/stable/llms.txt">
 <meta name="llm:sitemap" content="https://docs.pytorch.org/docs/stable/sitemap.xml">
-<meta name="llm:version" content="main (2.17.0a0+git384670d )">
+<meta name="llm:version" content="main (2.17.0a0+git6103682 )">
 <meta name="llm:project" content="PyTorch">
 <meta name="llm:page-type" content="api">
 <link rel="alternate" type="text/plain" href="https://docs.pytorch.org/docs/stable/llms.txt" title="LLM Navigation Guide">
@@ -186,7 +186,7 @@
   fbq('track', 'PageView');
 </script>
 <script>
-  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git384670d )');
+  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git6103682 )');
 </script>
 <noscript>
   <img height="1" width="1" src="https://www.facebook.com/tr?id=243028289693773&ev=PageView&noscript=1" />
@@ -3310,7 +3310,7 @@ document.write(`
 <h1>torch.xpu.memory.memory_stats<a class="headerlink" href="#torch-xpu-memory-memory-stats" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="torch.xpu.memory.memory_stats">
-<span class="sig-prename descclassname"><span class="pre">torch.xpu.memory.</span></span><span class="sig-name descname"><span class="pre">memory_stats</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/384670d26c7c7c02c9f2d37fc951cfdb0a703417/torch/xpu/memory.py#L89"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.xpu.memory.memory_stats" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">torch.xpu.memory.</span></span><span class="sig-name descname"><span class="pre">memory_stats</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/61036822b4f42f41d8c7da9ef5c127c4bb3ab581/torch/xpu/memory.py#L90"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.xpu.memory.memory_stats" title="Link to this definition">#</a></dt>
 <dd><p>Return a dictionary of XPU memory allocator statistics for a given device.</p>
 <p>The return value of this function is a dictionary of statistics, each of
 which is a non-negative integer.</p>
@@ -3339,6 +3339,10 @@ allocation rounding adds too much overhead.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">peak</span></code>: maximum value of this metric.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">allocated</span></code>: historical total increase in this metric.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">freed</span></code>: historical total decrease in this metric.</p></li>
+</ul>
+<p>Event counters:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;num_ooms&quot;</span></code>: number of out-of-memory errors thrown.</p></li>
 </ul>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -3708,7 +3712,7 @@ if <code class="xref py py-attr docutils literal notranslate"><span class="pre">
        "headline": "torch.xpu.memory.memory_stats",
        "description": "PyTorch Documentation. Explore PyTorch, an open-source machine learning library that accelerates the path from research prototyping to production deployment.",
        "url": "/generated/torch.xpu.memory.memory_stats.html",
-       "articleBody": "torch.xpu.memory.memory_stats# torch.xpu.memory.memory_stats(device=None)[source]# Return a dictionary of XPU memory allocator statistics for a given device. The return value of this function is a dictionary of statistics, each of which is a non-negative integer. Core statistics: \"allocated_bytes.{all,large_pool,small_pool}.{current,peak,allocated,freed}\": amount of allocated memory. \"reserved_bytes.{all,large_pool,small_pool}.{current,peak,allocated,freed}\": amount of reserved memory. \"active_bytes.{all,large_pool,small_pool}.{current,peak,allocated,freed}\": amount of active memory. \"requested_bytes.{all,large_pool,small_pool}.{current,peak,allocated,freed}\": memory requested by client code, compare this with allocated_bytes to check if allocation rounding adds too much overhead. For these core statistics, values are broken down as follows. Pool type: all: combined statistics across all memory pools. large_pool: statistics for the large allocation pool (for size \u003e= 1MB allocations). small_pool: statistics for the small allocation pool (for size \u003c 1MB allocations). Metric type: current: current value of this metric. peak: maximum value of this metric. allocated: historical total increase in this metric. freed: historical total decrease in this metric. Parameters: device (torch.device or int or str, optional) \u2013 selected device. Returns statistics for the current device, given by current_device(), if device is None (default). Return type: dict[str, Any]",
+       "articleBody": "torch.xpu.memory.memory_stats# torch.xpu.memory.memory_stats(device=None)[source]# Return a dictionary of XPU memory allocator statistics for a given device. The return value of this function is a dictionary of statistics, each of which is a non-negative integer. Core statistics: \"allocated_bytes.{all,large_pool,small_pool}.{current,peak,allocated,freed}\": amount of allocated memory. \"reserved_bytes.{all,large_pool,small_pool}.{current,peak,allocated,freed}\": amount of reserved memory. \"active_bytes.{all,large_pool,small_pool}.{current,peak,allocated,freed}\": amount of active memory. \"requested_bytes.{all,large_pool,small_pool}.{current,peak,allocated,freed}\": memory requested by client code, compare this with allocated_bytes to check if allocation rounding adds too much overhead. For these core statistics, values are broken down as follows. Pool type: all: combined statistics across all memory pools. large_pool: statistics for the large allocation pool (for size \u003e= 1MB allocations). small_pool: statistics for the small allocation pool (for size \u003c 1MB allocations). Metric type: current: current value of this metric. peak: maximum value of this metric. allocated: historical total increase in this metric. freed: historical total decrease in this metric. Event counters: \"num_ooms\": number of out-of-memory errors thrown. Parameters: device (torch.device or int or str, optional) \u2013 selected device. Returns statistics for the current device, given by current_device(), if device is None (default). Return type: dict[str, Any]",
        "author": {
          "@type": "Organization",
          "name": "PyTorch Contributors",

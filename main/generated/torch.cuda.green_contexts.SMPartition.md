@@ -1,6 +1,6 @@
 # SMPartition
 
-*class*torch.cuda.green_contexts.SMPartition(*_resource*, *_device_id*, *_owner=None*)[[source]](https://github.com/pytorch/pytorch/blob/384670d26c7c7c02c9f2d37fc951cfdb0a703417/torch/cuda/green_contexts.py#L271)
+*class*torch.cuda.green_contexts.SMPartition(*_resource*, *_device_id*, *_owner=None*)[[source]](https://github.com/pytorch/pytorch/blob/61036822b4f42f41d8c7da9ef5c127c4bb3ab581/torch/cuda/green_contexts.py#L231)
 
 An SM resource selected by CUDA, with its device and allocation metadata.
 
@@ -19,7 +19,7 @@ The co-scheduled SM alignment reported by CUDA for this resource.
 
 The device index of this SM resource.
 
-*classmethod*from_device(*device_id=None*)[[source]](https://github.com/pytorch/pytorch/blob/384670d26c7c7c02c9f2d37fc951cfdb0a703417/torch/cuda/green_contexts.py#L292)
+*classmethod*from_device(*device_id=None*)[[source]](https://github.com/pytorch/pytorch/blob/61036822b4f42f41d8c7da9ef5c127c4bb3ab581/torch/cuda/green_contexts.py#L252)
 
 Return the full device SM resource.
 
@@ -41,7 +41,7 @@ metadata rather than inferring a domain from the requested split.
 
 The actual number of SMs in this resource.
 
-split(***, *num_sms=0*, *coscheduled_sm_count=0*, *preferred_coscheduled_sm_count=0*, *backfill=False*, *locality_domain_ids=None*)[[source]](https://github.com/pytorch/pytorch/blob/384670d26c7c7c02c9f2d37fc951cfdb0a703417/torch/cuda/green_contexts.py#L344)
+split(***, *num_sms=0*, *coscheduled_sm_count=0*, *preferred_coscheduled_sm_count=0*, *backfill=False*, *locality_domain_ids=None*, *include_supplemental_sms=False*)[[source]](https://github.com/pytorch/pytorch/blob/61036822b4f42f41d8c7da9ef5c127c4bb3ab581/torch/cuda/green_contexts.py#L304)
 
 Split this resource into disjoint groups and an optional remainder.
 
@@ -66,6 +66,14 @@ Default: `False`.
 - **locality_domain_ids** ([*int*](https://docs.python.org/3/builtins/functions.html#int)*,**None**, or**sequence**of*[*int*](https://docs.python.org/3/builtins/functions.html#int)*or**None**,**optional*) - Select SMs from these locality domains during splitting. `None`
 leaves locality unconstrained. Requires CUDA driver and bindings
 13.4+ when any domain is specified. Default: `None`.
+- **include_supplemental_sms** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)*or**sequence**of*[*bool*](https://docs.python.org/3/builtins/functions.html#bool)*,**optional*) - Allow
+selection of additional SMs that CUDA attributes to the selected
+locality domain, beyond the nominal count returned by
+[`get_num_sms_per_locality_domain()`](torch.cuda.green_contexts.get_num_sms_per_locality_domain.html#torch.cuda.green_contexts.get_num_sms_per_locality_domain). `True` entries require
+a non-`None` domain ID for the same group and CUDA driver and
+bindings 13.5+. Positive `num_sms` still limits the group size.
+This option does not balance counts across domains. Selection
+outside the domain still requires `backfill`. Default: `False`.
 
 Return type:
 

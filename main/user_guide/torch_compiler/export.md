@@ -637,13 +637,16 @@ it, so the dtypes in the graph follow the autocast, but the graph has none of
 the casts that autocast inserts. When the exported program runs outside that
 autocast, it gives different results, or fails with a dtype mismatch.
 
-To keep the autocast when you export with the default `strict=False`, do one
-of these:
+To keep the autocast, do one of these:
 
 - Enter [`torch.autocast`](../../amp.html#torch.autocast) inside `forward`. Export records it as a region
 of the graph. A submodule called inside the region cannot be swapped or
-preserved by [`unflatten()`](export/api_reference.html#torch.export.unflatten.unflatten), so for a model you
-plan to unflatten, enter the autocast inside the submodules instead.
+preserved by [`unflatten()`](export/api_reference.html#torch.export.unflatten.unflatten), so for a submodule you
+plan to swap or preserve, enter the autocast inside that submodule instead,
+and export with the default `strict=False`. With `strict=True`, export
+currently puts an autocast region inside a submodule into the top-level
+module, so unflatten moves the region out of that submodule, and fails for a
+submodule listed in `preserve_module_call_signature`.
 - Call the module returned by
 [`ExportedProgram.module()`](export/api_reference.html#torch.export.ExportedProgram.module) inside
 the same autocast. This adds nothing to the program, so every caller has to
@@ -652,10 +655,6 @@ enter the autocast, and a saved copy runs without it.
 [`run_decompositions()`](export/api_reference.html#torch.export.ExportedProgram.run_decompositions) or
 [`torch._inductor.aoti_compile_and_package()`](torch.compiler_aot_inductor.html#torch._inductor.aoti_compile_and_package). This adds the casts to the
 lowered program, so run the lowered program outside the autocast.
-
-With `strict=True`, export currently traces an autocast region in `forward`
-without its autocast. Dtypes in and after that region can then be wrong, and
-the exported program can fail with a dtype mismatch.
 
 In this example the autocast starts inside `forward`, so the program returns
 bfloat16 even outside any autocast:

@@ -1296,6 +1296,7 @@
 - [GreenContext](https://docs.pytorch.org/docs/stable/generated/torch.cuda.green_contexts.GreenContext.md)
 - [SMPartition](https://docs.pytorch.org/docs/stable/generated/torch.cuda.green_contexts.SMPartition.md)
 - [torch.cuda.green_contexts.get_num_locality_domains](https://docs.pytorch.org/docs/stable/generated/torch.cuda.green_contexts.get_num_locality_domains.md)
+- [torch.cuda.green_contexts.get_num_sms_per_locality_domain](https://docs.pytorch.org/docs/stable/generated/torch.cuda.green_contexts.get_num_sms_per_locality_domain.md)
 - [torch.cuda.green_contexts.is_localization_supported](https://docs.pytorch.org/docs/stable/generated/torch.cuda.green_contexts.is_localization_supported.md)
 - [torch.cuda.init](https://docs.pytorch.org/docs/stable/generated/torch.cuda.init.md)
 - [torch.cuda.initial_seed](https://docs.pytorch.org/docs/stable/generated/torch.cuda.initial_seed.md)

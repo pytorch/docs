@@ -80,7 +80,7 @@
 
 <meta name="llm:navigation-file" content="https://docs.pytorch.org/docs/stable/llms.txt">
 <meta name="llm:sitemap" content="https://docs.pytorch.org/docs/stable/sitemap.xml">
-<meta name="llm:version" content="main (2.17.0a0+git384670d )">
+<meta name="llm:version" content="main (2.17.0a0+git6103682 )">
 <meta name="llm:project" content="PyTorch">
 <meta name="llm:page-type" content="api">
 <link rel="alternate" type="text/plain" href="https://docs.pytorch.org/docs/stable/llms.txt" title="LLM Navigation Guide">
@@ -186,7 +186,7 @@
   fbq('track', 'PageView');
 </script>
 <script>
-  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git384670d )');
+  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git6103682 )');
 </script>
 <noscript>
   <img height="1" width="1" src="https://www.facebook.com/tr?id=243028289693773&ev=PageView&noscript=1" />
@@ -3210,6 +3210,7 @@ document.write(`
 <li class="toctree-l2"><a class="reference internal" href="torch.cuda.green_contexts.GreenContext.html">GreenContext</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torch.cuda.green_contexts.SMPartition.html">SMPartition</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torch.cuda.green_contexts.get_num_locality_domains.html">torch.cuda.green_contexts.get_num_locality_domains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="torch.cuda.green_contexts.get_num_sms_per_locality_domain.html">torch.cuda.green_contexts.get_num_sms_per_locality_domain</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torch.cuda.green_contexts.is_localization_supported.html">torch.cuda.green_contexts.is_localization_supported</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cuda.aliases.html">Aliases in torch.cuda</a></li>
 </ul>
@@ -3379,20 +3380,46 @@ document.write(`
 <h1>HostMemPool<a class="headerlink" href="#hostmempool" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="torch.cuda.memory.HostMemPool">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">torch.cuda.memory.</span></span><span class="sig-name descname"><span class="pre">HostMemPool</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/384670d26c7c7c02c9f2d37fc951cfdb0a703417/torch/cuda/memory.py#L1842"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.cuda.memory.HostMemPool" title="Link to this definition">#</a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">torch.cuda.memory.</span></span><span class="sig-name descname"><span class="pre">HostMemPool</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/61036822b4f42f41d8c7da9ef5c127c4bb3ab581/torch/cuda/memory.py#L1842"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.cuda.memory.HostMemPool" title="Link to this definition">#</a></dt>
 <dd><p>HostMemPool represents a pool of pinned (page-locked) host memory in the
 CUDA host caching allocator, with no device memory.</p>
 <p>Pinned allocations of a thread inside <code class="docutils literal notranslate"><span class="pre">use_mem_pool(host_pool)</span></code> come from
 this pool, and blocks freed by any thread return to it. The pool keeps its
 cached blocks apart from other pools; it does not choose where memory is
-placed. A typical use is one pool per NUMA node, entered by the loader
-threads bound to that node; see <a class="reference internal" href="../notes/cuda.html#cuda-pinned-host-memory-pools"><span class="std std-ref">Pinned host memory pools</span></a>.</p>
+placed, unless <a class="reference internal" href="#torch.cuda.memory.HostMemPool.from_py_allocator" title="torch.cuda.memory.HostMemPool.from_py_allocator"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_py_allocator()</span></code></a> created it. A typical use is one
+pool per NUMA node, entered by the loader threads bound to that node; see
+<a class="reference internal" href="../notes/cuda.html#cuda-pinned-host-memory-pools"><span class="std std-ref">Pinned host memory pools</span></a>.</p>
 <p>Creating a pool allocates no memory. A HostMemPool cannot be a CUDA graph’s
 <code class="docutils literal notranslate"><span class="pre">pool</span></code>, but a graph keeps the pool until it is reset if the pool’s
 context is entered while the current stream is capturing into the graph.
 Deleting the pool frees its cached blocks, or, if a graph keeps the pool,
 the reset of the last such graph does; what remains is freed by a later
 <code class="xref py py-func docutils literal notranslate"><span class="pre">torch.accelerator.empty_host_cache()</span></code>.</p>
+<dl class="field-list simple">
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="torch.cuda.memory.HostMemPool.from_py_allocator">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_py_allocator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alloc_fn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_fn</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/61036822b4f42f41d8c7da9ef5c127c4bb3ab581/torch/cuda/memory.py#L1864"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.cuda.memory.HostMemPool.from_py_allocator" title="Link to this definition">#</a></dt>
+<dd><p>Create a HostMemPool whose blocks Python callbacks allocate and free.</p>
+<p><code class="docutils literal notranslate"><span class="pre">alloc_fn(size)</span></code> allocates <code class="docutils literal notranslate"><span class="pre">size</span></code> bytes of pinned host memory, such
+as memory from <code class="docutils literal notranslate"><span class="pre">cudaHostAlloc</span></code>, memory registered with
+<code class="docutils literal notranslate"><span class="pre">cudaHostRegister</span></code>, or memory from a CUDA memory pool on a host NUMA
+node. It returns the address as an integer, or <code class="docutils literal notranslate"><span class="pre">None</span></code> or zero on
+failure. <code class="docutils literal notranslate"><span class="pre">free_fn(ptr,</span> <span class="pre">size)</span></code> frees the memory, possibly later and on
+another thread.</p>
+<p>Memory that is not pinned host memory is given back to <code class="docutils literal notranslate"><span class="pre">free_fn</span></code>, and
+the allocation raises an error. The pool’s blocks never come from the
+pinned reserve segment, and <code class="docutils literal notranslate"><span class="pre">pinned_use_cuda_host_register</span></code> does not
+apply to them. During a CUDA graph capture the callbacks run in relaxed
+capture mode.</p>
+<p>See <a class="reference internal" href="../notes/cuda.html#cuda-host-mem-pool-allocators"><span class="std std-ref">Pools with their own allocator</span></a> for an example.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#torch.cuda.memory.HostMemPool" title="torch.cuda.memory.HostMemPool"><em>HostMemPool</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py property">
 <dt class="sig sig-object py" id="torch.cuda.memory.HostMemPool.id">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">id</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#torch.cuda.memory.HostMemPool.id" title="Link to this definition">#</a></dt>
@@ -3401,7 +3428,7 @@ the reset of the last such graph does; what remains is freed by a later
 
 <dl class="py method">
 <dt class="sig sig-object py" id="torch.cuda.memory.HostMemPool.use_count">
-<span class="sig-name descname"><span class="pre">use_count</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/384670d26c7c7c02c9f2d37fc951cfdb0a703417/torch/cuda/memory.py#L1865"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.cuda.memory.HostMemPool.use_count" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">use_count</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/61036822b4f42f41d8c7da9ef5c127c4bb3ab581/torch/cuda/memory.py#L1896"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.cuda.memory.HostMemPool.use_count" title="Link to this definition">#</a></dt>
 <dd><p>Returns the reference count of this pool: 1 for the pool object, plus
 one for each open <code class="docutils literal notranslate"><span class="pre">use_mem_pool</span></code> context and each graph that keeps it.</p>
 <dl class="field-list simple">
@@ -3533,6 +3560,7 @@ one for each open <code class="docutils literal notranslate"><span class="pre">u
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#torch.cuda.memory.HostMemPool"><code class="docutils literal notranslate"><span class="pre">HostMemPool</span></code></a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#torch.cuda.memory.HostMemPool.from_py_allocator"><code class="docutils literal notranslate"><span class="pre">HostMemPool.from_py_allocator()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#torch.cuda.memory.HostMemPool.id"><code class="docutils literal notranslate"><span class="pre">HostMemPool.id</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#torch.cuda.memory.HostMemPool.use_count"><code class="docutils literal notranslate"><span class="pre">HostMemPool.use_count()</span></code></a></li>
 </ul>
@@ -3773,7 +3801,7 @@ one for each open <code class="docutils literal notranslate"><span class="pre">u
        "headline": "HostMemPool",
        "description": "PyTorch Documentation. Explore PyTorch, an open-source machine learning library that accelerates the path from research prototyping to production deployment.",
        "url": "/generated/torch.cuda.memory.HostMemPool.html",
-       "articleBody": "HostMemPool# class torch.cuda.memory.HostMemPool(*args, **kwargs)[source]# HostMemPool represents a pool of pinned (page-locked) host memory in the CUDA host caching allocator, with no device memory. Pinned allocations of a thread inside use_mem_pool(host_pool) come from this pool, and blocks freed by any thread return to it. The pool keeps its cached blocks apart from other pools; it does not choose where memory is placed. A typical use is one pool per NUMA node, entered by the loader threads bound to that node; see Pinned host memory pools. Creating a pool allocates no memory. A HostMemPool cannot be a CUDA graph\u2019s pool, but a graph keeps the pool until it is reset if the pool\u2019s context is entered while the current stream is capturing into the graph. Deleting the pool frees its cached blocks, or, if a graph keeps the pool, the reset of the last such graph does; what remains is freed by a later torch.accelerator.empty_host_cache(). property id: tuple[int, int]# Returns the ID of this pool as a tuple of two ints. use_count()[source]# Returns the reference count of this pool: 1 for the pool object, plus one for each open use_mem_pool context and each graph that keeps it. Return type: int",
+       "articleBody": "HostMemPool# class torch.cuda.memory.HostMemPool(*args, **kwargs)[source]# HostMemPool represents a pool of pinned (page-locked) host memory in the CUDA host caching allocator, with no device memory. Pinned allocations of a thread inside use_mem_pool(host_pool) come from this pool, and blocks freed by any thread return to it. The pool keeps its cached blocks apart from other pools; it does not choose where memory is placed, unless from_py_allocator() created it. A typical use is one pool per NUMA node, entered by the loader threads bound to that node; see Pinned host memory pools. Creating a pool allocates no memory. A HostMemPool cannot be a CUDA graph\u2019s pool, but a graph keeps the pool until it is reset if the pool\u2019s context is entered while the current stream is capturing into the graph. Deleting the pool frees its cached blocks, or, if a graph keeps the pool, the reset of the last such graph does; what remains is freed by a later torch.accelerator.empty_host_cache(). classmethod from_py_allocator(alloc_fn, free_fn)[source]# Create a HostMemPool whose blocks Python callbacks allocate and free. alloc_fn(size) allocates size bytes of pinned host memory, such as memory from cudaHostAlloc, memory registered with cudaHostRegister, or memory from a CUDA memory pool on a host NUMA node. It returns the address as an integer, or None or zero on failure. free_fn(ptr, size) frees the memory, possibly later and on another thread. Memory that is not pinned host memory is given back to free_fn, and the allocation raises an error. The pool\u2019s blocks never come from the pinned reserve segment, and pinned_use_cuda_host_register does not apply to them. During a CUDA graph capture the callbacks run in relaxed capture mode. See Pools with their own allocator for an example. Return type: HostMemPool property id: tuple[int, int]# Returns the ID of this pool as a tuple of two ints. use_count()[source]# Returns the reference count of this pool: 1 for the pool object, plus one for each open use_mem_pool context and each graph that keeps it. Return type: int",
        "author": {
          "@type": "Organization",
          "name": "PyTorch Contributors",
