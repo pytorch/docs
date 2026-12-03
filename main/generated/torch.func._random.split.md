@@ -1,6 +1,6 @@
 # torch.func._random.split
 
-torch.func._random.split(*key*, *num=2*)[[source]](https://github.com/pytorch/pytorch/blob/61036822b4f42f41d8c7da9ef5c127c4bb3ab581/torch/func/_random.py#L83)
+torch.func._random.split(*key*, *num=2*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/func/_random.py#L93)
 
 Split a PRNG key into `num` new independent keys.
 

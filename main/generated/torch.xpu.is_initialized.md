@@ -1,5 +1,5 @@
 # torch.xpu.is_initialized
 
-torch.xpu.is_initialized()[[source]](https://github.com/pytorch/pytorch/blob/61036822b4f42f41d8c7da9ef5c127c4bb3ab581/torch/xpu/__init__.py#L353)
+torch.xpu.is_initialized()[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/xpu/__init__.py#L353)
 
 Return whether PyTorch's XPU state has been initialized.

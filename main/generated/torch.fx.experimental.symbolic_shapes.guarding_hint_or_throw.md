@@ -1,6 +1,6 @@
 # torch.fx.experimental.symbolic_shapes.guarding_hint_or_throw
 
-torch.fx.experimental.symbolic_shapes.guarding_hint_or_throw(*a: [SymBool](../torch.html#torch.SymBool) | [bool](https://docs.python.org/3/builtins/functions.html#bool)*) → [bool](https://docs.python.org/3/builtins/functions.html#bool)[[source]](https://github.com/pytorch/pytorch/blob/61036822b4f42f41d8c7da9ef5c127c4bb3ab581/torch/fx/experimental/symbolic_shapes.py#L148)
+torch.fx.experimental.symbolic_shapes.guarding_hint_or_throw(*a: [SymBool](../torch.html#torch.SymBool) | [bool](https://docs.python.org/3/builtins/functions.html#bool)*) → [bool](https://docs.python.org/3/builtins/functions.html#bool)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/fx/experimental/symbolic_shapes.py#L148)
 
 torch.fx.experimental.symbolic_shapes.guarding_hint_or_throw(*a: [SymInt](../torch.html#torch.SymInt) | [int](https://docs.python.org/3/builtins/functions.html#int)*) → [int](https://docs.python.org/3/builtins/functions.html#int)
 

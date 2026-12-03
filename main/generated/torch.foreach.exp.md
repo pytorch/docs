@@ -1,6 +1,6 @@
 # torch.foreach.exp
 
-torch.foreach.exp(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...][[source]](https://github.com/pytorch/pytorch/blob/61036822b4f42f41d8c7da9ef5c127c4bb3ab581/torch/foreach/__init__.py#L435)
+torch.foreach.exp(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...][[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/foreach/__init__.py#L435)
 
 Applies [`torch.exp()`](torch.exp.html#torch.exp) to each tensor in `inputs`.
 

@@ -1,3 +1,3 @@
 # torch.utils.collect_env.main
 
-torch.utils.collect_env.main()[[source]](https://github.com/pytorch/pytorch/blob/61036822b4f42f41d8c7da9ef5c127c4bb3ab581/torch/utils/collect_env.py#L947)
+torch.utils.collect_env.main()[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/utils/collect_env.py#L947)

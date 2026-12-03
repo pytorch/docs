@@ -1,6 +1,6 @@
 # torch.autograd.Function.jvp
 
-*static*Function.jvp(*ctx*, **grad_inputs*)[[source]](https://github.com/pytorch/pytorch/blob/61036822b4f42f41d8c7da9ef5c127c4bb3ab581/torch/autograd/function.py#L622)
+*static*Function.jvp(*ctx*, **grad_inputs*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/autograd/function.py#L622)
 
 Define a formula for differentiating the operation with forward mode automatic differentiation.
 

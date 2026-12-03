@@ -1,6 +1,6 @@
 # torch.fx.experimental.graph_gradual_typechecker.register_algebraic_expressions_inference_rule
 
-torch.fx.experimental.graph_gradual_typechecker.register_algebraic_expressions_inference_rule(*call_target*)[[source]](https://github.com/pytorch/pytorch/blob/61036822b4f42f41d8c7da9ef5c127c4bb3ab581/torch/fx/experimental/graph_gradual_typechecker.py#L152)
+torch.fx.experimental.graph_gradual_typechecker.register_algebraic_expressions_inference_rule(*call_target*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/fx/experimental/graph_gradual_typechecker.py#L152)
 
 Return type:
 

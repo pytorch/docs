@@ -1,6 +1,6 @@
 # torch.xpu.current_device
 
-torch.xpu.current_device()[[source]](https://github.com/pytorch/pytorch/blob/61036822b4f42f41d8c7da9ef5c127c4bb3ab581/torch/xpu/__init__.py#L569)
+torch.xpu.current_device()[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/xpu/__init__.py#L569)
 
 Return the index of a currently selected device.
 

@@ -1,6 +1,6 @@
 # FormattedTimesMixin
 
-*class*torch.autograd.profiler_util.FormattedTimesMixin[[source]](https://github.com/pytorch/pytorch/blob/61036822b4f42f41d8c7da9ef5c127c4bb3ab581/torch/autograd/profiler_util.py#L521)
+*class*torch.autograd.profiler_util.FormattedTimesMixin[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/autograd/profiler_util.py#L521)
 
 Helpers for FunctionEvent and FunctionEventAvg.
 

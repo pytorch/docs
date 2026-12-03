@@ -80,7 +80,7 @@
 
 <meta name="llm:navigation-file" content="https://docs.pytorch.org/docs/stable/llms.txt">
 <meta name="llm:sitemap" content="https://docs.pytorch.org/docs/stable/sitemap.xml">
-<meta name="llm:version" content="main (2.17.0a0+git6103682 )">
+<meta name="llm:version" content="main (2.17.0a0+git5db8822 )">
 <meta name="llm:project" content="PyTorch">
 <meta name="llm:page-type" content="api">
 <link rel="alternate" type="text/plain" href="https://docs.pytorch.org/docs/stable/llms.txt" title="LLM Navigation Guide">
@@ -186,7 +186,7 @@
   fbq('track', 'PageView');
 </script>
 <script>
-  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git6103682 )');
+  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git5db8822 )');
 </script>
 <noscript>
   <img height="1" width="1" src="https://www.facebook.com/tr?id=243028289693773&ev=PageView&noscript=1" />
@@ -3264,12 +3264,12 @@ document.write(`
 <h1>torch.func._random.fold_in<a class="headerlink" href="#torch-func-random-fold-in" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="torch.func._random.fold_in">
-<span class="sig-prename descclassname"><span class="pre">torch.func._random.</span></span><span class="sig-name descname"><span class="pre">fold_in</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/61036822b4f42f41d8c7da9ef5c127c4bb3ab581/torch/func/_random.py#L109"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.func._random.fold_in" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">torch.func._random.</span></span><span class="sig-name descname"><span class="pre">fold_in</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/func/_random.py#L119"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.func._random.fold_in" title="Link to this definition">#</a></dt>
 <dd><p>Deterministically derive a new key by folding in an integer value.</p>
-<p><code class="docutils literal notranslate"><span class="pre">data</span></code> may be a Python <code class="docutils literal notranslate"><span class="pre">int</span></code> or a single-item <code class="docutils literal notranslate"><span class="pre">uint64</span></code> tensor on the
-same device as <code class="docutils literal notranslate"><span class="pre">key</span></code>. Note that passing <code class="docutils literal notranslate"><span class="pre">data</span></code> as a tensor prevents it
-from being baked into a captured CUDA graph, so the graph can be replayed
-with a different value without recapture.</p>
+<p><code class="docutils literal notranslate"><span class="pre">data</span></code> may be a Python <code class="docutils literal notranslate"><span class="pre">int</span></code> or a single-item <code class="docutils literal notranslate"><span class="pre">uint64</span></code> or <code class="docutils literal notranslate"><span class="pre">int64</span></code>
+tensor on the same device as <code class="docutils literal notranslate"><span class="pre">key</span></code>. Note that passing <code class="docutils literal notranslate"><span class="pre">data</span></code> as a
+tensor prevents it from being baked into a captured CUDA graph, so the graph
+can be replayed with a different value without recapture.</p>
 <p>Equivalent to <code class="docutils literal notranslate"><span class="pre">split(key,</span> <span class="pre">data</span> <span class="pre">+</span> <span class="pre">1)[data]</span></code>, but more efficient when
 only a single derived key is needed. Useful for associating a key with
 a loop iteration, layer index, or other integer identifier.</p>
@@ -3280,13 +3280,10 @@ folded into each key independently.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>key</strong> (<a class="reference internal" href="../tensors.html#torch.Tensor" title="torch.Tensor"><em>Tensor</em></a>) – A PRNG key returned by <a class="reference internal" href="torch.func._random.key.html#torch.func._random.key" title="torch.func._random.key"><code class="xref py py-func docutils literal notranslate"><span class="pre">key()</span></code></a>, <a class="reference internal" href="torch.func._random.split.html#torch.func._random.split" title="torch.func._random.split"><code class="xref py py-func docutils literal notranslate"><span class="pre">split()</span></code></a>, or
 <a class="reference internal" href="#torch.func._random.fold_in" title="torch.func._random.fold_in"><code class="xref py py-func docutils literal notranslate"><span class="pre">fold_in()</span></code></a>.</p></li>
-<li><p><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><a class="reference internal" href="../tensors.html#torch.Tensor" title="torch.Tensor"><em>Tensor</em></a>) – The value to fold into the key, interpreted as
-uint64. An <code class="docutils literal notranslate"><span class="pre">int</span></code> must be within the inclusive range
-<code class="docutils literal notranslate"><span class="pre">[-0x8000_0000_0000_0000,</span> <span class="pre">0xffff_ffff_ffff_ffff]</span></code>. Negative inputs
-are remapped to positive values with the formula
-<code class="docutils literal notranslate"><span class="pre">0x1_0000_0000_0000_0000</span> <span class="pre">+</span> <span class="pre">data</span></code>. A tensor must have dtype
-<code class="docutils literal notranslate"><span class="pre">uint64</span></code>, contain a single value, and reside on the same device
-as <code class="docutils literal notranslate"><span class="pre">key</span></code>.</p></li>
+<li><p><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><a class="reference internal" href="../tensors.html#torch.Tensor" title="torch.Tensor"><em>Tensor</em></a>) – The value to fold in, within
+<code class="docutils literal notranslate"><span class="pre">[-2**63,</span> <span class="pre">2**64</span> <span class="pre">-</span> <span class="pre">1]</span></code>. A value gives the same key whether passed
+as an <code class="docutils literal notranslate"><span class="pre">int</span></code>, <code class="docutils literal notranslate"><span class="pre">uint64</span></code>, or <code class="docutils literal notranslate"><span class="pre">int64</span></code>; negative values are
+treated as <code class="docutils literal notranslate"><span class="pre">2**64</span> <span class="pre">+</span> <span class="pre">data</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -3664,7 +3661,7 @@ as <code class="docutils literal notranslate"><span class="pre">key</span></code
        "headline": "torch.func._random.fold_in",
        "description": "PyTorch Documentation. Explore PyTorch, an open-source machine learning library that accelerates the path from research prototyping to production deployment.",
        "url": "/generated/torch.func._random.fold_in.html",
-       "articleBody": "torch.func._random.fold_in# torch.func._random.fold_in(key, data)[source]# Deterministically derive a new key by folding in an integer value. data may be a Python int or a single-item uint64 tensor on the same device as key. Note that passing data as a tensor prevents it from being baked into a captured CUDA graph, so the graph can be replayed with a different value without recapture. Equivalent to split(key, data + 1)[data], but more efficient when only a single derived key is needed. Useful for associating a key with a loop iteration, layer index, or other integer identifier. Supports batched keys: if key has shape (*batch, K), data is folded into each key independently. Parameters: key (Tensor) \u2013 A PRNG key returned by key(), split(), or fold_in(). data (int or Tensor) \u2013 The value to fold into the key, interpreted as uint64. An int must be within the inclusive range [-0x8000_0000_0000_0000, 0xffff_ffff_ffff_ffff]. Negative inputs are remapped to positive values with the formula 0x1_0000_0000_0000_0000 + data. A tensor must have dtype uint64, contain a single value, and reside on the same device as key. Returns: A new key tensor with the same shape as key. Return type: Tensor Example: \u003e\u003e\u003e key = torch.func._random.key(42, device=\"cuda\") \u003e\u003e\u003e k0 = torch.func._random.fold_in(key, 0) \u003e\u003e\u003e k1 = torch.func._random.fold_in(key, 1) \u003e\u003e\u003e # Equivalent to split: \u003e\u003e\u003e keys = torch.func._random.split(key, 2) \u003e\u003e\u003e assert torch.equal(k0, keys[0]) \u003e\u003e\u003e assert torch.equal(k1, keys[1])",
+       "articleBody": "torch.func._random.fold_in# torch.func._random.fold_in(key, data)[source]# Deterministically derive a new key by folding in an integer value. data may be a Python int or a single-item uint64 or int64 tensor on the same device as key. Note that passing data as a tensor prevents it from being baked into a captured CUDA graph, so the graph can be replayed with a different value without recapture. Equivalent to split(key, data + 1)[data], but more efficient when only a single derived key is needed. Useful for associating a key with a loop iteration, layer index, or other integer identifier. Supports batched keys: if key has shape (*batch, K), data is folded into each key independently. Parameters: key (Tensor) \u2013 A PRNG key returned by key(), split(), or fold_in(). data (int or Tensor) \u2013 The value to fold in, within [-2**63, 2**64 - 1]. A value gives the same key whether passed as an int, uint64, or int64; negative values are treated as 2**64 + data. Returns: A new key tensor with the same shape as key. Return type: Tensor Example: \u003e\u003e\u003e key = torch.func._random.key(42, device=\"cuda\") \u003e\u003e\u003e k0 = torch.func._random.fold_in(key, 0) \u003e\u003e\u003e k1 = torch.func._random.fold_in(key, 1) \u003e\u003e\u003e # Equivalent to split: \u003e\u003e\u003e keys = torch.func._random.split(key, 2) \u003e\u003e\u003e assert torch.equal(k0, keys[0]) \u003e\u003e\u003e assert torch.equal(k1, keys[1])",
        "author": {
          "@type": "Organization",
          "name": "PyTorch Contributors",

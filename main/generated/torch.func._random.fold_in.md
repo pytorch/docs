@@ -1,13 +1,13 @@
 # torch.func._random.fold_in
 
-torch.func._random.fold_in(*key*, *data*)[[source]](https://github.com/pytorch/pytorch/blob/61036822b4f42f41d8c7da9ef5c127c4bb3ab581/torch/func/_random.py#L109)
+torch.func._random.fold_in(*key*, *data*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/func/_random.py#L119)
 
 Deterministically derive a new key by folding in an integer value.
 
-`data` may be a Python `int` or a single-item `uint64` tensor on the
-same device as `key`. Note that passing `data` as a tensor prevents it
-from being baked into a captured CUDA graph, so the graph can be replayed
-with a different value without recapture.
+`data` may be a Python `int` or a single-item `uint64` or `int64`
+tensor on the same device as `key`. Note that passing `data` as a
+tensor prevents it from being baked into a captured CUDA graph, so the graph
+can be replayed with a different value without recapture.
 
 Equivalent to `split(key, data + 1)[data]`, but more efficient when
 only a single derived key is needed. Useful for associating a key with
@@ -20,13 +20,10 @@ Parameters:
 
 - **key** ([*Tensor*](../tensors.html#torch.Tensor)) - A PRNG key returned by [`key()`](torch.func._random.key.html#torch.func._random.key), [`split()`](torch.func._random.split.html#torch.func._random.split), or
 `fold_in()`.
-- **data** ([*int*](https://docs.python.org/3/builtins/functions.html#int)*or*[*Tensor*](../tensors.html#torch.Tensor)) - The value to fold into the key, interpreted as
-uint64. An `int` must be within the inclusive range
-`[-0x8000_0000_0000_0000, 0xffff_ffff_ffff_ffff]`. Negative inputs
-are remapped to positive values with the formula
-`0x1_0000_0000_0000_0000 + data`. A tensor must have dtype
-`uint64`, contain a single value, and reside on the same device
-as `key`.
+- **data** ([*int*](https://docs.python.org/3/builtins/functions.html#int)*or*[*Tensor*](../tensors.html#torch.Tensor)) - The value to fold in, within
+`[-2**63, 2**64 - 1]`. A value gives the same key whether passed
+as an `int`, `uint64`, or `int64`; negative values are
+treated as `2**64 + data`.
 
 Returns:
 
