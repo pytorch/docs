@@ -1,0 +1,6 @@
+﻿torch.cuda.graphs.rewrite\_small\_memsets
+=========================================
+
+.. currentmodule:: torch.cuda.graphs
+
+.. autofunction:: rewrite_small_memsets

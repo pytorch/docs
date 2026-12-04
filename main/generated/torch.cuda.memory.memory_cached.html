@@ -80,7 +80,7 @@
 
 <meta name="llm:navigation-file" content="https://docs.pytorch.org/docs/stable/llms.txt">
 <meta name="llm:sitemap" content="https://docs.pytorch.org/docs/stable/sitemap.xml">
-<meta name="llm:version" content="main (2.17.0a0+git5db8822 )">
+<meta name="llm:version" content="main (2.17.0a0+git709c937 )">
 <meta name="llm:project" content="PyTorch">
 <meta name="llm:page-type" content="api">
 <link rel="alternate" type="text/plain" href="https://docs.pytorch.org/docs/stable/llms.txt" title="LLM Navigation Guide">
@@ -186,7 +186,7 @@
   fbq('track', 'PageView');
 </script>
 <script>
-  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git5db8822 )');
+  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git709c937 )');
 </script>
 <noscript>
   <img height="1" width="1" src="https://www.facebook.com/tr?id=243028289693773&ev=PageView&noscript=1" />
@@ -3151,6 +3151,7 @@ document.write(`
 <li class="toctree-l2"><a class="reference internal" href="torch.cuda.graphs.register_graph_replay_start_hook.html">torch.cuda.graphs.register_graph_replay_start_hook</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torch.cuda.graphs.register_graph_replay_end_hook.html">torch.cuda.graphs.register_graph_replay_end_hook</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torch.cuda.graphs.register_graph_destroy_hook.html">torch.cuda.graphs.register_graph_destroy_hook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="torch.cuda.graphs.rewrite_small_memsets.html">torch.cuda.graphs.rewrite_small_memsets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torch.cuda.graph_annotations.is_available.html">torch.cuda.graph_annotations.is_available</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torch.cuda.graph_annotations.mark_kernels.html">torch.cuda.graph_annotations.mark_kernels</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torch.cuda.graph_annotations.get_kernel_annotations.html">torch.cuda.graph_annotations.get_kernel_annotations</a></li>
@@ -3380,7 +3381,7 @@ document.write(`
 <h1>torch.cuda.memory.memory_cached<a class="headerlink" href="#torch-cuda-memory-memory-cached" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="torch.cuda.memory.memory_cached">
-<span class="sig-prename descclassname"><span class="pre">torch.cuda.memory.</span></span><span class="sig-name descname"><span class="pre">memory_cached</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/cuda/memory.py#L628"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.cuda.memory.memory_cached" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">torch.cuda.memory.</span></span><span class="sig-name descname"><span class="pre">memory_cached</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/cuda/memory.py#L628"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.cuda.memory.memory_cached" title="Link to this definition">#</a></dt>
 <dd><p>Deprecated; see <code class="xref py py-func docutils literal notranslate"><span class="pre">memory_reserved()</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>

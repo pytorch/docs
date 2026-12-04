@@ -11,14 +11,30 @@ application control plane, or connect peers by rank through a trusted Store with
 copies from the remote base to a writable local view. Offsets and lengths are bytes;
 shape and dtype agreement is the application's responsibility.
 
-Synchronous reads/writes return zero; `async_op=True` returns
-[`torch.distributed.Work`](../distributed.html#torch.distributed.Work). Successful completion means the transfer completed,
-not that the remote application consumed or acknowledged the data. Asyncio callers
-can use `read_async`, `write_async`, or `wait_all`. Registration remains valid
+Synchronous reads/writes, including `read_batch`/`write_batch`, return zero;
+`async_op=True` returns [`torch.distributed.Work`](../distributed.html#torch.distributed.Work). Successful completion means
+the transfer completed, not that the remote application consumed or acknowledged
+the data. Asyncio callers can use `read_async`, `write_async`, `read_batch_async`,
+`write_batch_async`, or `wait_all`. Registration remains valid
 until unregistration or close, and tensors must not be resized or have their storage replaced.
 
+A batch transfers a sequence of `(local view, remote buffer)` pairs as one
+operation. Pairs may name different peers and complete in any order;
+zero-length pairs are validated but not transferred. The built-in backends
+check every pair before starting any, so invalid buffers, unconnected peers,
+oversized views, and inactive registrations raise with nothing in flight. A
+batch is not atomic: its Work completes once every transfer is terminal and fails if any
+transfer failed, leaving every destination range unspecified. A transfer can
+still fail to start after others have, for example if the backend rejects it or
+memory is concurrently unregistered; the Work waits for the started transfers
+to settle before reporting the error (backend failure and buffer-pinning rules
+still apply). `timeout` bounds the wait for the whole batch, including,
+for `read_batch_async`/`write_batch_async`, time spent waiting for an executor
+thread. No transfer starts once the deadline has passed; the batch fails with
+`TimeoutError` after any started transfers settle.
+
 Ordinary reads and writes are not ordered on CUDA streams. The API does not
-provide tracing or batching. Views and remote buffers support `slice(offset, length)`
+provide tracing. Views and remote buffers support `slice(offset, length)`
 and step-1 `[a:b]` byte ranges. Like Python sequences, `[a:b]` counts negative
 bounds from the end and clamps out-of-range ones, while `slice` raises; a
 transfer of a clamped view copies fewer bytes. Non-slice keys raise `TypeError`
@@ -29,7 +45,7 @@ The built-in backends declare their fields in a versioned JSON envelope; binary
 metadata is base64-encoded. Unknown fields, versions, backends, and invalid field
 types are rejected. Tensor contents and native handles are never serialized.
 
-torch.distributed._transport.new_transport(*backend*, *device=None*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_registry.py#L72)
+torch.distributed._transport.new_transport(*backend*, *device=None*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_registry.py#L72)
 
 Construct a one-sided transport, optionally restricting tensor devices.
 
@@ -82,7 +98,7 @@ async def push_weights(trainer, source, remote):
  await trainer.close_async(timeout=30.0)
 ```
 
-*class*torch.distributed._transport.Transport(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L158)
+*class*torch.distributed._transport.Transport(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L165)
 
 Base class for one-sided tensor transports.
 
@@ -95,6 +111,23 @@ empty list on success.
 `read_async` and `write_async` are asyncio coroutines. Cancellation or
 timeout may leave transfers pending. `wait_all` awaits their completion
 futures without blocking the event loop.
+
+`write_batch` and `read_batch` transfer a sequence of `(local view,
+remote buffer)` pairs as one operation, returning zero or one Work like
+`write`/`read`. The built-in backends check every pair before starting
+any, so a pair with the wrong buffer type, an unconnected peer, a view
+larger than the remote buffer, or an inactive registration raises with
+nothing in flight. Pairs may name different peers and complete in any order;
+zero-length pairs are skipped. A batch is not atomic: the Work completes
+only once every transfer is terminal and fails if any transfer failed, in
+which case the contents of every destination range are unspecified. A
+transfer can still fail to start after others have, for example if the
+backend rejects it or memory is concurrently unregistered; the Work then
+waits for the started transfers and fails with that error. `timeout` bounds the wait for the
+whole batch, and no transfer starts once it has passed: the batch raises
+`TimeoutError`, or fails its Work with it after the started transfers
+finish. For `read_batch_async`/`write_batch_async` it also covers time
+spent waiting for an executor thread.
 
 Operations use byte ranges, not tensor shapes or dtypes. An endpoint may
 connect to multiple peers, and remote descriptors identify their peer. No
@@ -134,7 +167,7 @@ transfers. A successful send does not guarantee delivery: backends may drop
 messages a receiver leaves undrained (see each backend). Peer ids are
 asserted by the sender, not authenticated.
 
-*abstract*bind(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L227)
+*abstract*bind(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L251)
 
 Bind the endpoint and return its opaque connection URL.
 
@@ -146,18 +179,18 @@ Return type:
 
 [bytes](https://docs.python.org/3/builtins/stdtypes.html#bytes)
 
-*abstract*close(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L599)
+*abstract*close(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L758)
 
 Drain outstanding operations and release transport resources.
 
-*async*close_async(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L603)
+*async*close_async(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L762)
 
 Await cleanup when supported by the backend.
 
 Unlike `close`, this must not block the event loop while waiting for
 transfers. Blocking prototype backends do not implement this method.
 
-*abstract*connect(*peer_url*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L236)
+*abstract*connect(*peer_url*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L260)
 
 Connect to a bound peer and return zero on success.
 
@@ -173,7 +206,7 @@ Return type:
 
 [int](https://docs.python.org/3/builtins/functions.html#int)
 
-connect_rank(*peer_rank*, ***, *store=None*, *rank=None*, *tag*, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L249)
+connect_rank(*peer_rank*, ***, *store=None*, *rank=None*, *tag*, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L273)
 
 Connect to the peer identified by `peer_rank` through a Store.
 
@@ -223,7 +256,7 @@ the peer's slot, so the peer's matching call fails too, unless the peer
 already published and both proceed. Other failures, such as in
 `connect`, do not imply that the peer's call failed.
 
-*abstract*connected()[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L360)
+*abstract*connected()[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L384)
 
 Return whether the endpoint is connected to any peer.
 
@@ -231,7 +264,7 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-max_notification_size()[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L369)
+max_notification_size()[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L393)
 
 Return the largest notification payload in bytes; 0 if unsupported.
 
@@ -243,7 +276,7 @@ Return type:
 
 This endpoint's id, as peers see it in notifications and descriptors.
 
-*abstract*read(*local_buffer*, *remote_buffer*, ***, *async_op=False*, *timeout=None*, *notification=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L460)
+*abstract*read(*local_buffer*, *remote_buffer*, ***, *async_op=False*, *timeout=None*, *notification=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L484)
 
 Read into a local view; return Work for async_op=True, otherwise zero.
 
@@ -254,15 +287,29 @@ Return type:
 
 [int](https://docs.python.org/3/builtins/functions.html#int) | [*Work*](../distributed.html#torch.distributed.Work)
 
-*async*read_async(*local_buffer*, *remote_buffer*, ***, *timeout=None*, *notification=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L570)
+*async*read_async(*local_buffer*, *remote_buffer*, ***, *timeout=None*, *notification=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L691)
 
 Read into a local view, yielding to asyncio until the transfer finishes.
 
-read_stream(*local_buffer*, *remote_buffer*, ***, *stream=None*, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L497)
+read_batch(*transfers*, ***, *async_op=False*, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L519)
+
+Read each remote buffer into its local view as one batch.
+
+See `write_batch` for backend override requirements.
+
+Return type:
+
+[int](https://docs.python.org/3/builtins/functions.html#int) | [Work](../distributed.html#torch.distributed.Work)
+
+*async*read_batch_async(*transfers*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L729)
+
+Read a batch, yielding to asyncio until every transfer finishes.
+
+read_stream(*local_buffer*, *remote_buffer*, ***, *stream=None*, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L613)
 
 Read into a local view in order on `stream` (default: current).
 
-*abstract*register_memory(*tensor*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L421)
+*abstract*register_memory(*tensor*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L445)
 
 Register a contiguous tensor, including after bind/connect or transfers.
 
@@ -272,7 +319,7 @@ Return type:
 
 *Memory*
 
-send_notification(*peer*, *payload*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L373)
+send_notification(*peer*, *payload*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L397)
 
 Send a nonempty `payload` to the connected `peer`.
 
@@ -283,7 +330,7 @@ Return type:
 
 [*Work*](../distributed.html#torch.distributed.Work)
 
-*abstract static*supported()[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L222)
+*abstract static*supported()[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L246)
 
 Return whether the transport can be used in this process.
 
@@ -291,7 +338,7 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-unregister_memory(*memory*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L430)
+unregister_memory(*memory*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L454)
 
 Unregister memory after coordinating with peers to stop remote access.
 
@@ -302,7 +349,7 @@ Register the tensor again and exchange fresh descriptors before reuse.
 Repeating unregistration on the same handle is a no-op while open.
 Backends without this operation raise `NotImplementedError`.
 
-wait_notifications(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L383)
+wait_notifications(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L407)
 
 Return received notifications, waiting up to `timeout` for one.
 
@@ -314,7 +361,7 @@ Return type:
 
 [list](https://docs.python.org/3/builtins/stdtypes.html#list)[*Notification*]
 
-*async*wait_notifications_async(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L392)
+*async*wait_notifications_async(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L416)
 
 Like `wait_notifications`, yielding to asyncio while waiting.
 
@@ -324,7 +371,7 @@ Return type:
 
 [list](https://docs.python.org/3/builtins/stdtypes.html#list)[*Notification*]
 
-*abstract*write(*local_buffer*, *remote_buffer*, ***, *async_op=False*, *timeout=None*, *notification=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L444)
+*abstract*write(*local_buffer*, *remote_buffer*, ***, *async_op=False*, *timeout=None*, *notification=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L468)
 
 Write a local view; return Work for async_op=True, otherwise zero.
 
@@ -335,25 +382,43 @@ Return type:
 
 [int](https://docs.python.org/3/builtins/functions.html#int) | [*Work*](../distributed.html#torch.distributed.Work)
 
-*async*write_async(*local_buffer*, *remote_buffer*, ***, *timeout=None*, *notification=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L541)
+*async*write_async(*local_buffer*, *remote_buffer*, ***, *timeout=None*, *notification=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L662)
 
 Write a local view, yielding to asyncio until the transfer finishes.
 
-write_stream(*local_buffer*, *remote_buffer*, ***, *stream=None*, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L476)
+write_batch(*transfers*, ***, *async_op=False*, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L500)
+
+Write each local view to its remote buffer as one batch.
+
+Backends with native batching may override `write_batch`/`read_batch`
+directly (for example, to return a single backend-specific `Work`), or
+override `_submit_batch` to reuse `_BatchWork`. Overrides must
+validate every pair before starting any, honor `timeout`, and follow
+the non-atomic batch contract on `Transport`.
+
+Return type:
+
+[int](https://docs.python.org/3/builtins/functions.html#int) | [Work](../distributed.html#torch.distributed.Work)
+
+*async*write_batch_async(*transfers*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L720)
+
+Write a batch, yielding to asyncio until every transfer finishes.
+
+write_stream(*local_buffer*, *remote_buffer*, ***, *stream=None*, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L592)
 
 Write a local view in order on `stream` (default: current).
 
 Returns once enqueued. Backends with native stream support may override this.
 
-*class*torch.distributed._transport.Memory(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L143)
+*class*torch.distributed._transport.Memory(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L150)
 
 Memory registered with a transport.
 
-*class*torch.distributed._transport.MemoryView(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L70)
+*class*torch.distributed._transport.MemoryView(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L77)
 
 A read-only view of registered memory.
 
-slice(*offset=None*, *length=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L76)
+slice(*offset=None*, *length=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L83)
 
 Return a view of a byte range of this one.
 
@@ -365,11 +430,11 @@ Return type:
 
 [*Self*](https://docs.python.org/3/library/typing.html#typing.Self)
 
-*class*torch.distributed._transport.MutableMemoryView(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L95)
+*class*torch.distributed._transport.MutableMemoryView(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L102)
 
 A view explicitly permitting writes to its registered memory.
 
-*class*torch.distributed._transport.RemoteBuffer(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L103)
+*class*torch.distributed._transport.RemoteBuffer(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L110)
 
 A backend-defined wire descriptor, excluding tensor contents/native handles.
 
@@ -382,7 +447,7 @@ Descriptors grant memory access: exchange them only with authorized peers.
 
 The peer that registered this memory, as addressed by notifications.
 
-slice(*offset=None*, *length=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_api.py#L123)
+slice(*offset=None*, *length=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_api.py#L130)
 
 Return a descriptor for a byte range of this one.
 
@@ -395,7 +460,7 @@ Return type:
 
 [*Self*](https://docs.python.org/3/library/typing.html#typing.Self)
 
-*async*torch.distributed._transport.wait_all(*works*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_work.py#L119)
+*async*torch.distributed._transport.wait_all(*works*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_work.py#L233)
 
 Await Work futures without blocking the asyncio loop.
 
@@ -406,7 +471,7 @@ is timed out or cancelled first. Each Work must support `get_future`.
 This adapter does not select CUDA streams or establish consumer-stream
 ordering; callers must follow their backend's CUDA synchronization contract.
 
-torch.distributed._transport.available_transports()[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_registry.py#L65)
+torch.distributed._transport.available_transports()[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_registry.py#L65)
 
 Return registered and discoverable transport names.
 
@@ -414,7 +479,7 @@ Return type:
 
 [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]
 
-torch.distributed._transport.register_transport(*name*, *factory*, ***, *replace=False*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/_registry.py#L20)
+torch.distributed._transport.register_transport(*name*, *factory*, ***, *replace=False*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/_registry.py#L20)
 
 Register a transport factory for this process.
 
@@ -482,7 +547,7 @@ including previously created views, exported descriptors, and their slices, beco
 Register again and exchange fresh descriptors before resuming transfers.
 
 NIXL transfers return Work objects that retain their request handles until
-completion. `wait_all`, `read_async`, and `write_async` await Work futures.
+completion. `wait_all` and the `*_async` methods await Work futures.
 The NIXL adapter resolves those futures by checking native transfer status.
 Each live transfer owns a distinct request handle.
 Independent requests may overlap; explicitly wait before issuing dependent or
@@ -507,11 +572,12 @@ For pending NIXL work, `get_future` requires a running asyncio loop; the loop
 must remain running to drive that future. Completed work needs no event loop.
 
 Native metadata, registration, request submission, status checks, and cleanup
-calls execute synchronously on the calling thread. Their timeouts bound lock
-acquisition and transfer completion waits, not execution inside NIXL. Python
+calls execute synchronously on the calling thread, except that
+`read_batch_async`/`write_batch_async` submit from a worker thread. Their timeouts bound
+waiting for that thread, lock acquisition, and transfer completion waits, not execution inside NIXL. Python
 cannot interrupt a blocked native call, even when it releases the GIL.
 
-*class*torch.distributed._transport.nixl.NIXLTransport(*device=None*, ***, *plugin='UCX'*, *agent_name=None*, *num_threads=0*, *capture_telemetry=False*, *backend_options=None*, *timeout=30.0*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/nixl/_transport.py#L63)
+*class*torch.distributed._transport.nixl.NIXLTransport(*device=None*, ***, *plugin='UCX'*, *agent_name=None*, *num_threads=0*, *capture_telemetry=False*, *backend_options=None*, *timeout=30.0*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/nixl/_transport.py#L67)
 
 One-sided tensor transport backed by a NIXL plugin.
 
@@ -534,7 +600,11 @@ backoff.
 Tensors must be on CPU or the current accelerator; which accelerators work
 depends on the NIXL build.
 
-*async*close_async(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/distributed/_transport/nixl/_transport.py#L660)
+`write_batch` and `read_batch` issue one NIXL request per remote agent
+and pair of memory types, and load each remote registration's metadata once
+per batch.
+
+*async*close_async(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/distributed/_transport/nixl/_transport.py#L737)
 
 Await outstanding DMA before synchronous native resource cleanup.
 

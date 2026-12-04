@@ -124,6 +124,11 @@ including graphs the consumer did not build. Registering a hook is the opt-in an
 API - the graph fires them; with none registered they are no-ops. Each has a per-graph
 counterpart on [`torch.cuda.CUDAGraph`](generated/torch.cuda.CUDAGraph.html#torch.cuda.CUDAGraph). Live in `torch.cuda.graphs`.
 
+[`torch.cuda.graphs.rewrite_small_memsets()`](generated/torch.cuda.graphs.rewrite_small_memsets.html#torch.cuda.graphs.rewrite_small_memsets) returns a ready-made capture-end hook. It
+replaces small memset nodes - what `zero_()` on a small dense tensor records - with
+fill-kernel nodes, which can replay faster inside a graph of kernels. It is opt-in: register
+it on the graphs, or globally in the application, that were measured to benefit.
+
 | [`register_graph_capture_start_hook`](generated/torch.cuda.graphs.register_graph_capture_start_hook.html#torch.cuda.graphs.register_graph_capture_start_hook) | Register a hook run with each CUDA graph as its capture begins. |
 | --- | --- |
 | [`register_graph_capture_end_hook`](generated/torch.cuda.graphs.register_graph_capture_end_hook.html#torch.cuda.graphs.register_graph_capture_end_hook) | Register a hook run with each CUDA graph when its capture ends, while the captured `cudaGraph_t` is still live (see [`CUDAGraph.register_capture_end_hook()`](generated/torch.cuda.graphs.CUDAGraph.html#torch.cuda.graphs.CUDAGraph.register_capture_end_hook)). |
@@ -131,6 +136,7 @@ counterpart on [`torch.cuda.CUDAGraph`](generated/torch.cuda.CUDAGraph.html#torc
 | [`register_graph_replay_start_hook`](generated/torch.cuda.graphs.register_graph_replay_start_hook.html#torch.cuda.graphs.register_graph_replay_start_hook) | Register a hook run with each CUDA graph at the start of every replay, just before it is launched. |
 | [`register_graph_replay_end_hook`](generated/torch.cuda.graphs.register_graph_replay_end_hook.html#torch.cuda.graphs.register_graph_replay_end_hook) | Register a hook run with each CUDA graph at the end of every replay, once the replay is *enqueued* (the launch is asynchronous, so the GPU work has not completed). |
 | [`register_graph_destroy_hook`](generated/torch.cuda.graphs.register_graph_destroy_hook.html#torch.cuda.graphs.register_graph_destroy_hook) | Register `fn(graph_ids)` to run when a CUDA graph is destroyed. |
+| [`rewrite_small_memsets`](generated/torch.cuda.graphs.rewrite_small_memsets.html#torch.cuda.graphs.rewrite_small_memsets) | Return a capture-end hook that replaces the memset nodes of at most `max_bytes` bytes in the captured graph (what `zero_()` on a small dense tensor records) with fill-kernel nodes, keeping their dependencies, edge data and `mark_kernels` annotations. |
 
 ## Graph Kernel Annotations (prototype)
 
@@ -308,7 +314,7 @@ This package adds support for device memory management implemented in CUDA.
 | --- | --- |
 | [`caching_allocator_enable`](generated/torch.cuda.memory.caching_allocator_enable.html#torch.cuda.memory.caching_allocator_enable) | Enable or disable the CUDA memory allocator. |
 
-*class*torch.cuda.use_mem_pool(*pool*, *device=None*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/cuda/memory.py#L1922)
+*class*torch.cuda.use_mem_pool(*pool*, *device=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/cuda/memory.py#L1922)
 
 A context manager that routes allocations to a given pool.
 
@@ -344,7 +350,7 @@ Contexts that route pinned memory must be exited in reverse order, on
 the thread that entered them; otherwise exiting raises an error and
 changes nothing.
 
-torch.cuda.nccl.version()[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/cuda/nccl.py#L35)
+torch.cuda.nccl.version()[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/cuda/nccl.py#L35)
 
 Returns the version of the NCCL.
 
@@ -519,6 +525,6 @@ cover ownership and cleanup behavior.
 | [`get_num_sms_per_locality_domain`](generated/torch.cuda.green_contexts.get_num_sms_per_locality_domain.html#torch.cuda.green_contexts.get_num_sms_per_locality_domain) | Return CUDA's nominal SM count per locality domain, excluding supplemental SMs. |
 | [`is_localization_supported`](generated/torch.cuda.green_contexts.is_localization_supported.html#torch.cuda.green_contexts.is_localization_supported) | Return whether the software supports localization on a multi-domain GPU. |
 
-torch.cuda.nccl.is_available(*tensors*)[[source]](https://github.com/pytorch/pytorch/blob/5db8822230cf2fd1576ddff7e2abbced166fd20c/torch/cuda/nccl.py#L14)
+torch.cuda.nccl.is_available(*tensors*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/cuda/nccl.py#L14)
 
 This package adds support for NVIDIA Tools Extension (NVTX) used in profiling.

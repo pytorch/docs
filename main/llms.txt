@@ -1293,6 +1293,7 @@
 - [torch.cuda.graphs.register_graph_instantiate_hook](https://docs.pytorch.org/docs/stable/generated/torch.cuda.graphs.register_graph_instantiate_hook.md)
 - [torch.cuda.graphs.register_graph_replay_end_hook](https://docs.pytorch.org/docs/stable/generated/torch.cuda.graphs.register_graph_replay_end_hook.md)
 - [torch.cuda.graphs.register_graph_replay_start_hook](https://docs.pytorch.org/docs/stable/generated/torch.cuda.graphs.register_graph_replay_start_hook.md)
+- [torch.cuda.graphs.rewrite_small_memsets](https://docs.pytorch.org/docs/stable/generated/torch.cuda.graphs.rewrite_small_memsets.md)
 - [GreenContext](https://docs.pytorch.org/docs/stable/generated/torch.cuda.green_contexts.GreenContext.md)
 - [SMPartition](https://docs.pytorch.org/docs/stable/generated/torch.cuda.green_contexts.SMPartition.md)
 - [torch.cuda.green_contexts.get_num_locality_domains](https://docs.pytorch.org/docs/stable/generated/torch.cuda.green_contexts.get_num_locality_domains.md)
