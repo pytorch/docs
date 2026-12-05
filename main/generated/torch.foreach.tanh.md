@@ -1,6 +1,6 @@
 # torch.foreach.tanh
 
-torch.foreach.tanh(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...][[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/foreach/__init__.py#L656)
+torch.foreach.tanh(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...][[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/foreach/__init__.py#L656)
 
 Applies [`torch.tanh()`](torch.tanh.html#torch.tanh) to each tensor in `inputs`.
 

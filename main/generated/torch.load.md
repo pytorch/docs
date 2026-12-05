@@ -1,6 +1,6 @@
 # torch.load
 
-torch.load(*f*, *map_location=None*, *pickle_module=pickle*, ***, *weights_only=True*, *mmap=None*, ***pickle_load_args*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/serialization.py#L1316)
+torch.load(*f*, *map_location=None*, *pickle_module=pickle*, ***, *weights_only=True*, *mmap=None*, ***pickle_load_args*)[[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/serialization.py#L1317)
 
 Loads an object saved with [`torch.save()`](torch.save.html#torch.save) from a file.
 
@@ -56,7 +56,9 @@ See [torch.load with weights_only=True](../notes/serialization.html#weights-only
 and the checkpoint contains sparse tensors, their invariants (e.g.
 index bounds) are always validated to prevent malformed indices from
 causing out-of-bounds reads later; this is an O(nnz) scan per sparse
-tensor and may be slow for large checkpoints.
+tensor and may be slow for large checkpoints. `weights_only=True`
+requires the zipfile format; checkpoints saved before PyTorch 1.6 or
+with `_use_new_zipfile_serialization=False` are rejected.
 - **mmap** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)*|**None*) - Indicates whether the file should be mapped rather than loading all the storages into memory.
 Typically, tensor storages in the file will first be moved from disk to CPU memory, after which they
 are moved to the location that they were tagged with when saving, or specified by `map_location`. This

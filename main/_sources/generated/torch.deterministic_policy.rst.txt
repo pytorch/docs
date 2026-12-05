@@ -1,0 +1,6 @@
+﻿torch.deterministic\_policy
+===========================
+
+.. currentmodule:: torch
+
+.. autofunction:: deterministic_policy

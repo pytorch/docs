@@ -1,6 +1,6 @@
 # torch.save
 
-torch.save(*obj*, *f*, *pickle_module=pickle*, *pickle_protocol=2*, *_use_new_zipfile_serialization=True*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/serialization.py#L945)
+torch.save(*obj*, *f*, *pickle_module=pickle*, *pickle_protocol=2*, *_use_new_zipfile_serialization=True*)[[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/serialization.py#L945)
 
 Saves an object to a disk file.
 
@@ -28,9 +28,10 @@ PyTorch preserves storage sharing across serialization. See
 Note
 
 The 1.6 release of PyTorch switched `torch.save` to use a new
-zipfile-based file format. `torch.load` still retains the ability to
-load files in the old format. If for any reason you want `torch.save`
-to use the old format, pass the kwarg `_use_new_zipfile_serialization=False`.
+zipfile-based file format. `torch.load` can still load files in the old
+format, but only with `weights_only=False`. If for any reason you want
+`torch.save` to use the old format, pass the kwarg
+`_use_new_zipfile_serialization=False`.
 
 Example
 

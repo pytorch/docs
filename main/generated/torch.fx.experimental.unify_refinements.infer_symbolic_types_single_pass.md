@@ -1,5 +1,5 @@
 # torch.fx.experimental.unify_refinements.infer_symbolic_types_single_pass
 
-torch.fx.experimental.unify_refinements.infer_symbolic_types_single_pass(*traced*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/fx/experimental/unify_refinements.py#L22)
+torch.fx.experimental.unify_refinements.infer_symbolic_types_single_pass(*traced*)[[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/fx/experimental/unify_refinements.py#L22)
 
 Calls our symbolic inferencer once.

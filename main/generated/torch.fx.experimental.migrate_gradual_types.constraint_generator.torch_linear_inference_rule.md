@@ -1,6 +1,6 @@
 # torch.fx.experimental.migrate_gradual_types.constraint_generator.torch_linear_inference_rule
 
-torch.fx.experimental.migrate_gradual_types.constraint_generator.torch_linear_inference_rule(*n*, *symbols*, *constraints*, *counter*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/fx/experimental/migrate_gradual_types/constraint_generator.py#L1449)
+torch.fx.experimental.migrate_gradual_types.constraint_generator.torch_linear_inference_rule(*n*, *symbols*, *constraints*, *counter*)[[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/fx/experimental/migrate_gradual_types/constraint_generator.py#L1449)
 
 Return type:
 

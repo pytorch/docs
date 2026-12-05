@@ -1,0 +1,6 @@
+﻿torch.xpu.memory.caching\_allocator\_delete
+===========================================
+
+.. currentmodule:: torch.xpu.memory
+
+.. autofunction:: caching_allocator_delete

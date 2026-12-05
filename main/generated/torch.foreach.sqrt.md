@@ -1,6 +1,6 @@
 # torch.foreach.sqrt
 
-torch.foreach.sqrt(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...][[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/foreach/__init__.py#L634)
+torch.foreach.sqrt(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...][[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/foreach/__init__.py#L634)
 
 Applies [`torch.sqrt()`](torch.sqrt.html#torch.sqrt) to each tensor in `inputs`.
 

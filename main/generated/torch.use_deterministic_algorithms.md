@@ -1,6 +1,6 @@
 # torch.use_deterministic_algorithms
 
-torch.use_deterministic_algorithms(*mode*, ***, *warn_only=False*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/__init__.py#L1804)
+torch.use_deterministic_algorithms(*mode*, ***, *warn_only=False*)[[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/__init__.py#L1810)
 
 Sets whether PyTorch operations must use "deterministic"
 algorithms. That is, algorithms which, given the same input, and when
@@ -18,6 +18,12 @@ Note
 
 [`torch.set_deterministic_debug_mode()`](torch.set_deterministic_debug_mode.html#torch.set_deterministic_debug_mode) offers an alternative
 interface for this feature.
+
+Note
+
+This sets the process-wide default. Inside a
+[`torch.deterministic_policy()`](torch.deterministic_policy.html#torch.deterministic_policy) scope, the scope's setting stays in
+effect for that thread until the scope exits.
 
 The following normally-nondeterministic operations will act
 deterministically when `mode=True`:
@@ -123,9 +129,11 @@ See the documentation for that attribute for more information.
 Note that deterministic operations tend to have worse performance than
 nondeterministic operations.
 
-When this setting is turned on, the Inductor deterministic mode is also tuned on
-automatically. In deterministic mode, Inductor would avoid doing on device benchmarking
-that affect numerics. This includes:
+When deterministic algorithms are enabled for the current thread, Inductor uses
+its deterministic mode even if `torch._inductor.config.deterministic` is False.
+This function does not modify that flag: an independent Inductor opt-in remains
+in effect when deterministic algorithms are disabled. In deterministic mode,
+Inductor avoids on-device benchmarking that can affect numerics. This includes:
 
 > - don't pad matmul input shapes. Without enabling deterministic mode, Inductor would do
 > benchmarking to check if padding matmul shape is beneficial.

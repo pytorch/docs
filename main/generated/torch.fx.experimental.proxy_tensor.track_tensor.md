@@ -1,3 +1,3 @@
 # torch.fx.experimental.proxy_tensor.track_tensor
 
-torch.fx.experimental.proxy_tensor.track_tensor(*tensor*, *proxy*, ***, *constant*, *tracer*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/fx/experimental/proxy_tensor.py#L905)
+torch.fx.experimental.proxy_tensor.track_tensor(*tensor*, *proxy*, ***, *constant*, *tracer*)[[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/fx/experimental/proxy_tensor.py#L905)

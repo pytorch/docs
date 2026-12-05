@@ -1,8 +1,8 @@
 # CallMethodKey
 
-*class*torch.fx.experimental.symbolic_shapes.CallMethodKey(*name: 'str'*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/fx/experimental/symbolic_shapes.py#L1248)
+*class*torch.fx.experimental.symbolic_shapes.CallMethodKey(*name: 'str'*)[[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/fx/experimental/symbolic_shapes.py#L1248)
 
-get(*o*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/fx/experimental/symbolic_shapes.py#L1255)
+get(*o*)[[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/fx/experimental/symbolic_shapes.py#L1255)
 
 Call the method on object
 

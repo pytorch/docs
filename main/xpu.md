@@ -68,6 +68,8 @@ This package is lazily initialized, so you can always import it, and use
 
 | [`XPUPluggableAllocator`](generated/torch.xpu.memory.XPUPluggableAllocator.html#torch.xpu.memory.XPUPluggableAllocator) | XPU memory allocator loaded dynamically from a shared library. |
 | --- | --- |
+| [`caching_allocator_alloc`](generated/torch.xpu.memory.caching_allocator_alloc.html#torch.xpu.memory.caching_allocator_alloc) | Perform a memory allocation using the XPU memory allocator. |
+| [`caching_allocator_delete`](generated/torch.xpu.memory.caching_allocator_delete.html#torch.xpu.memory.caching_allocator_delete) | Delete memory allocated using the XPU memory allocator. |
 | [`change_current_allocator`](generated/torch.xpu.memory.change_current_allocator.html#torch.xpu.memory.change_current_allocator) | Change the currently used memory allocator to be the one provided. |
 | [`empty_cache`](generated/torch.xpu.memory.empty_cache.html#torch.xpu.memory.empty_cache) | Release all unoccupied cached memory currently held by the caching allocator so that those can be used in other XPU application. |
 | [`get_per_process_memory_fraction`](generated/torch.xpu.memory.get_per_process_memory_fraction.html#torch.xpu.memory.get_per_process_memory_fraction) | Retrieve the memory fraction currently set for a process on a given XPU device. |
@@ -85,7 +87,7 @@ This package is lazily initialized, so you can always import it, and use
 | [`set_per_process_memory_fraction`](generated/torch.xpu.memory.set_per_process_memory_fraction.html#torch.xpu.memory.set_per_process_memory_fraction) | Set the memory fraction for a single process on XPU device. |
 | [`MemPool`](generated/torch.xpu.memory.MemPool.html#torch.xpu.memory.MemPool) | MemPool represents a pool of memory in a caching allocator. |
 
-*class*torch.xpu.use_mem_pool(*pool*, *device=None*)[[source]](https://github.com/pytorch/pytorch/blob/709c9372c946fb26203f0b9e0484ec1a2ce7b6c5/torch/xpu/memory.py#L604)
+*class*torch.xpu.use_mem_pool(*pool*, *device=None*)[[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/xpu/memory.py#L657)
 
 A context manager that routes allocations to a given pool.
 
