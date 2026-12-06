@@ -1,6 +1,6 @@
 # torch.mps.stream
 
-torch.mps.stream(*stream*)[[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/mps/streams.py#L66)
+torch.mps.stream(*stream*)[[source]](https://github.com/pytorch/pytorch/blob/79f8393d62864712919865e5fe9656411f57b0f2/torch/mps/streams.py#L66)
 
 Context manager that selects a given stream.
 

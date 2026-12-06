@@ -1,6 +1,6 @@
 # torch.cuda.memory.memory_cached
 
-torch.cuda.memory.memory_cached(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/cuda/memory.py#L628)
+torch.cuda.memory.memory_cached(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/79f8393d62864712919865e5fe9656411f57b0f2/torch/cuda/memory.py#L628)
 
 Deprecated; see `memory_reserved()`.
 

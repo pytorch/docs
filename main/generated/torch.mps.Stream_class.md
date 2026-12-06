@@ -14,7 +14,7 @@ Parameters:
 the stream. If `device` is `None` (default) or a negative
 integer, this will use the current device.
 
-query()[[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/mps/streams.py#L50)
+query()[[source]](https://github.com/pytorch/pytorch/blob/79f8393d62864712919865e5fe9656411f57b0f2/torch/mps/streams.py#L50)
 
 Check if all the work submitted has been completed.
 
@@ -26,6 +26,6 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-synchronize()[[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/mps/streams.py#L46)
+synchronize()[[source]](https://github.com/pytorch/pytorch/blob/79f8393d62864712919865e5fe9656411f57b0f2/torch/mps/streams.py#L46)
 
 Wait for all the kernels in this stream to complete.

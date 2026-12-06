@@ -1,5 +1,5 @@
 # torch.optim.swa_utils.get_swa_avg_fn
 
-torch.optim.swa_utils.get_swa_avg_fn()[[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/optim/swa_utils.py#L153)
+torch.optim.swa_utils.get_swa_avg_fn()[[source]](https://github.com/pytorch/pytorch/blob/79f8393d62864712919865e5fe9656411f57b0f2/torch/optim/swa_utils.py#L153)
 
 Get the function applying stochastic weight average (SWA) across a single param.

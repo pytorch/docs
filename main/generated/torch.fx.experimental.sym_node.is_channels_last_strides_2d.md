@@ -1,6 +1,6 @@
 # torch.fx.experimental.sym_node.is_channels_last_strides_2d
 
-torch.fx.experimental.sym_node.is_channels_last_strides_2d(*sizes*, *strides*)[[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/fx/experimental/sym_node.py#L1878)
+torch.fx.experimental.sym_node.is_channels_last_strides_2d(*sizes*, *strides*)[[source]](https://github.com/pytorch/pytorch/blob/79f8393d62864712919865e5fe9656411f57b0f2/torch/fx/experimental/sym_node.py#L1878)
 
 Return type:
 

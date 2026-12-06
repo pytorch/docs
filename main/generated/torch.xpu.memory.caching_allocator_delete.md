@@ -1,6 +1,6 @@
 # torch.xpu.memory.caching_allocator_delete
 
-torch.xpu.memory.caching_allocator_delete(*mem_ptr*)[[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/xpu/memory.py#L79)
+torch.xpu.memory.caching_allocator_delete(*mem_ptr*)[[source]](https://github.com/pytorch/pytorch/blob/79f8393d62864712919865e5fe9656411f57b0f2/torch/xpu/memory.py#L79)
 
 Delete memory allocated using the XPU memory allocator.
 

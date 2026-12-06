@@ -1,10 +1,10 @@
 # ConvAddReLU2d
 
-*class*torch.ao.nn.intrinsic.modules.fused.ConvAddReLU2d(*conv*, *add*, *relu*)[[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/ao/nn/intrinsic/modules/fused.py#L308)
+*class*torch.ao.nn.intrinsic.modules.fused.ConvAddReLU2d(*conv*, *add*, *relu*)[[source]](https://github.com/pytorch/pytorch/blob/79f8393d62864712919865e5fe9656411f57b0f2/torch/ao/nn/intrinsic/modules/fused.py#L308)
 
 This is a sequential container which calls the Conv2d, add, Relu.
 During quantization this will be replaced with the corresponding fused module.
 
-forward(*x1*, *x2*)[[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/ao/nn/intrinsic/modules/fused.py#L317)
+forward(*x1*, *x2*)[[source]](https://github.com/pytorch/pytorch/blob/79f8393d62864712919865e5fe9656411f57b0f2/torch/ao/nn/intrinsic/modules/fused.py#L317)
 
 Applies convolution to x1, adds the result to x2, and applies ReLU.

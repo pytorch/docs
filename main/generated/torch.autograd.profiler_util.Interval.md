@@ -1,7 +1,7 @@
 # Interval
 
-*class*torch.autograd.profiler_util.Interval(*start*, *end*)[[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/autograd/profiler_util.py#L551)
+*class*torch.autograd.profiler_util.Interval(*start*, *end*)[[source]](https://github.com/pytorch/pytorch/blob/79f8393d62864712919865e5fe9656411f57b0f2/torch/autograd/profiler_util.py#L551)
 
-elapsed_us()[[source]](https://github.com/pytorch/pytorch/blob/ff6cc28c8aa4a5ef7752f13c1a539958ce7670b5/torch/autograd/profiler_util.py#L556)
+elapsed_us()[[source]](https://github.com/pytorch/pytorch/blob/79f8393d62864712919865e5fe9656411f57b0f2/torch/autograd/profiler_util.py#L556)
 
 Returns the length of the interval
