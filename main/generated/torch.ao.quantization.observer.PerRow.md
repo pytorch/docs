@@ -1,6 +1,6 @@
 # PerRow
 
-*class*torch.ao.quantization.observer.PerRow[[source]](https://github.com/pytorch/pytorch/blob/79f8393d62864712919865e5fe9656411f57b0f2/torch/ao/quantization/observer.py#L1787)
+*class*torch.ao.quantization.observer.PerRow[[source]](https://github.com/pytorch/pytorch/blob/72017a466d80ebaa0a4f3f86034e25cef5b34a72/torch/ao/quantization/observer.py#L1787)
 
 Represents row-wise granularity in quantization.
 

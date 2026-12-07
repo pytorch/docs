@@ -1,6 +1,6 @@
 # torch.func._random.normal_
 
-torch.func._random.normal_(*key*, *result*, ***, *mean=0.0*, *std=1.0*)[[source]](https://github.com/pytorch/pytorch/blob/79f8393d62864712919865e5fe9656411f57b0f2/torch/func/_random.py#L168)
+torch.func._random.normal_(*key*, *result*, ***, *mean=0.0*, *std=1.0*)[[source]](https://github.com/pytorch/pytorch/blob/72017a466d80ebaa0a4f3f86034e25cef5b34a72/torch/func/_random.py#L168)
 
 Fill `result` in-place with normal random values from a PRNG key.
 

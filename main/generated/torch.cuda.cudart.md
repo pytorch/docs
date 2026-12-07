@@ -1,6 +1,6 @@
 # torch.cuda.cudart
 
-torch.cuda.cudart()[[source]](https://github.com/pytorch/pytorch/blob/79f8393d62864712919865e5fe9656411f57b0f2/torch/cuda/__init__.py#L643)
+torch.cuda.cudart()[[source]](https://github.com/pytorch/pytorch/blob/72017a466d80ebaa0a4f3f86034e25cef5b34a72/torch/cuda/__init__.py#L643)
 
 Retrieves the CUDA runtime API module.
 
