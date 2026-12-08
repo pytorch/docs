@@ -1,6 +1,6 @@
 # torch.fx.experimental.proxy_tensor.get_proxy_mode
 
-torch.fx.experimental.proxy_tensor.get_proxy_mode()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/fx/experimental/proxy_tensor.py#L3596)
+torch.fx.experimental.proxy_tensor.get_proxy_mode()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/fx/experimental/proxy_tensor.py#L3605)
 
 Current the currently active proxy tracing mode, or None if
 we are not currently tracing. This includes pre-dispatch proxy

@@ -47,14 +47,17 @@ definitions and then copy them verbatim into your code without needing to change
 An autocast that is already active when `export()` is called is not
 recorded in the graph. Export still traces under it, so the dtypes in the
 graph follow it, but the graph has none of the casts that autocast inserts.
-To keep the autocast when you export with the default `strict=False`, do
-one of these:
+To keep the autocast, do one of these:
 
 - Enter [`torch.autocast`](../../../amp.html#torch.autocast) inside `forward`. Export records it as a
 region of the graph. A submodule called inside the region cannot be
 swapped or preserved by `unflatten()`, so for
-a model you plan to unflatten, enter the autocast inside the submodules
-instead.
+a submodule you plan to swap or preserve, enter the autocast inside that
+submodule instead, and export with the default `strict=False`. With
+`strict=True`, export currently puts an autocast region inside a
+submodule into the top-level module, so unflatten moves the region out
+of that submodule, and fails for a submodule listed in
+`preserve_module_call_signature`.
 - Call the module returned by `ExportedProgram.module()` inside the
 same autocast. This adds nothing to the program, so every caller has to
 enter the autocast.
@@ -62,10 +65,6 @@ enter the autocast.
 `ExportedProgram.run_decompositions()` or
 [`torch._inductor.aoti_compile_and_package()`](../torch.compiler_aot_inductor.html#torch._inductor.aoti_compile_and_package). This adds the casts to
 the lowered program, so run the lowered program outside the autocast.
-
-With `strict=True`, export currently traces an autocast region in
-`forward` without its autocast, so dtypes in and after that region can be
-wrong.
 
 Parameters:
 
@@ -577,7 +576,7 @@ Return type:
 
 [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [*Any*](https://docs.python.org/3/library/typing.html#typing.Any)] | [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[*Any*](https://docs.python.org/3/library/typing.html#typing.Any)] | [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[*Any*](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-torch.export.save(*ep*, *f*, ***, *extra_files=None*, *opset_version=None*, *pickle_protocol=2*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/export/__init__.py#L291)
+torch.export.save(*ep*, *f*, ***, *extra_files=None*, *opset_version=None*, *pickle_protocol=2*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/export/__init__.py#L290)
 
 Warning
 
@@ -622,7 +621,7 @@ extra_files = {"foo.txt": b"bar".decode("utf-8")}
 torch.export.save(ep, "exported_program.pt2", extra_files=extra_files)
 ```
 
-torch.export.load(*f*, ***, *extra_files=None*, *expected_opset_version=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/export/__init__.py#L363)
+torch.export.load(*f*, ***, *extra_files=None*, *expected_opset_version=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/export/__init__.py#L362)
 
 Warning
 
@@ -737,7 +736,7 @@ Return type:
 
 *PT2ArchiveContents*
 
-torch.export.draft_export(*mod*, *args*, *kwargs=None*, ***, *dynamic_shapes=None*, *preserve_module_call_signature=()*, *strict=False*, *prefer_deferred_runtime_asserts_over_guards=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/export/__init__.py#L517)
+torch.export.draft_export(*mod*, *args*, *kwargs=None*, ***, *dynamic_shapes=None*, *preserve_module_call_signature=()*, *strict=False*, *prefer_deferred_runtime_asserts_over_guards=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/export/__init__.py#L516)
 
 A version of torch.export.export which is designed to consistently produce
 an ExportedProgram, even if there are potential soundness issues, and to
@@ -808,7 +807,7 @@ Return type:
 
 *UnflattenedModule*
 
-torch.export.register_dataclass(*cls*, ***, *serialized_type_name=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/export/__init__.py#L553)
+torch.export.register_dataclass(*cls*, ***, *serialized_type_name=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/export/__init__.py#L552)
 
 Registers a dataclass as a valid input/output type for `torch.export.export()`.
 

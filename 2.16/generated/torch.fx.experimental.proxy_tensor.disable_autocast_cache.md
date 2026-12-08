@@ -1,6 +1,6 @@
 # torch.fx.experimental.proxy_tensor.disable_autocast_cache
 
-torch.fx.experimental.proxy_tensor.disable_autocast_cache()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/fx/experimental/proxy_tensor.py#L2610)
+torch.fx.experimental.proxy_tensor.disable_autocast_cache()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/fx/experimental/proxy_tensor.py#L2613)
 
 Return type:
 

@@ -32,7 +32,7 @@ compiled region. See [torch.compile has different autograd semantics](user_guide
 
 ## Autocasting
 
-torch.amp.autocast_mode.is_autocast_available(*device_type*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/amp/autocast_mode.py#L28)
+torch.amp.autocast_mode.is_autocast_available(*device_type*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/amp/autocast_mode.py#L30)
 
 Return a bool indicating if autocast is available on `device_type`.
 
@@ -46,7 +46,7 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-*class*torch.autocast(*device_type*, *dtype=None*, *enabled=True*, *cache_enabled=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/amp/autocast_mode.py#L52)
+*class*torch.autocast(*device_type*, *dtype=None*, *enabled=True*, *cache_enabled=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/amp/autocast_mode.py#L54)
 
 Instances of `autocast` serve as context managers or decorators that
 allow regions of your script to run in mixed precision.
@@ -228,7 +228,7 @@ Default: `None`
 - **cache_enabled** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)*,**optional*) - Whether the weight cache inside autocast should be enabled.
 Default: `True`
 
-torch.amp.custom_fwd(*fwd=None*, ***, *device_type*, *cast_inputs=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/amp/autocast_mode.py#L444)
+torch.amp.custom_fwd(*fwd=None*, ***, *device_type*, *cast_inputs=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/amp/autocast_mode.py#L528)
 
 Create a helper decorator for `forward` methods of custom autograd functions.
 
@@ -251,7 +251,7 @@ Note
 If the decorated `forward` is called outside an autocast-enabled region,
 `custom_fwd` is a no-op and `cast_inputs` has no effect.
 
-torch.amp.custom_bwd(*bwd=None*, ***, *device_type*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/amp/autocast_mode.py#L503)
+torch.amp.custom_bwd(*bwd=None*, ***, *device_type*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/amp/autocast_mode.py#L587)
 
 Create a helper decorator for backward methods of custom autograd functions.
 
