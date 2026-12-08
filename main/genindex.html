@@ -85,7 +85,7 @@ window.addEventListener("load", () => mermaid.run());
 
 <meta name="llm:navigation-file" content="https://docs.pytorch.org/docs/stable/llms.txt">
 <meta name="llm:sitemap" content="https://docs.pytorch.org/docs/stable/sitemap.xml">
-<meta name="llm:version" content="main (2.17.0a0+git72017a4 )">
+<meta name="llm:version" content="main (2.17.0a0+git2f14b60 )">
 <meta name="llm:project" content="PyTorch">
 <meta name="llm:page-type" content="documentation">
 <link rel="alternate" type="text/plain" href="https://docs.pytorch.org/docs/stable/llms.txt" title="LLM Navigation Guide">
@@ -191,7 +191,7 @@ window.addEventListener("load", () => mermaid.run());
   fbq('track', 'PageView');
 </script>
 <script>
-  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git72017a4 )');
+  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git2f14b60 )');
 </script>
 <noscript>
   <img height="1" width="1" src="https://www.facebook.com/tr?id=243028289693773&ev=PageView&noscript=1" />
@@ -13120,6 +13120,12 @@ document.write(`
       </ul></li>
       <li><a href="special.html#torch.special.legendre_polynomial_p">legendre_polynomial_p() (in module torch.special)</a>
 </li>
+      <li><a href="distributed/transport.html#torch.distributed._transport.Storage.length">length (torch.distributed._transport.Storage property)</a>
+
+      <ul>
+        <li><a href="distributed/transport.html#torch.distributed._transport.StorageView.length">(torch.distributed._transport.StorageView property)</a>
+</li>
+      </ul></li>
       <li><a href="generated/torch.lerp.html#torch.lerp">lerp() (in module torch)</a>
 
       <ul>
@@ -13496,10 +13502,10 @@ document.write(`
         <li><a href="distributed/tensor.html#torch.distributed.tensor.placement_types.Shard.local_shard_size_and_offset">(torch.distributed.tensor.placement_types.Shard static method)</a>
 </li>
       </ul></li>
-      <li><a href="notes/local_tensor_tutorial.html#torch.distributed._local_tensor.local_tensor_mode">local_tensor_mode() (in module torch.distributed._local_tensor)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="notes/local_tensor_tutorial.html#torch.distributed._local_tensor.local_tensor_mode">local_tensor_mode() (in module torch.distributed._local_tensor)</a>
+</li>
       <li><a href="distributed/rpc.html#torch.distributed.rpc.PyRRef.local_value">local_value() (torch.distributed.rpc.PyRRef method)</a>
 </li>
       <li><a href="distributed/elastic/agent.html#torch.distributed.elastic.agent.server.local_elastic_agent.LocalElasticAgent">LocalElasticAgent (class in torch.distributed.elastic.agent.server.local_elastic_agent)</a>
@@ -14620,6 +14626,12 @@ document.write(`
       </ul></li>
       <li><a href="generated/torch.cuda.memory.memory_summary.html#torch.cuda.memory.memory_summary">memory_summary() (in module torch.cuda.memory)</a>
 </li>
+      <li><a href="distributed/transport.html#torch.distributed._transport.Storage.memory_type">memory_type (torch.distributed._transport.Storage property)</a>
+
+      <ul>
+        <li><a href="distributed/transport.html#torch.distributed._transport.StorageView.memory_type">(torch.distributed._transport.StorageView property)</a>
+</li>
+      </ul></li>
       <li><a href="generated/torch.cuda.memory_usage.html#torch.cuda.memory_usage">memory_usage() (in module torch.cuda)</a>
 
       <ul>
@@ -16563,6 +16575,12 @@ document.write(`
 </li>
       <li><a href="distributed.html#torch.distributed.monitored_barrier">monitored_barrier() (in module torch.distributed)</a>
 </li>
+      <li><a href="distributed/transport.html#torch.distributed._transport.mooncake.MooncakeStorage">MooncakeStorage (class in torch.distributed._transport.mooncake)</a>
+</li>
+      <li><a href="distributed/transport.html#torch.distributed._transport.mooncake.MooncakeStorageView">MooncakeStorageView (class in torch.distributed._transport.mooncake)</a>
+</li>
+      <li><a href="distributed/transport.html#torch.distributed._transport.mooncake.MooncakeTransport">MooncakeTransport (class in torch.distributed._transport.mooncake)</a>
+</li>
       <li><a href="fx.html#torch.fx.passes.split_utils.move_non_tensor_nodes_on_boundary">move_non_tensor_nodes_on_boundary() (in module torch.fx.passes.split_utils)</a>
 </li>
       <li><a href="user_guide/torch_compiler/export/api_reference.html#torch.export.passes.move_to_device_pass">move_to_device_pass() (in module torch.export.passes)</a>
@@ -17167,6 +17185,10 @@ document.write(`
         <li><a href="generated/torch.Tensor.nextafter_.html#torch.Tensor.nextafter_">(torch.Tensor method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/transport.html#torch.distributed._transport.nixl.NIXLStorage">NIXLStorage (class in torch.distributed._transport.nixl)</a>
+</li>
+      <li><a href="distributed/transport.html#torch.distributed._transport.nixl.NIXLStorageView">NIXLStorageView (class in torch.distributed._transport.nixl)</a>
+</li>
       <li><a href="distributed/transport.html#torch.distributed._transport.nixl.NIXLTransport">NIXLTransport (class in torch.distributed._transport.nixl)</a>
 </li>
       <li><a href="generated/torch.nn.functional.nll_loss.html#torch.nn.functional.nll_loss">nll_loss() (in module torch.nn.functional)</a>
@@ -17397,8 +17419,12 @@ document.write(`
 </li>
       <li><a href="distributed/fsdp.fully_shard.html#torch.distributed.fsdp.OffloadPolicy">OffloadPolicy (class in torch.distributed.fsdp)</a>
 </li>
-      <li><a href="distributed/checkpoint.html#torch.distributed.checkpoint.metadata.MetadataIndex.offset">offset (torch.distributed.checkpoint.metadata.MetadataIndex attribute)</a>
+      <li><a href="distributed/transport.html#torch.distributed._transport.StorageView.offset">offset (torch.distributed._transport.StorageView property)</a>
+
+      <ul>
+        <li><a href="distributed/checkpoint.html#torch.distributed.checkpoint.metadata.MetadataIndex.offset">(torch.distributed.checkpoint.metadata.MetadataIndex attribute)</a>
 </li>
+      </ul></li>
       <li><a href="distributed/tensor.html#torch.distributed.tensor.placement_types._MaskPartial.offset_dim">offset_dim (torch.distributed.tensor.placement_types._MaskPartial attribute)</a>
 </li>
       <li><a href="distributed/tensor.html#torch.distributed.tensor.placement_types._MaskPartial.offset_shape">offset_shape (torch.distributed.tensor.placement_types._MaskPartial attribute)</a>
@@ -19413,6 +19439,14 @@ document.write(`
         <li><a href="generated/torch.optim.SparseAdam.html#torch.optim.SparseAdam.register_step_pre_hook">(torch.optim.SparseAdam method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/transport.html#torch.distributed._transport.mooncake.MooncakeTransport.register_storage">register_storage() (torch.distributed._transport.mooncake.MooncakeTransport method)</a>
+
+      <ul>
+        <li><a href="distributed/transport.html#torch.distributed._transport.nixl.NIXLTransport.register_storage">(torch.distributed._transport.nixl.NIXLTransport method)</a>
+</li>
+        <li><a href="distributed/transport.html#torch.distributed._transport.Transport.register_storage">(torch.distributed._transport.Transport method)</a>
+</li>
+      </ul></li>
       <li><a href="library.html#torch.library.Library.register_symm_mem_args">register_symm_mem_args() (torch.library.Library method)</a>
 </li>
       <li><a href="distributed/elastic/timer.html#torch.distributed.elastic.timer.TimerServer.register_timers">register_timers() (torch.distributed.elastic.timer.TimerServer method)</a>
@@ -21340,6 +21374,8 @@ document.write(`
       <ul>
         <li><a href="distributed/transport.html#torch.distributed._transport.RemoteBuffer.slice">(torch.distributed._transport.RemoteBuffer method)</a>
 </li>
+        <li><a href="distributed/transport.html#torch.distributed._transport.StorageView.slice">(torch.distributed._transport.StorageView method)</a>
+</li>
       </ul></li>
       <li><a href="generated/torch.slice_copy.html#torch.slice_copy">slice_copy() (in module torch)</a>
 </li>
@@ -22035,6 +22071,8 @@ document.write(`
       </ul></li>
       <li><a href="distributed.html#torch.distributed.debug.stop_debug_server">stop_debug_server() (in module torch.distributed.debug)</a>
 </li>
+      <li><a href="distributed/transport.html#torch.distributed._transport.Storage">Storage (class in torch.distributed._transport)</a>
+</li>
       <li><a href="generated/torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT.html#torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT.storage">storage() (torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT method)</a>
 
       <ul>
@@ -22066,6 +22104,8 @@ document.write(`
       <li><a href="distributed/checkpoint.html#torch.distributed.checkpoint.StorageReader">StorageReader (class in torch.distributed.checkpoint)</a>
 </li>
       <li><a href="generated/torch.serialization.StorageType.html#torch.serialization.StorageType">StorageType (class in torch.serialization)</a>
+</li>
+      <li><a href="distributed/transport.html#torch.distributed._transport.StorageView">StorageView (class in torch.distributed._transport)</a>
 </li>
       <li><a href="distributed/checkpoint.html#torch.distributed.checkpoint.StorageWriter">StorageWriter (class in torch.distributed.checkpoint)</a>
 </li>
@@ -22935,6 +22975,14 @@ document.write(`
 </li>
       <li><a href="nn.attention.flex_attention.html#torch.nn.attention.flex_attention.BlockMask.to_string">to_string() (torch.nn.attention.flex_attention.BlockMask method)</a>
 </li>
+      <li><a href="distributed/transport.html#torch.distributed._transport.mooncake.MooncakeStorage.to_view">to_view() (torch.distributed._transport.mooncake.MooncakeStorage method)</a>
+
+      <ul>
+        <li><a href="distributed/transport.html#torch.distributed._transport.nixl.NIXLStorage.to_view">(torch.distributed._transport.nixl.NIXLStorage method)</a>
+</li>
+        <li><a href="distributed/transport.html#torch.distributed._transport.Storage.to_view">(torch.distributed._transport.Storage method)</a>
+</li>
+      </ul></li>
       <li><a href="profiler.html#torch.profiler.profile.toggle_collection_dynamic">toggle_collection_dynamic() (torch.profiler.profile method)</a>
 </li>
       <li><a href="user_guide/torch_compiler/export/api_reference.html#torch.export.graph_signature.InputKind.TOKEN">TOKEN (torch.export.graph_signature.InputKind attribute)</a>
@@ -25787,6 +25835,8 @@ document.write(`
         <li><a href="user_guide/torch_compiler/export/api_reference.html#module-torch.export.pt2_archive">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     torch.export.pt2_archive.constants
 
@@ -25794,8 +25844,6 @@ document.write(`
         <li><a href="user_guide/torch_compiler/export/api_reference.html#module-torch.export.pt2_archive.constants">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     torch.export.unflatten
 
@@ -29218,6 +29266,8 @@ document.write(`
       <li><a href="distributed.html#torch.distributed.ProcessGroup.unregister_post_hook">unregister_post_hook() (torch.distributed.ProcessGroup method)</a>
 </li>
       <li><a href="distributed.html#torch.distributed.ProcessGroup.unregister_pre_hook">unregister_pre_hook() (torch.distributed.ProcessGroup method)</a>
+</li>
+      <li><a href="distributed/transport.html#torch.distributed._transport.Transport.unregister_storage">unregister_storage() (torch.distributed._transport.Transport method)</a>
 </li>
       <li><a href="generated/torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT.html#torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT.unsafe_chunk">unsafe_chunk() (torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT method)</a>
 

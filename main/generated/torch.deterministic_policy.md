@@ -1,6 +1,6 @@
 # torch.deterministic_policy
 
-torch.deterministic_policy(*debug_mode*)[[source]](https://github.com/pytorch/pytorch/blob/72017a466d80ebaa0a4f3f86034e25cef5b34a72/torch/__init__.py#L2047)
+torch.deterministic_policy(*debug_mode*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/__init__.py#L2050)
 
 Context manager that overrides the deterministic debug mode for the
 current OS thread until the scope exits. Calls to

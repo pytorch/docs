@@ -1,6 +1,6 @@
 # torch.cuda.gds.gds_register_buffer
 
-torch.cuda.gds.gds_register_buffer(*s*)[[source]](https://github.com/pytorch/pytorch/blob/72017a466d80ebaa0a4f3f86034e25cef5b34a72/torch/cuda/gds.py#L75)
+torch.cuda.gds.gds_register_buffer(*s*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/cuda/gds.py#L75)
 
 Registers a storage on a CUDA device as a GDS buffer.
 
@@ -16,4 +16,4 @@ Example:
 
 Parameters:
 
-**s** (*Storage*) - Buffer to register.
+**s** ([*Storage*](../distributed/transport.html#torch.distributed._transport.Storage)) - Buffer to register.

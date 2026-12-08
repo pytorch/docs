@@ -1,6 +1,6 @@
 # torch.mps.current_stream
 
-torch.mps.current_stream()[[source]](https://github.com/pytorch/pytorch/blob/72017a466d80ebaa0a4f3f86034e25cef5b34a72/torch/mps/streams.py#L88)
+torch.mps.current_stream()[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/mps/streams.py#L88)
 
 Return the currently selected [`Stream`](torch.mps.Stream_class.html#torch.mps.Stream).
 

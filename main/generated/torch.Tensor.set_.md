@@ -12,7 +12,7 @@ storage, offset, size, and stride.
 
 Parameters:
 
-- **source** ([*Tensor*](../tensors.html#torch.Tensor)*or**Storage*) - the tensor or storage to use
+- **source** ([*Tensor*](../tensors.html#torch.Tensor)*or*[*Storage*](../distributed/transport.html#torch.distributed._transport.Storage)) - the tensor or storage to use
 - **storage_offset** ([*int*](https://docs.python.org/3/builtins/functions.html#int)*,**optional*) - the offset in the storage
 - **size** ([*torch.Size*](../size.html#torch.Size)*,**optional*) - the desired size. Defaults to the size of the source.
 - **stride** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple)*,**optional*) - the desired stride. Defaults to C-contiguous strides.

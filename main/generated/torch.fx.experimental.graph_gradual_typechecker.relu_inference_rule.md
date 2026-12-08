@@ -1,6 +1,6 @@
 # torch.fx.experimental.graph_gradual_typechecker.relu_inference_rule
 
-torch.fx.experimental.graph_gradual_typechecker.relu_inference_rule(*n*, *module_instance*)[[source]](https://github.com/pytorch/pytorch/blob/72017a466d80ebaa0a4f3f86034e25cef5b34a72/torch/fx/experimental/graph_gradual_typechecker.py#L460)
+torch.fx.experimental.graph_gradual_typechecker.relu_inference_rule(*n*, *module_instance*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/fx/experimental/graph_gradual_typechecker.py#L460)
 
 Input and output shapes should be equal.
 

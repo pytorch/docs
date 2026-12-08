@@ -1,6 +1,6 @@
 # torch.use_deterministic_algorithms
 
-torch.use_deterministic_algorithms(*mode*, ***, *warn_only=False*)[[source]](https://github.com/pytorch/pytorch/blob/72017a466d80ebaa0a4f3f86034e25cef5b34a72/torch/__init__.py#L1810)
+torch.use_deterministic_algorithms(*mode*, ***, *warn_only=False*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/__init__.py#L1810)
 
 Sets whether PyTorch operations must use "deterministic"
 algorithms. That is, algorithms which, given the same input, and when
@@ -62,7 +62,8 @@ deterministically when `mode=True`:
 > - [`torch.Tensor.index_copy()`](torch.Tensor.index_copy.html#torch.Tensor.index_copy) when called on a CPU or CUDA tensor
 > - [`torch.Tensor.scatter()`](torch.Tensor.scatter.html#torch.Tensor.scatter) when src type is Tensor and called on CUDA tensor
 > - [`torch.Tensor.scatter_reduce()`](torch.Tensor.scatter_reduce.html#torch.Tensor.scatter_reduce) when `reduce='sum'` or `reduce='mean'` and called on CUDA tensor
-> - [`torch.nn.MaxPool3d`](torch.nn.MaxPool3d.html#torch.nn.MaxPool3d) when attempting to differentiate a CUDA tensor
+> - [`torch.nn.MaxPool3d`](torch.nn.MaxPool3d.html#torch.nn.MaxPool3d) and [`torch.nn.functional.max_pool3d()`](torch.nn.functional.max_pool3d.html#torch.nn.functional.max_pool3d)
+> with `return_indices=True` when attempting to differentiate a CUDA or XPU tensor
 > - [`torch.nn.functional.interpolate()`](torch.nn.functional.interpolate.html#torch.nn.functional.interpolate) with `mode='bilinear'` and `antialias=False`
 > when attempting to differentiate a CUDA tensor
 > - [`torch.nn.Embedding`](torch.nn.Embedding.html#torch.nn.Embedding) when attempting to differentiate a CUDA tensor
@@ -79,6 +80,8 @@ deterministically when `mode=True`:
 The following normally-nondeterministic operations will throw a
 [`RuntimeError`](https://docs.python.org/3/builtins/exceptions.html#RuntimeError) when `mode=True`:
 
+> - [`torch.nn.MaxPool3d`](torch.nn.MaxPool3d.html#torch.nn.MaxPool3d) and [`torch.nn.functional.max_pool3d()`](torch.nn.functional.max_pool3d.html#torch.nn.functional.max_pool3d)
+> with `return_indices=False` when attempting to differentiate a CUDA or XPU tensor
 > - [`torch.nn.AvgPool3d`](torch.nn.AvgPool3d.html#torch.nn.AvgPool3d) when attempting to differentiate a CUDA tensor
 > - [`torch.nn.AdaptiveAvgPool2d`](torch.nn.AdaptiveAvgPool2d.html#torch.nn.AdaptiveAvgPool2d) when attempting to differentiate a CUDA tensor
 > - [`torch.nn.AdaptiveAvgPool3d`](torch.nn.AdaptiveAvgPool3d.html#torch.nn.AdaptiveAvgPool3d) when attempting to differentiate a CUDA tensor

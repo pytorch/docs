@@ -1,6 +1,6 @@
 # HostMemPool
 
-*class*torch.cuda.memory.HostMemPool(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/72017a466d80ebaa0a4f3f86034e25cef5b34a72/torch/cuda/memory.py#L1842)
+*class*torch.cuda.memory.HostMemPool(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/cuda/memory.py#L1842)
 
 HostMemPool represents a pool of pinned (page-locked) host memory in the
 CUDA host caching allocator, with no device memory.
@@ -19,7 +19,7 @@ Deleting the pool frees its cached blocks, or, if a graph keeps the pool,
 the reset of the last such graph does; what remains is freed by a later
 `torch.accelerator.empty_host_cache()`.
 
-*classmethod*from_py_allocator(*alloc_fn*, *free_fn*)[[source]](https://github.com/pytorch/pytorch/blob/72017a466d80ebaa0a4f3f86034e25cef5b34a72/torch/cuda/memory.py#L1864)
+*classmethod*from_py_allocator(*alloc_fn*, *free_fn*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/cuda/memory.py#L1864)
 
 Create a HostMemPool whose blocks Python callbacks allocate and free.
 
@@ -46,7 +46,7 @@ Return type:
 
 Returns the ID of this pool as a tuple of two ints.
 
-use_count()[[source]](https://github.com/pytorch/pytorch/blob/72017a466d80ebaa0a4f3f86034e25cef5b34a72/torch/cuda/memory.py#L1896)
+use_count()[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/cuda/memory.py#L1896)
 
 Returns the reference count of this pool: 1 for the pool object, plus
 one for each open `use_mem_pool` context and each graph that keeps it.

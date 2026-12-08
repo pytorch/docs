@@ -1,6 +1,6 @@
 # get_qat_module_classes
 
-*class*torch.ao.quantization.backend_config.utils.get_qat_module_classes(*backend_config*)[[source]](https://github.com/pytorch/pytorch/blob/72017a466d80ebaa0a4f3f86034e25cef5b34a72/torch/ao/quantization/backend_config/utils.py#L39)
+*class*torch.ao.quantization.backend_config.utils.get_qat_module_classes(*backend_config*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/ao/quantization/backend_config/utils.py#L39)
 
 Return type:
 
