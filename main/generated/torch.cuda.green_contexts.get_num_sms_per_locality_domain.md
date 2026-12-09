@@ -1,6 +1,6 @@
 # torch.cuda.green_contexts.get_num_sms_per_locality_domain
 
-torch.cuda.green_contexts.get_num_sms_per_locality_domain(*device_id=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/cuda/green_contexts.py#L75)
+torch.cuda.green_contexts.get_num_sms_per_locality_domain(*device_id=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/cuda/green_contexts.py#L75)
 
 Return CUDA's nominal SM count per locality domain, excluding supplemental SMs.
 

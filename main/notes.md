@@ -25,3 +25,4 @@
 - [Serialization semantics](notes/serialization.html)
 - [TensorIterator (Python)](notes/tensor_iterator.html)
 - [Windows FAQ](notes/windows.html)
+- [XPU guide](notes/xpu.html)

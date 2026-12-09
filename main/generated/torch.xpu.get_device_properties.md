@@ -1,6 +1,6 @@
 # torch.xpu.get_device_properties
 
-torch.xpu.get_device_properties(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/xpu/__init__.py#L523)
+torch.xpu.get_device_properties(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/xpu/__init__.py#L524)
 
 Get the properties of a device. Returns _XpuDeviceProperties containing the following device properties:
 
@@ -28,7 +28,8 @@ Get the properties of a device. Returns _XpuDeviceProperties containing the foll
 - `has_subgroup_2d_block_io` (bool): whether 2D block I/O for efficient matrix multiplication is supported.
 - `is_integrated_gpu` (bool): whether the device is an integrated GPU (iGPU).
 - `total_memory` (int): device global memory in bytes.
-- `gpu_subslice_count` (int): number of subslice.
+- `gpu_subslice_count` (int): number of subslices. Deprecated, use `xe_core_count` instead.
+- `xe_core_count` (int): number of Xe cores (formerly known as subslices).
 - `architecture` (int): device architecture identifier (experimental).
 - `type` (str): device type, e.g. 'cpu', 'gpu', accelerator', 'host', 'unknown'.
 - `uuid` (Any): device UUID (Universal Unique ID), 16 bytes.

@@ -45,7 +45,7 @@ The built-in backends declare their fields in a versioned JSON envelope; binary
 metadata is base64-encoded. Unknown fields, versions, backends, and invalid field
 types are rejected. Tensor contents and native handles are never serialized.
 
-torch.distributed._transport.new_transport(*backend*, *device=None*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_registry.py#L72)
+torch.distributed._transport.new_transport(*backend*, *device=None*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_registry.py#L72)
 
 Construct a one-sided transport, optionally restricting tensor devices.
 
@@ -98,7 +98,7 @@ async def push_weights(trainer, source, remote):
  await trainer.close_async(timeout=30.0)
 ```
 
-*class*torch.distributed._transport.Transport(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L244)
+*class*torch.distributed._transport.Transport(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L244)
 
 Base class for one-sided tensor transports.
 
@@ -169,7 +169,7 @@ asserted by the sender, not authenticated. Storage transfers reject
 notifications with `ValueError`; backends make this check before raising
 `NotImplementedError` for unsupported notifications.
 
-*abstract*bind(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L332)
+*abstract*bind(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L332)
 
 Bind the endpoint and return its opaque connection URL.
 
@@ -181,18 +181,18 @@ Return type:
 
 [bytes](https://docs.python.org/3/builtins/stdtypes.html#bytes)
 
-*abstract*close(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L883)
+*abstract*close(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L883)
 
 Drain outstanding operations and release transport resources.
 
-*async*close_async(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L887)
+*async*close_async(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L887)
 
 Await cleanup when supported by the backend.
 
 Unlike `close`, this must not block the event loop while waiting for
 transfers. Blocking prototype backends do not implement this method.
 
-*abstract*connect(*peer_url*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L341)
+*abstract*connect(*peer_url*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L341)
 
 Connect to a bound peer and return zero on success.
 
@@ -208,7 +208,7 @@ Return type:
 
 [int](https://docs.python.org/3/builtins/functions.html#int)
 
-connect_rank(*peer_rank*, ***, *store=None*, *rank=None*, *tag*, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L354)
+connect_rank(*peer_rank*, ***, *store=None*, *rank=None*, *tag*, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L354)
 
 Connect to the peer identified by `peer_rank` through a Store.
 
@@ -258,7 +258,7 @@ the peer's slot, so the peer's matching call fails too, unless the peer
 already published and both proceed. Other failures, such as in
 `connect`, do not imply that the peer's call failed.
 
-*abstract*connected()[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L465)
+*abstract*connected()[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L465)
 
 Return whether the endpoint is connected to any peer.
 
@@ -266,7 +266,7 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-max_notification_size()[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L474)
+max_notification_size()[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L474)
 
 Return the largest notification payload in bytes; 0 if unsupported.
 
@@ -278,7 +278,7 @@ Return type:
 
 This endpoint's id, as peers see it in notifications and descriptors.
 
-*abstract*read(*local_buffer*, *remote_buffer*, ***, *async_op=False*, *timeout=None*, *notification=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L604)
+*abstract*read(*local_buffer*, *remote_buffer*, ***, *async_op=False*, *timeout=None*, *notification=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L604)
 
 Read into a local view; return Work for async_op=True, otherwise zero.
 
@@ -290,11 +290,11 @@ Return type:
 
 [int](https://docs.python.org/3/builtins/functions.html#int) | [*Work*](../distributed.html#torch.distributed.Work)
 
-*async*read_async(*local_buffer*, *remote_buffer*, ***, *timeout=None*, *notification=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L816)
+*async*read_async(*local_buffer*, *remote_buffer*, ***, *timeout=None*, *notification=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L816)
 
 Read into a local view, yielding to asyncio until the transfer finishes.
 
-read_batch(*transfers*, ***, *async_op=False*, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L640)
+read_batch(*transfers*, ***, *async_op=False*, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L640)
 
 Read each remote buffer or storage view into its local view as one batch.
 
@@ -304,15 +304,15 @@ Return type:
 
 [int](https://docs.python.org/3/builtins/functions.html#int) | [Work](../distributed.html#torch.distributed.Work)
 
-*async*read_batch_async(*transfers*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L854)
+*async*read_batch_async(*transfers*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L854)
 
 Read a batch, yielding to asyncio until every transfer finishes.
 
-read_stream(*local_buffer*, *remote_buffer*, ***, *stream=None*, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L734)
+read_stream(*local_buffer*, *remote_buffer*, ***, *stream=None*, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L734)
 
 Read into a local view in order on `stream` (default: current).
 
-*abstract*register_memory(*tensor*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L526)
+*abstract*register_memory(*tensor*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L526)
 
 Register a contiguous tensor, including after bind/connect or transfers.
 
@@ -322,7 +322,7 @@ Return type:
 
 *Memory*
 
-register_storage(*memory_type*, *location*, *length*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L549)
+register_storage(*memory_type*, *location*, *length*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L549)
 
 Register `length` bytes of storage for local reads and writes.
 
@@ -341,7 +341,7 @@ Return type:
 
 Storage
 
-send_notification(*peer*, *payload*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L478)
+send_notification(*peer*, *payload*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L478)
 
 Send a nonempty `payload` to the connected `peer`.
 
@@ -352,7 +352,7 @@ Return type:
 
 [*Work*](../distributed.html#torch.distributed.Work)
 
-*abstract static*supported()[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L327)
+*abstract static*supported()[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L327)
 
 Return whether the transport can be used in this process.
 
@@ -360,7 +360,7 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-unregister_memory(*memory*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L535)
+unregister_memory(*memory*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L535)
 
 Unregister memory after coordinating with peers to stop remote access.
 
@@ -371,7 +371,7 @@ Register the tensor again and exchange fresh descriptors before reuse.
 Repeating unregistration on the same handle is a no-op while open.
 Backends without this operation raise `NotImplementedError`.
 
-unregister_storage(*storage*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L572)
+unregister_storage(*storage*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L572)
 
 Unregister storage returned by `register_storage`.
 
@@ -383,7 +383,7 @@ open transport raise `RuntimeError`. Repeating unregistration on the
 same handle is a no-op while open. Backends without storage support
 raise `NotImplementedError`.
 
-wait_notifications(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L488)
+wait_notifications(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L488)
 
 Return received notifications, waiting up to `timeout` for one.
 
@@ -395,7 +395,7 @@ Return type:
 
 [list](https://docs.python.org/3/builtins/stdtypes.html#list)[*Notification*]
 
-*async*wait_notifications_async(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L497)
+*async*wait_notifications_async(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L497)
 
 Like `wait_notifications`, yielding to asyncio while waiting.
 
@@ -405,7 +405,7 @@ Return type:
 
 [list](https://docs.python.org/3/builtins/stdtypes.html#list)[*Notification*]
 
-*abstract*write(*local_buffer*, *remote_buffer*, ***, *async_op=False*, *timeout=None*, *notification=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L587)
+*abstract*write(*local_buffer*, *remote_buffer*, ***, *async_op=False*, *timeout=None*, *notification=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L587)
 
 Write a local view; return Work for async_op=True, otherwise zero.
 
@@ -417,11 +417,11 @@ Return type:
 
 [int](https://docs.python.org/3/builtins/functions.html#int) | [*Work*](../distributed.html#torch.distributed.Work)
 
-*async*write_async(*local_buffer*, *remote_buffer*, ***, *timeout=None*, *notification=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L787)
+*async*write_async(*local_buffer*, *remote_buffer*, ***, *timeout=None*, *notification=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L787)
 
 Write a local view, yielding to asyncio until the transfer finishes.
 
-write_batch(*transfers*, ***, *async_op=False*, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L621)
+write_batch(*transfers*, ***, *async_op=False*, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L621)
 
 Write each local view to its remote buffer or storage view as one batch.
 
@@ -435,25 +435,25 @@ Return type:
 
 [int](https://docs.python.org/3/builtins/functions.html#int) | [Work](../distributed.html#torch.distributed.Work)
 
-*async*write_batch_async(*transfers*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L845)
+*async*write_batch_async(*transfers*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L845)
 
 Write a batch, yielding to asyncio until every transfer finishes.
 
-write_stream(*local_buffer*, *remote_buffer*, ***, *stream=None*, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L713)
+write_stream(*local_buffer*, *remote_buffer*, ***, *stream=None*, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L713)
 
 Write a local view in order on `stream` (default: current).
 
 Returns once enqueued. Backends with native stream support may override this.
 
-*class*torch.distributed._transport.Memory(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L151)
+*class*torch.distributed._transport.Memory(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L151)
 
 Memory registered with a transport.
 
-*class*torch.distributed._transport.MemoryView(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L78)
+*class*torch.distributed._transport.MemoryView(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L78)
 
 A read-only view of registered memory.
 
-slice(*offset=None*, *length=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L84)
+slice(*offset=None*, *length=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L84)
 
 Return a view of a byte range of this one.
 
@@ -465,11 +465,11 @@ Return type:
 
 [*Self*](https://docs.python.org/3/library/typing.html#typing.Self)
 
-*class*torch.distributed._transport.MutableMemoryView(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L103)
+*class*torch.distributed._transport.MutableMemoryView(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L103)
 
 A view explicitly permitting writes to its registered memory.
 
-*class*torch.distributed._transport.RemoteBuffer(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L111)
+*class*torch.distributed._transport.RemoteBuffer(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L111)
 
 A backend-defined wire descriptor, excluding tensor contents/native handles.
 
@@ -482,7 +482,7 @@ Descriptors grant memory access: exchange them only with authorized peers.
 
 The peer that registered this memory, as addressed by notifications.
 
-slice(*offset=None*, *length=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L131)
+slice(*offset=None*, *length=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L131)
 
 Return a descriptor for a byte range of this one.
 
@@ -495,7 +495,7 @@ Return type:
 
 [*Self*](https://docs.python.org/3/library/typing.html#typing.Self)
 
-*class*torch.distributed._transport.Storage(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L207)
+*class*torch.distributed._transport.Storage(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L207)
 
 A file, object, or block range registered with a transport.
 
@@ -510,7 +510,7 @@ Registered length in bytes.
 
 `"FILE"`, `"OBJ"`, or `"BLOCK"`.
 
-to_view(*offset=None*, *length=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L225)
+to_view(*offset=None*, *length=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L225)
 
 Return a local-only view addressing a byte range of this storage.
 
@@ -518,7 +518,7 @@ Return type:
 
 *StorageView*
 
-*class*torch.distributed._transport.StorageView(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L166)
+*class*torch.distributed._transport.StorageView(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L166)
 
 A local-only byte range in storage registered with a transport.
 
@@ -536,7 +536,7 @@ Length of this view in bytes.
 
 Byte offset of this view from the start of the registered storage.
 
-slice(*offset=None*, *length=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_api.py#L188)
+slice(*offset=None*, *length=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_api.py#L188)
 
 Return a view of a byte range of this one.
 
@@ -548,7 +548,7 @@ Return type:
 
 [*Self*](https://docs.python.org/3/library/typing.html#typing.Self)
 
-*async*torch.distributed._transport.wait_all(*works*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_work.py#L233)
+*async*torch.distributed._transport.wait_all(*works*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_work.py#L233)
 
 Await Work futures without blocking the asyncio loop.
 
@@ -559,7 +559,7 @@ is timed out or cancelled first. Each Work must support `get_future`.
 This adapter does not select CUDA streams or establish consumer-stream
 ordering; callers must follow their backend's CUDA synchronization contract.
 
-torch.distributed._transport.available_transports()[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_registry.py#L65)
+torch.distributed._transport.available_transports()[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_registry.py#L65)
 
 Return registered and discoverable transport names.
 
@@ -567,7 +567,7 @@ Return type:
 
 [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]
 
-torch.distributed._transport.register_transport(*name*, *factory*, ***, *replace=False*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/_registry.py#L20)
+torch.distributed._transport.register_transport(*name*, *factory*, ***, *replace=False*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/_registry.py#L20)
 
 Register a transport factory for this process.
 
@@ -719,7 +719,7 @@ calls execute synchronously on the calling thread, except that
 waiting for that thread, lock acquisition, and transfer completion waits, not execution inside NIXL. Python
 cannot interrupt a blocked native call, even when it releases the GIL.
 
-*class*torch.distributed._transport.nixl.NIXLTransport(*device=None*, ***, *plugin='UCX'*, *agent_name=None*, *num_threads=0*, *capture_telemetry=False*, *backend_options=None*, *timeout=30.0*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/nixl/_transport.py#L77)
+*class*torch.distributed._transport.nixl.NIXLTransport(*device=None*, ***, *plugin='UCX'*, *agent_name=None*, *num_threads=0*, *capture_telemetry=False*, *backend_options=None*, *timeout=30.0*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/nixl/_transport.py#L77)
 
 One-sided tensor transport backed by a NIXL plugin.
 
@@ -750,7 +750,7 @@ depends on the NIXL build.
 and pair of memory types, and load each remote registration's metadata once
 per batch.
 
-*async*close_async(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/nixl/_transport.py#L908)
+*async*close_async(***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/nixl/_transport.py#L908)
 
 Await outstanding DMA before synchronous native resource cleanup.
 
@@ -758,7 +758,7 @@ Cancellation/timeout retains resources and rejects new submissions.
 Retry close after pending work completes. Native cleanup is not
 interruptible; peer access must already have been stopped externally.
 
-register_storage(*memory_type*, *location*, *length*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/nixl/_transport.py#L382)
+register_storage(*memory_type*, *location*, *length*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/nixl/_transport.py#L382)
 
 Register storage with the plugin for local reads and writes.
 
@@ -772,11 +772,11 @@ Return type:
 
 *NIXLStorage*
 
-*class*torch.distributed._transport.nixl.NIXLStorage(*transport*, *registration*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/nixl/_memory.py#L117)
+*class*torch.distributed._transport.nixl.NIXLStorage(*transport*, *registration*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/nixl/_memory.py#L117)
 
 A file, object, or block range registered with a NIXL storage plugin.
 
-to_view(*offset=None*, *length=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/nixl/_memory.py#L134)
+to_view(*offset=None*, *length=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/nixl/_memory.py#L134)
 
 Return a local-only view addressing a byte range of this storage.
 
@@ -784,7 +784,7 @@ Return type:
 
 *NIXLStorageView*
 
-*class*torch.distributed._transport.nixl.NIXLStorageView(*storage*, *offset*, *length*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/nixl/_memory.py#L88)
+*class*torch.distributed._transport.nixl.NIXLStorageView(*storage*, *offset*, *length*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/nixl/_memory.py#L88)
 
 A local-only byte range in NIXL-registered storage.
 
@@ -845,7 +845,7 @@ aligned to the file system's direct I/O block size. TENT does not support
 notifications. Each FILE registration holds file descriptors until the
 transport closes, so scope a transport to a bounded set of files.
 
-*class*torch.distributed._transport.mooncake.MooncakeTransport(*device=None*, ***, *host=None*, *protocol='rdma'*, *device_name=''*, *metadata_server='P2PHANDSHAKE'*, *segment_name=None*, *timeout=30.0*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/mooncake/_transport.py#L86)
+*class*torch.distributed._transport.mooncake.MooncakeTransport(*device=None*, ***, *host=None*, *protocol='rdma'*, *device_name=''*, *metadata_server='P2PHANDSHAKE'*, *segment_name=None*, *timeout=30.0*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/mooncake/_transport.py#L86)
 
 One-sided tensor transport backed by Mooncake's Transfer Engine.
 
@@ -901,7 +901,7 @@ With TENT, `register_storage()` registers local files. TENT may open
 them with `O_DIRECT`; file offsets, lengths and local buffers should then
 be aligned to the file system's direct I/O block size.
 
-register_storage(*memory_type*, *location*, *length*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/mooncake/_transport.py#L420)
+register_storage(*memory_type*, *location*, *length*, ***, *timeout=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/mooncake/_transport.py#L420)
 
 Register the first `length` bytes of a local file.
 
@@ -917,11 +917,11 @@ Return type:
 
 *MooncakeStorage*
 
-*class*torch.distributed._transport.mooncake.MooncakeStorage(*transport*, *registration*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/mooncake/_memory.py#L114)
+*class*torch.distributed._transport.mooncake.MooncakeStorage(*transport*, *registration*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/mooncake/_memory.py#L114)
 
 A file range registered with a Mooncake transport.
 
-to_view(*offset=None*, *length=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/mooncake/_memory.py#L131)
+to_view(*offset=None*, *length=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/mooncake/_memory.py#L131)
 
 Return a local-only view addressing a byte range of this storage.
 
@@ -929,6 +929,6 @@ Return type:
 
 *MooncakeStorageView*
 
-*class*torch.distributed._transport.mooncake.MooncakeStorageView(*storage*, *offset*, *length*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/distributed/_transport/mooncake/_memory.py#L85)
+*class*torch.distributed._transport.mooncake.MooncakeStorageView(*storage*, *offset*, *length*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/distributed/_transport/mooncake/_memory.py#L85)
 
 A local-only byte range in a Mooncake-registered file.

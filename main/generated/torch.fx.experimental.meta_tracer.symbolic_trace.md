@@ -1,6 +1,6 @@
 # torch.fx.experimental.meta_tracer.symbolic_trace
 
-torch.fx.experimental.meta_tracer.symbolic_trace(*root*, *meta_args=None*, *concrete_args=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/fx/experimental/meta_tracer.py#L359)
+torch.fx.experimental.meta_tracer.symbolic_trace(*root*, *meta_args=None*, *concrete_args=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/fx/experimental/meta_tracer.py#L359)
 
 Return type:
 

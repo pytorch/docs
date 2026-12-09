@@ -1,10 +1,11 @@
 # torch.xpu
 
-This package introduces support for the XPU backend, specifically tailored for
-Intel GPU optimization.
+This package adds support for the XPU backend, enabling PyTorch to run on Intel GPUs.
 
-This package is lazily initialized, so you can always import it, and use
+It is lazily initialized, so you can always import it and use
 [`is_available()`](generated/torch.xpu.is_available.html#torch.xpu.is_available) to determine if your system supports XPU.
+
+[XPU guide](notes/xpu.html#xpu-guide) has more details about working with XPU.
 
 | [`StreamContext`](generated/torch.xpu.StreamContext.html#torch.xpu.StreamContext) | Context-manager that selects a given stream. |
 | --- | --- |
@@ -87,7 +88,7 @@ This package is lazily initialized, so you can always import it, and use
 | [`set_per_process_memory_fraction`](generated/torch.xpu.memory.set_per_process_memory_fraction.html#torch.xpu.memory.set_per_process_memory_fraction) | Set the memory fraction for a single process on XPU device. |
 | [`MemPool`](generated/torch.xpu.memory.MemPool.html#torch.xpu.memory.MemPool) | MemPool represents a pool of memory in a caching allocator. |
 
-*class*torch.xpu.use_mem_pool(*pool*, *device=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/xpu/memory.py#L657)
+*class*torch.xpu.use_mem_pool(*pool*, *device=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/xpu/memory.py#L657)
 
 A context manager that routes allocations to a given pool.
 

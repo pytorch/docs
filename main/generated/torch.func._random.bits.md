@@ -1,6 +1,6 @@
 # torch.func._random.bits
 
-torch.func._random.bits(*key*, **shape*, *dtype=None*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/func/_random.py#L632)
+torch.func._random.bits(*key*, **shape*, *dtype=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/func/_random.py#L632)
 
 Generate raw random bits from a PRNG key.
 

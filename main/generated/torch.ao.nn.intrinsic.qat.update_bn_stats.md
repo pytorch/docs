@@ -1,3 +1,3 @@
 # update_bn_stats
 
-*class*torch.ao.nn.intrinsic.qat.update_bn_stats(*mod*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/ao/nn/intrinsic/qat/modules/conv_fused.py#L950)
+*class*torch.ao.nn.intrinsic.qat.update_bn_stats(*mod*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/ao/nn/intrinsic/qat/modules/conv_fused.py#L950)

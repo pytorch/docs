@@ -114,6 +114,7 @@ The APIs and performance characteristics of these features may change.
 - [Serialization semantics](notes/serialization.html)
 - [TensorIterator (Python)](notes/tensor_iterator.html)
 - [Windows FAQ](notes/windows.html)
+- [XPU guide](notes/xpu.html)
 - [Community](community/index.html)
 
 - [Contributing to PyTorch](https://github.com/pytorch/pytorch/blob/main/CONTRIBUTING.md)

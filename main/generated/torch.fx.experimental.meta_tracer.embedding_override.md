@@ -1,6 +1,6 @@
 # torch.fx.experimental.meta_tracer.embedding_override
 
-torch.fx.experimental.meta_tracer.embedding_override(*self*, *input*)[[source]](https://github.com/pytorch/pytorch/blob/2f14b607577e58cdde59ea58124dff0180739331/torch/fx/experimental/meta_tracer.py#L34)
+torch.fx.experimental.meta_tracer.embedding_override(*self*, *input*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/fx/experimental/meta_tracer.py#L34)
 
 Return type:
 
