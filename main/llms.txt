@@ -1524,6 +1524,8 @@
 - [torch.foreach.atan_](https://docs.pytorch.org/docs/stable/generated/torch.foreach.atan_.md)
 - [torch.foreach.ceil](https://docs.pytorch.org/docs/stable/generated/torch.foreach.ceil.md)
 - [torch.foreach.ceil_](https://docs.pytorch.org/docs/stable/generated/torch.foreach.ceil_.md)
+- [torch.foreach.clamp](https://docs.pytorch.org/docs/stable/generated/torch.foreach.clamp.md)
+- [torch.foreach.clamp_](https://docs.pytorch.org/docs/stable/generated/torch.foreach.clamp_.md)
 - [torch.foreach.clamp_max](https://docs.pytorch.org/docs/stable/generated/torch.foreach.clamp_max.md)
 - [torch.foreach.clamp_max_](https://docs.pytorch.org/docs/stable/generated/torch.foreach.clamp_max_.md)
 - [torch.foreach.clamp_min](https://docs.pytorch.org/docs/stable/generated/torch.foreach.clamp_min.md)

@@ -1,6 +1,6 @@
 # torch.fx.experimental.proxy_tensor.has_proxy_slot
 
-torch.fx.experimental.proxy_tensor.has_proxy_slot(*obj*, *tracer*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/fx/experimental/proxy_tensor.py#L381)
+torch.fx.experimental.proxy_tensor.has_proxy_slot(*obj*, *tracer*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/fx/experimental/proxy_tensor.py#L381)
 
 Return type:
 

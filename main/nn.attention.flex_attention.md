@@ -2,13 +2,13 @@
 
  Sphinx otherwise expands every typing overload into a separate signature. 
 
-torch.nn.attention.flex_attention.flex_attention(*query: [Tensor](tensors.html#torch.Tensor)*, *key: [Tensor](tensors.html#torch.Tensor)*, *value: [Tensor](tensors.html#torch.Tensor)*, *score_mod: [Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor)], [Tensor](tensors.html#torch.Tensor)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *block_mask: BlockMask | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *scale: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *enable_gqa: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False*, *return_lse: [Literal](https://docs.python.org/3/library/typing.html#typing.Literal)[False] = False*, *kernel_options: FlexKernelOptions | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, ***, *return_aux: [None](https://docs.python.org/3/builtins/constants.html#None) = None*) → [Tensor](tensors.html#torch.Tensor)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/nn/attention/flex_attention.py#L2435)
+torch.nn.attention.flex_attention.flex_attention(*query: [Tensor](tensors.html#torch.Tensor)*, *key: [Tensor](tensors.html#torch.Tensor)*, *value: [Tensor](tensors.html#torch.Tensor)*, *score_mod: [Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor)], [Tensor](tensors.html#torch.Tensor)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *block_mask: BlockMask | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *scale: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *enable_gqa: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False*, *return_lse: [Literal](https://docs.python.org/3/library/typing.html#typing.Literal)[False] = False*, *kernel_options: FlexKernelOptions | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, ***, *return_aux: [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *out_dtype: [dtype](tensor_attributes.html#torch.dtype) | [None](https://docs.python.org/3/builtins/constants.html#None) = None*) → [Tensor](tensors.html#torch.Tensor)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/nn/attention/flex_attention.py#L2442)
 
-torch.nn.attention.flex_attention.flex_attention(*query: [Tensor](tensors.html#torch.Tensor)*, *key: [Tensor](tensors.html#torch.Tensor)*, *value: [Tensor](tensors.html#torch.Tensor)*, *score_mod: [Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor)], [Tensor](tensors.html#torch.Tensor)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *block_mask: BlockMask | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *scale: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *enable_gqa: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False*, *return_lse: [Literal](https://docs.python.org/3/library/typing.html#typing.Literal)[True] = False*, *kernel_options: FlexKernelOptions | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, ***, *return_aux: [None](https://docs.python.org/3/builtins/constants.html#None) = None*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor)]
+torch.nn.attention.flex_attention.flex_attention(*query: [Tensor](tensors.html#torch.Tensor)*, *key: [Tensor](tensors.html#torch.Tensor)*, *value: [Tensor](tensors.html#torch.Tensor)*, *score_mod: [Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor)], [Tensor](tensors.html#torch.Tensor)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *block_mask: BlockMask | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *scale: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *enable_gqa: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False*, *return_lse: [Literal](https://docs.python.org/3/library/typing.html#typing.Literal)[True] = False*, *kernel_options: FlexKernelOptions | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, ***, *return_aux: [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *out_dtype: [dtype](tensor_attributes.html#torch.dtype) | [None](https://docs.python.org/3/builtins/constants.html#None) = None*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor)]
 
-torch.nn.attention.flex_attention.flex_attention(*query: [Tensor](tensors.html#torch.Tensor)*, *key: [Tensor](tensors.html#torch.Tensor)*, *value: [Tensor](tensors.html#torch.Tensor)*, *score_mod: [Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor)], [Tensor](tensors.html#torch.Tensor)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *block_mask: BlockMask | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *scale: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *enable_gqa: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False*, *return_lse: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False*, *kernel_options: FlexKernelOptions | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, ***, *return_aux: AuxRequest*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](tensors.html#torch.Tensor), AuxOutput]
+torch.nn.attention.flex_attention.flex_attention(*query: [Tensor](tensors.html#torch.Tensor)*, *key: [Tensor](tensors.html#torch.Tensor)*, *value: [Tensor](tensors.html#torch.Tensor)*, *score_mod: [Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor)], [Tensor](tensors.html#torch.Tensor)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *block_mask: BlockMask | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *scale: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *enable_gqa: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False*, *return_lse: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False*, *kernel_options: FlexKernelOptions | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, ***, *return_aux: AuxRequest*, *out_dtype: [dtype](tensor_attributes.html#torch.dtype) | [None](https://docs.python.org/3/builtins/constants.html#None) = None*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](tensors.html#torch.Tensor), AuxOutput]
 
-torch.nn.attention.flex_attention.flex_attention(*query: [Tensor](tensors.html#torch.Tensor)*, *key: [Tensor](tensors.html#torch.Tensor)*, *value: [Tensor](tensors.html#torch.Tensor)*, *score_mod: [Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor)], [Tensor](tensors.html#torch.Tensor)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *block_mask: BlockMask | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *scale: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *enable_gqa: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False*, *return_lse: [Literal](https://docs.python.org/3/library/typing.html#typing.Literal)[True] = False*, *kernel_options: FlexKernelOptions | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, ***, *return_aux: AuxRequest*) → [Never](https://docs.python.org/3/library/typing.html#typing.Never)
+torch.nn.attention.flex_attention.flex_attention(*query: [Tensor](tensors.html#torch.Tensor)*, *key: [Tensor](tensors.html#torch.Tensor)*, *value: [Tensor](tensors.html#torch.Tensor)*, *score_mod: [Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor)], [Tensor](tensors.html#torch.Tensor)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *block_mask: BlockMask | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *scale: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, *enable_gqa: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False*, *return_lse: [Literal](https://docs.python.org/3/library/typing.html#typing.Literal)[True] = False*, *kernel_options: FlexKernelOptions | [None](https://docs.python.org/3/builtins/constants.html#None) = None*, ***, *return_aux: AuxRequest*, *out_dtype: [dtype](tensor_attributes.html#torch.dtype) | [None](https://docs.python.org/3/builtins/constants.html#None) = None*) → [Never](https://docs.python.org/3/library/typing.html#typing.Never)
 
 This function implements scaled dot product attention with an arbitrary attention score modification function
 described in the [Flex Attention](https://arxiv.org/abs/2412.05496) paper. See also the
@@ -53,6 +53,15 @@ See `FlexKernelOptions` for available options and usage examples.
 - **return_aux** (*Optional**[**AuxRequest**]*) - Specifies which auxiliary outputs to compute and return.
 If None, only the attention output is returned. Use `AuxRequest(lse=True, max_scores=True)`
 to request both auxiliary outputs.
+- **out_dtype** (*Optional**[*[*torch.dtype*](tensor_attributes.html#torch.dtype)*]*) - The dtype of the attention output. Defaults to the
+query dtype. May be a wider `torch.float16`, `torch.bfloat16`, or
+`torch.float32` dtype: as with [`torch.mm()`](generated/torch.mm.html#torch.mm), fp16/bf16 queries support
+`torch.float32`, and fp8 queries support any of the three. The output is
+accumulated in fp32 and stored in `out_dtype`; the attention weights and
+`value` are still rounded to the query dtype before they are multiplied. The
+backward casts the gradient of the output to the input dtype, and gradients of
+`query`, `key`, and `value` keep their input dtypes. Not supported when
+compiling for CPU/MPS or with `BACKEND='FLASH'`/`'FLYDSL'`.
 
 Returns:
 
@@ -84,13 +93,13 @@ torch.nn.attention.flex_attention is a prototype feature in PyTorch.
 Please look forward to a more stable implementation in a future version of PyTorch.
 Read more about feature classification at: [https://pytorch.org/blog/pytorch-feature-classification-changes/#prototype](https://pytorch.org/blog/pytorch-feature-classification-changes/#prototype)
 
-*class*torch.nn.attention.flex_attention.AuxOutput(*lse=None*, *max_scores=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/nn/attention/flex_attention.py#L350)
+*class*torch.nn.attention.flex_attention.AuxOutput(*lse=None*, *max_scores=None*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/nn/attention/flex_attention.py#L353)
 
 Auxiliary outputs from flex_attention operation.
 
 Fields will be None if not requested, or contain the tensor if requested.
 
-*class*torch.nn.attention.flex_attention.AuxRequest(*lse=False*, *max_scores=False*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/nn/attention/flex_attention.py#L340)
+*class*torch.nn.attention.flex_attention.AuxRequest(*lse=False*, *max_scores=False*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/nn/attention/flex_attention.py#L343)
 
 Request which auxiliary outputs to compute from flex_attention.
 
@@ -98,7 +107,7 @@ Each field is a boolean indicating whether that auxiliary output should be compu
 
 ## BlockMask Utilities
 
-torch.nn.attention.flex_attention.create_block_mask(*mask_mod*, *B*, *H*, *Q_LEN*, *KV_LEN*, *device=None*, *BLOCK_SIZE=128*, *_compile=False*, *separate_full_blocks=True*, *compute_dq_write_order=False*, *dq_kv_order=True*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/nn/attention/flex_attention.py#L2024)
+torch.nn.attention.flex_attention.create_block_mask(*mask_mod*, *B*, *H*, *Q_LEN*, *KV_LEN*, *device=None*, *BLOCK_SIZE=128*, *_compile=False*, *separate_full_blocks=True*, *compute_dq_write_order=False*, *dq_kv_order=True*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/nn/attention/flex_attention.py#L2027)
 
 This function creates a block mask tuple from a mask_mod function.
 
@@ -149,7 +158,7 @@ value = torch.randn(1, 1, 8192, 64, device="cuda", dtype=torch.float16)
 output = flex_attention(query, key, value, block_mask=block_mask)
 ```
 
-torch.nn.attention.flex_attention.create_mask(*mod_fn*, *B*, *H*, *Q_LEN*, *KV_LEN*, *device=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/nn/attention/flex_attention.py#L1885)
+torch.nn.attention.flex_attention.create_mask(*mod_fn*, *B*, *H*, *Q_LEN*, *KV_LEN*, *device=None*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/nn/attention/flex_attention.py#L1888)
 
 This function creates a mask tensor from a mod_fn function.
 
@@ -170,7 +179,7 @@ Return type:
 
 mask ([Tensor](tensors.html#torch.Tensor))
 
-torch.nn.attention.flex_attention.and_masks(**mask_mods*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/nn/attention/flex_attention.py#L1830)
+torch.nn.attention.flex_attention.and_masks(**mask_mods*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/nn/attention/flex_attention.py#L1833)
 
 Returns a mask_mod that's the intersection of provided mask_mods
 
@@ -178,7 +187,7 @@ Return type:
 
 [*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[*Tensor*](tensors.html#torch.Tensor), [*Tensor*](tensors.html#torch.Tensor), [*Tensor*](tensors.html#torch.Tensor), [*Tensor*](tensors.html#torch.Tensor)], [*Tensor*](tensors.html#torch.Tensor)]
 
-torch.nn.attention.flex_attention.or_masks(**mask_mods*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/nn/attention/flex_attention.py#L1816)
+torch.nn.attention.flex_attention.or_masks(**mask_mods*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/nn/attention/flex_attention.py#L1819)
 
 Returns a mask_mod that's the union of provided mask_mods
 
@@ -186,7 +195,7 @@ Return type:
 
 [*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[*Tensor*](tensors.html#torch.Tensor), [*Tensor*](tensors.html#torch.Tensor), [*Tensor*](tensors.html#torch.Tensor), [*Tensor*](tensors.html#torch.Tensor)], [*Tensor*](tensors.html#torch.Tensor)]
 
-torch.nn.attention.flex_attention.noop_mask(*batch*, *head*, *token_q*, *token_kv*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/nn/attention/flex_attention.py#L464)
+torch.nn.attention.flex_attention.noop_mask(*batch*, *head*, *token_q*, *token_kv*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/nn/attention/flex_attention.py#L467)
 
 Returns a noop mask_mod
 
@@ -196,7 +205,7 @@ Return type:
 
 ## FlexKernelOptions
 
-*class*torch.nn.attention.flex_attention.FlexKernelOptions[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/nn/attention/flex_attention.py#L155)
+*class*torch.nn.attention.flex_attention.FlexKernelOptions[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/nn/attention/flex_attention.py#L158)
 
 Options for controlling the behavior of FlexAttention kernels.
 
@@ -395,7 +404,7 @@ ROCm-specific waves per execution unit.
 
  Document as_tuple separately so Sphinx does not expand its typing overloads. 
 
-*class*torch.nn.attention.flex_attention.BlockMask(*seq_lengths*, *kv_num_blocks*, *kv_indices*, *full_kv_num_blocks*, *full_kv_indices*, *q_num_blocks*, *q_indices*, *full_q_num_blocks*, *full_q_indices*, *BLOCK_SIZE=(128*, *128)*, *mask_mod=<function noop_mask>*, ***, *dq_write_order=None*, *dq_write_order_full=None*, *dq_kv_order=None*, *dq_kv_order_spt=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/nn/attention/flex_attention.py#L912)
+*class*torch.nn.attention.flex_attention.BlockMask(*seq_lengths*, *kv_num_blocks*, *kv_indices*, *full_kv_num_blocks*, *full_kv_indices*, *q_num_blocks*, *q_indices*, *full_q_num_blocks*, *full_q_indices*, *BLOCK_SIZE=(128*, *128)*, *mask_mod=<function noop_mask>*, ***, *dq_write_order=None*, *dq_write_order_full=None*, *dq_kv_order=None*, *dq_kv_order_spt=None*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/nn/attention/flex_attention.py#L915)
 
 BlockMask is our format for representing a block-sparse attention mask.
 It is somewhat of a cross in-between BCSR and a non-sparse format.
@@ -480,7 +489,7 @@ dq_write_order*: [Tensor](tensors.html#torch.Tensor) | [None](https://docs.pytho
 
 dq_write_order_full*: [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
-*classmethod*from_kv_blocks(*kv_num_blocks*, *kv_indices*, *full_kv_num_blocks=None*, *full_kv_indices=None*, *BLOCK_SIZE=128*, *mask_mod=None*, *seq_lengths=None*, *compute_q_blocks=True*, ***, *dq_write_order=None*, *dq_write_order_full=None*, *dq_kv_order=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/nn/attention/flex_attention.py#L1118)
+*classmethod*from_kv_blocks(*kv_num_blocks*, *kv_indices*, *full_kv_num_blocks=None*, *full_kv_indices=None*, *BLOCK_SIZE=128*, *mask_mod=None*, *seq_lengths=None*, *compute_q_blocks=True*, ***, *dq_write_order=None*, *dq_write_order_full=None*, *dq_kv_order=None*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/nn/attention/flex_attention.py#L1121)
 
 Creates a BlockMask instance from key-value block information.
 
@@ -523,7 +532,7 @@ kv_num_blocks*: [Tensor](tensors.html#torch.Tensor)*
 
 mask_mod*: [Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor)], [Tensor](tensors.html#torch.Tensor)]*
 
-numel()[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/nn/attention/flex_attention.py#L1494)
+numel()[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/nn/attention/flex_attention.py#L1497)
 
 Returns the number of elements (not accounting for sparsity) in the mask.
 
@@ -539,7 +548,7 @@ seq_lengths*: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[i
 
 *property*shape*: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[int](https://docs.python.org/3/builtins/functions.html#int), ...]*
 
-sparsity()[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/nn/attention/flex_attention.py#L1503)
+sparsity()[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/nn/attention/flex_attention.py#L1506)
 
 Computes the percentage of blocks that are sparse (i.e. not computed)
 
@@ -547,7 +556,7 @@ Return type:
 
 [float](https://docs.python.org/3/builtins/functions.html#float)
 
-to(*device*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/nn/attention/flex_attention.py#L1597)
+to(*device*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/nn/attention/flex_attention.py#L1600)
 
 Moves the BlockMask to the specified device.
 
@@ -572,7 +581,7 @@ Instead, it returns a new BlockMask instance where individual tensor attributes
 may or may not be moved to the specified device, depending on their
 current device placement.
 
-to_dense()[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/nn/attention/flex_attention.py#L1516)
+to_dense()[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/nn/attention/flex_attention.py#L1519)
 
 Returns a dense block that is equivalent to the block mask.
 
@@ -580,7 +589,7 @@ Return type:
 
 [*Tensor*](tensors.html#torch.Tensor)
 
-to_string(*grid_size=(20, 20)*, *limit=4*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/nn/attention/flex_attention.py#L1532)
+to_string(*grid_size=(20, 20)*, *limit=4*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/nn/attention/flex_attention.py#L1535)
 
 Returns a string representation of the block mask. Quite nifty.
 
@@ -590,7 +599,7 @@ Return type:
 
 [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-BlockMask.as_tuple(*flatten: [Literal](https://docs.python.org/3/library/typing.html#typing.Literal)[True] = True*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[int](https://docs.python.org/3/builtins/functions.html#int), [int](https://docs.python.org/3/builtins/functions.html#int), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [bool](https://docs.python.org/3/builtins/functions.html#bool) | [None](https://docs.python.org/3/builtins/constants.html#None), [int](https://docs.python.org/3/builtins/functions.html#int), [int](https://docs.python.org/3/builtins/functions.html#int), [Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor)], [Tensor](tensors.html#torch.Tensor)]][[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/nn/attention/flex_attention.py#L1257)
+BlockMask.as_tuple(*flatten: [Literal](https://docs.python.org/3/library/typing.html#typing.Literal)[True] = True*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[int](https://docs.python.org/3/builtins/functions.html#int), [int](https://docs.python.org/3/builtins/functions.html#int), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [bool](https://docs.python.org/3/builtins/functions.html#bool) | [None](https://docs.python.org/3/builtins/constants.html#None), [int](https://docs.python.org/3/builtins/functions.html#int), [int](https://docs.python.org/3/builtins/functions.html#int), [Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor)], [Tensor](tensors.html#torch.Tensor)]][[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/nn/attention/flex_attention.py#L1260)
 
 BlockMask.as_tuple(*flatten: [Literal](https://docs.python.org/3/library/typing.html#typing.Literal)[False]*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[int](https://docs.python.org/3/builtins/functions.html#int), [int](https://docs.python.org/3/builtins/functions.html#int)], [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [Tensor](tensors.html#torch.Tensor) | [None](https://docs.python.org/3/builtins/constants.html#None), [bool](https://docs.python.org/3/builtins/functions.html#bool) | [None](https://docs.python.org/3/builtins/constants.html#None), [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[int](https://docs.python.org/3/builtins/functions.html#int), [int](https://docs.python.org/3/builtins/functions.html#int)], [Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor), [Tensor](tensors.html#torch.Tensor)], [Tensor](tensors.html#torch.Tensor)]]
 

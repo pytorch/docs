@@ -1,6 +1,6 @@
 # SWALR
 
-*class*torch.optim.swa_utils.SWALR(*optimizer*, *swa_lr*, *anneal_epochs=10*, *anneal_strategy='cos'*, *last_epoch=-1*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/optim/swa_utils.py#L441)
+*class*torch.optim.swa_utils.SWALR(*optimizer*, *swa_lr*, *anneal_epochs=10*, *anneal_strategy='cos'*, *last_epoch=-1*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/optim/swa_utils.py#L441)
 
 Anneals the learning rate in each parameter group to a fixed value.
 
@@ -44,7 +44,7 @@ Example
 >>> scheduler.step()
 ```
 
-get_last_lr()[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/optim/lr_scheduler.py#L201)
+get_last_lr()[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/optim/lr_scheduler.py#L201)
 
 Get the most recent learning rates computed by this scheduler.
 
@@ -64,7 +64,7 @@ Note
 The returned [`Tensor`](../tensors.html#torch.Tensor)s are copies, and never alias
 the optimizer's `group["lr"]`s.
 
-get_lr()[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/optim/swa_utils.py#L523)
+get_lr()[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/optim/swa_utils.py#L523)
 
 Compute the next learning rate for each of the optimizer's
 `param_groups`.
@@ -94,7 +94,7 @@ Note
 The returned [`Tensor`](../tensors.html#torch.Tensor)s are copies, and never alias
 the optimizer's `group["lr"]`s.
 
-load_state_dict(*state_dict*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/optim/swa_utils.py#L594)
+load_state_dict(*state_dict*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/optim/swa_utils.py#L594)
 
 Load the scheduler's state.
 
@@ -103,7 +103,7 @@ Parameters:
 **state_dict** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict)) - scheduler state. Should be an object returned
 from a call to `state_dict()`.
 
-state_dict()[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/optim/swa_utils.py#L581)
+state_dict()[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/optim/swa_utils.py#L581)
 
 Return the state of the scheduler as a [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict).
 
@@ -114,7 +114,7 @@ Return type:
 
 [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [*Any*](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-step(*epoch=None*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/optim/lr_scheduler.py#L238)
+step(*epoch=None*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/optim/lr_scheduler.py#L238)
 
 Step the scheduler.
 

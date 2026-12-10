@@ -1,6 +1,6 @@
 # torch.fx.experimental.graph_gradual_typechecker.calculate_out_dimension
 
-torch.fx.experimental.graph_gradual_typechecker.calculate_out_dimension(*d_in*, *module_instance*, *index*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/fx/experimental/graph_gradual_typechecker.py#L367)
+torch.fx.experimental.graph_gradual_typechecker.calculate_out_dimension(*d_in*, *module_instance*, *index*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/fx/experimental/graph_gradual_typechecker.py#L367)
 
 For calculating h_in and w_out according to the conv2D documentation
 

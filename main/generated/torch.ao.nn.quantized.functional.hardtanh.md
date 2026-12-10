@@ -1,6 +1,6 @@
 # hardtanh
 
-*class*torch.ao.nn.quantized.functional.hardtanh(*input*, *min_val=-1.0*, *max_val=1.0*, *inplace=False*)[[source]](https://github.com/pytorch/pytorch/blob/290ec7980ed40cc718c27bf8bfea5ef7fc17225e/torch/ao/nn/quantized/functional.py#L596)
+*class*torch.ao.nn.quantized.functional.hardtanh(*input*, *min_val=-1.0*, *max_val=1.0*, *inplace=False*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/ao/nn/quantized/functional.py#L596)
 
 This is the quantized version of [`hardtanh()`](torch.nn.functional.hardtanh.html#torch.nn.functional.hardtanh).
 

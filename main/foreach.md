@@ -148,6 +148,8 @@ requires a list. This keeps signatures descriptive as operand forms evolve.
 | [`mul_`](generated/torch.foreach.mul_.html#torch.foreach.mul_) | Applies [`torch.mul()`](generated/torch.mul.html#torch.mul) to every tensor in `inputs`. |
 | [`div`](generated/torch.foreach.div.html#torch.foreach.div) | Applies [`torch.div()`](generated/torch.div.html#torch.div) to every tensor in `inputs`. |
 | [`div_`](generated/torch.foreach.div_.html#torch.foreach.div_) | Applies [`torch.div()`](generated/torch.div.html#torch.div) to every tensor in `inputs`. |
+| [`clamp`](generated/torch.foreach.clamp.html#torch.foreach.clamp) | Clamps all elements of every tensor in `inputs` into the range [min,max][\text{min}, \text{max}][min,max]. |
+| [`clamp_`](generated/torch.foreach.clamp_.html#torch.foreach.clamp_) | Clamps all elements of every tensor in `inputs` into the range [min,max][\text{min}, \text{max}][min,max] in-place. |
 | [`clamp_min`](generated/torch.foreach.clamp_min.html#torch.foreach.clamp_min) | Applies [`torch.clamp()`](generated/torch.clamp.html#torch.clamp) to every tensor in `inputs`. |
 | [`clamp_min_`](generated/torch.foreach.clamp_min_.html#torch.foreach.clamp_min_) | Applies [`torch.clamp()`](generated/torch.clamp.html#torch.clamp) to every tensor in `inputs`. |
 | [`clamp_max`](generated/torch.foreach.clamp_max.html#torch.foreach.clamp_max) | Applies [`torch.clamp()`](generated/torch.clamp.html#torch.clamp) to every tensor in `inputs`. |
