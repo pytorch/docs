@@ -59,7 +59,7 @@ the corresponding dimension. For example, if the indices are (1, 2, 3) and the t
 the coordinates are (t0[1], t1[2], t2[3])
 - **dim** (`int`, `list of int`, optional) - the dimension or dimensions to approximate the gradient over. By default
 the partial gradient in every dimension is computed. Note that when `dim` is specified the elements of
-the `spacing` argument must correspond with the specified dims."
+the `spacing` argument must correspond with the specified dims.
 - **edge_order** (`int`, optional) - 1 or 2, for [first-order](https://www.ams.org/journals/mcom/1988-51-184/S0025-5718-1988-0935077-0/S0025-5718-1988-0935077-0.pdf) or
 [second-order](https://www.ams.org/journals/mcom/1988-51-184/S0025-5718-1988-0935077-0/S0025-5718-1988-0935077-0.pdf)
 estimation of the boundary ("edge") values, respectively. Note that when `edge_order` is specified, each

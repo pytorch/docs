@@ -9,7 +9,7 @@ Warning
 
 Prefer using other view functions, like [`torch.Tensor.view()`](torch.Tensor.view.html#torch.Tensor.view) or
 [`torch.Tensor.expand()`](torch.Tensor.expand.html#torch.Tensor.expand), to setting a view's strides manually with
-as_strided, as this function will throw an error on non-standard Pytorch
+as_strided, as this function will throw an error on non-standard PyTorch
 backends (that do not have a concept of stride) and the result will depend
 on the current layout in memory. The constructed view must only refer to
 elements within the Tensor's storage or a runtime error will be thrown.

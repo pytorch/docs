@@ -80,7 +80,7 @@
 
 <meta name="llm:navigation-file" content="https://docs.pytorch.org/docs/stable/llms.txt">
 <meta name="llm:sitemap" content="https://docs.pytorch.org/docs/stable/sitemap.xml">
-<meta name="llm:version" content="main (2.17.0a0+git84b10a5 )">
+<meta name="llm:version" content="main (2.17.0a0+git42170e0 )">
 <meta name="llm:project" content="PyTorch">
 <meta name="llm:page-type" content="api">
 <link rel="alternate" type="text/plain" href="https://docs.pytorch.org/docs/stable/llms.txt" title="LLM Navigation Guide">
@@ -186,7 +186,7 @@
   fbq('track', 'PageView');
 </script>
 <script>
-  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git84b10a5 )');
+  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git42170e0 )');
 </script>
 <noscript>
   <img height="1" width="1" src="https://www.facebook.com/tr?id=243028289693773&ev=PageView&noscript=1" />
@@ -3993,7 +3993,7 @@ For <cite>uint8</cite> the dtype of output is <cite>uint8</cite> itself.</p>
 <dd></dd></dl>
 
 <p>For each row of <code class="xref py py-attr docutils literal notranslate"><span class="pre">input</span></code> in the given dimension <code class="xref py py-attr docutils literal notranslate"><span class="pre">dim</span></code>,
-returns <cite>True</cite> if any element in the row evaluate to <cite>True</cite> and <cite>False</cite> otherwise.</p>
+returns <cite>True</cite> if any element in the row evaluates to <cite>True</cite> and <cite>False</cite> otherwise.</p>
 <p>If <code class="xref py py-attr docutils literal notranslate"><span class="pre">keepdim</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, the output tensor is of the same size
 as <code class="xref py py-attr docutils literal notranslate"><span class="pre">input</span></code> except in the dimension(s) <code class="xref py py-attr docutils literal notranslate"><span class="pre">dim</span></code> where it is of size 1.
 Otherwise, <code class="xref py py-attr docutils literal notranslate"><span class="pre">dim</span></code> is squeezed (see <a class="reference internal" href="torch.squeeze.html#torch.squeeze" title="torch.squeeze"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.squeeze()</span></code></a>), resulting in the
@@ -4382,7 +4382,7 @@ If <code class="docutils literal notranslate"><span class="pre">None</span></cod
        "headline": "torch.any",
        "description": "PyTorch Documentation. Explore PyTorch, an open-source machine learning library that accelerates the path from research prototyping to production deployment.",
        "url": "/generated/torch.any.html",
-       "articleBody": "torch.any# torch.any(input: Tensor, *, out: Tensor | None) \u2192 Tensor# Tests if any element in input evaluates to True. Note This function matches the behaviour of NumPy in returning output of dtype bool for all supported dtypes except uint8. For uint8 the dtype of output is uint8 itself. Parameters: input (Tensor) \u2013 the input tensor. Keyword Arguments: out (Tensor, optional) \u2013 the output tensor. Example: \u003e\u003e\u003e a = torch.rand(1, 2).bool() \u003e\u003e\u003e a tensor([[False, True]], dtype=torch.bool) \u003e\u003e\u003e torch.any(a) tensor(True, dtype=torch.bool) \u003e\u003e\u003e a = torch.arange(0, 3) \u003e\u003e\u003e a tensor([0, 1, 2]) \u003e\u003e\u003e torch.any(a) tensor(True) torch.any(input, dim, keepdim=False, *, out=None) \u2192 Tensor For each row of input in the given dimension dim, returns True if any element in the row evaluate to True and False otherwise. If keepdim is True, the output tensor is of the same size as input except in the dimension(s) dim where it is of size 1. Otherwise, dim is squeezed (see torch.squeeze()), resulting in the output tensor having 1 (or len(dim)) fewer dimension(s). Parameters: input (Tensor) \u2013 the input tensor. dim (int or tuple of ints, optional) \u2013 the dimension or dimensions to reduce. If None, all dimensions are reduced. keepdim (bool, optional) \u2013 whether the output tensor has dim retained or not. Default: False. Keyword Arguments: out (Tensor, optional) \u2013 the output tensor. Example: \u003e\u003e\u003e a = torch.randn(4, 2) \u003c 0 \u003e\u003e\u003e a tensor([[ True, True], [False, True], [ True, True], [False, False]]) \u003e\u003e\u003e torch.any(a, 1) tensor([ True, True, True, False]) \u003e\u003e\u003e torch.any(a, 0) tensor([True, True])",
+       "articleBody": "torch.any# torch.any(input: Tensor, *, out: Tensor | None) \u2192 Tensor# Tests if any element in input evaluates to True. Note This function matches the behaviour of NumPy in returning output of dtype bool for all supported dtypes except uint8. For uint8 the dtype of output is uint8 itself. Parameters: input (Tensor) \u2013 the input tensor. Keyword Arguments: out (Tensor, optional) \u2013 the output tensor. Example: \u003e\u003e\u003e a = torch.rand(1, 2).bool() \u003e\u003e\u003e a tensor([[False, True]], dtype=torch.bool) \u003e\u003e\u003e torch.any(a) tensor(True, dtype=torch.bool) \u003e\u003e\u003e a = torch.arange(0, 3) \u003e\u003e\u003e a tensor([0, 1, 2]) \u003e\u003e\u003e torch.any(a) tensor(True) torch.any(input, dim, keepdim=False, *, out=None) \u2192 Tensor For each row of input in the given dimension dim, returns True if any element in the row evaluates to True and False otherwise. If keepdim is True, the output tensor is of the same size as input except in the dimension(s) dim where it is of size 1. Otherwise, dim is squeezed (see torch.squeeze()), resulting in the output tensor having 1 (or len(dim)) fewer dimension(s). Parameters: input (Tensor) \u2013 the input tensor. dim (int or tuple of ints, optional) \u2013 the dimension or dimensions to reduce. If None, all dimensions are reduced. keepdim (bool, optional) \u2013 whether the output tensor has dim retained or not. Default: False. Keyword Arguments: out (Tensor, optional) \u2013 the output tensor. Example: \u003e\u003e\u003e a = torch.randn(4, 2) \u003c 0 \u003e\u003e\u003e a tensor([[ True, True], [False, True], [ True, True], [False, False]]) \u003e\u003e\u003e torch.any(a, 1) tensor([ True, True, True, False]) \u003e\u003e\u003e torch.any(a, 0) tensor([True, True])",
        "author": {
          "@type": "Organization",
          "name": "PyTorch Contributors",

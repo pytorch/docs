@@ -11,7 +11,7 @@ Note
 
 Backward through `logdet()` internally uses SVD results when `input`
 is not invertible. In this case, double backward through `logdet()` will
-be unstable in when `input` doesn't have distinct singular values. See
+be unstable when `input` doesn't have distinct singular values. See
 [`torch.linalg.svd()`](torch.linalg.svd.html#torch.linalg.svd) for details.
 
 See also

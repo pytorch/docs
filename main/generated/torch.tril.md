@@ -12,7 +12,7 @@ The argument [`diagonal`](torch.diagonal.html#torch.diagonal) controls which dia
 [`diagonal`](torch.diagonal.html#torch.diagonal) = 0, all elements on and below the main diagonal are
 retained. A positive value includes just as many diagonals above the main
 diagonal, and similarly a negative value excludes just as many diagonals below
-the main diagonal. The main diagonal are the set of indices
+the main diagonal. The main diagonal is the set of indices
 {(i,i)}\lbrace (i, i) \rbrace{(i,i)} for i∈[0,min⁡{d1,d2}−1]i \in [0, \min\{d_{1}, d_{2}\} - 1]i∈[0,min{d1​,d2​}−1] where
 d1,d2d_{1}, d_{2}d1​,d2​ are the dimensions of the matrix.
 

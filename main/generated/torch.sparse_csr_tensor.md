@@ -4,7 +4,7 @@ torch.sparse_csr_tensor(*crow_indices*, *col_indices*, *values*, *size=None*, **
 
 Constructs a [sparse tensor in CSR (Compressed Sparse Row)](../sparse.html#sparse-csr-docs) with specified
 values at the given `crow_indices` and `col_indices`. Sparse matrix multiplication operations
-in CSR format are typically faster than that for sparse tensors in COO format. Make you have a look
+in CSR format are typically faster than that for sparse tensors in COO format. Make sure you have a look
 at [the note on the data type of the indices](../sparse.html#sparse-csr-docs).
 
 Note
@@ -27,9 +27,9 @@ row.
 - **col_indices** (*array_like*) - Column coordinates of each element in
 values. (B+1)-dimensional tensor with the same length
 as values.
-- **values** (*array_list*) - Initial values for the tensor. Can be a list,
+- **values** (*array_like*) - Initial values for the tensor. Can be a list,
 tuple, NumPy `ndarray`, scalar, and other types that
-represents a (1+K)-dimensional tensor where `K` is the number
+represent a (1+K)-dimensional tensor where `K` is the number
 of dense dimensions.
 - **size** (list, tuple, [`torch.Size`](../size.html#torch.Size), optional) - Size of the
 sparse tensor: `(*batchsize, nrows, ncols, *densesize)`. If

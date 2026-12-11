@@ -435,7 +435,7 @@ Accessing this property is equivalent to calling [`adjoint()`](generated/torch.a
 | [`Tensor.index_fill_`](generated/torch.Tensor.index_fill_.html#torch.Tensor.index_fill_) | Fills the elements of the `self` tensor with value `value` by selecting the indices in the order given in `index`. |
 | [`Tensor.index_fill`](generated/torch.Tensor.index_fill.html#torch.Tensor.index_fill) | Out-of-place version of [`torch.Tensor.index_fill_()`](generated/torch.Tensor.index_fill_.html#torch.Tensor.index_fill_). |
 | [`Tensor.index_put_`](generated/torch.Tensor.index_put_.html#torch.Tensor.index_put_) | Puts values from the tensor `values` into the tensor `self` using the indices specified in `indices` (which is a tuple of Tensors). |
-| [`Tensor.index_put`](generated/torch.Tensor.index_put.html#torch.Tensor.index_put) | Out-place version of [`index_put_()`](generated/torch.Tensor.index_put_.html#torch.Tensor.index_put_). |
+| [`Tensor.index_put`](generated/torch.Tensor.index_put.html#torch.Tensor.index_put) | Out-of-place version of [`index_put_()`](generated/torch.Tensor.index_put_.html#torch.Tensor.index_put_). |
 | [`Tensor.index_reduce_`](generated/torch.Tensor.index_reduce_.html#torch.Tensor.index_reduce_) | Accumulate the elements of `source` into the `self` tensor by accumulating to the indices in the order given in `index` using the reduction given by the `reduce` argument. |
 | [`Tensor.index_reduce`](generated/torch.Tensor.index_reduce.html#torch.Tensor.index_reduce) | |
 | [`Tensor.index_select`](generated/torch.Tensor.index_select.html#torch.Tensor.index_select) | See [`torch.index_select()`](generated/torch.index_select.html#torch.index_select) |
@@ -486,7 +486,7 @@ Accessing this property is equivalent to calling [`adjoint()`](generated/torch.a
 | [`Tensor.log1p_`](generated/torch.Tensor.log1p_.html#torch.Tensor.log1p_) | In-place version of [`log1p()`](generated/torch.Tensor.log1p.html#torch.Tensor.log1p) |
 | [`Tensor.log2`](generated/torch.Tensor.log2.html#torch.Tensor.log2) | See [`torch.log2()`](generated/torch.log2.html#torch.log2) |
 | [`Tensor.log2_`](generated/torch.Tensor.log2_.html#torch.Tensor.log2_) | In-place version of [`log2()`](generated/torch.Tensor.log2.html#torch.Tensor.log2) |
-| [`Tensor.log_normal_`](generated/torch.Tensor.log_normal_.html#torch.Tensor.log_normal_) | Fills `self` tensor with numbers samples from the log-normal distribution parameterized by the given mean μ\muμ and standard deviation σ\sigmaσ. |
+| [`Tensor.log_normal_`](generated/torch.Tensor.log_normal_.html#torch.Tensor.log_normal_) | Fills `self` tensor with numbers sampled from the log-normal distribution parameterized by the given mean μ\muμ and standard deviation σ\sigmaσ. |
 | [`Tensor.logaddexp`](generated/torch.Tensor.logaddexp.html#torch.Tensor.logaddexp) | See [`torch.logaddexp()`](generated/torch.logaddexp.html#torch.logaddexp) |
 | [`Tensor.logaddexp2`](generated/torch.Tensor.logaddexp2.html#torch.Tensor.logaddexp2) | See [`torch.logaddexp2()`](generated/torch.logaddexp2.html#torch.logaddexp2) |
 | [`Tensor.logsumexp`](generated/torch.Tensor.logsumexp.html#torch.Tensor.logsumexp) | See [`torch.logsumexp()`](generated/torch.logsumexp.html#torch.logsumexp) |
@@ -560,7 +560,7 @@ Accessing this property is equivalent to calling [`adjoint()`](generated/torch.a
 | [`Tensor.nonzero`](generated/torch.Tensor.nonzero.html#torch.Tensor.nonzero) | See [`torch.nonzero()`](generated/torch.nonzero.html#torch.nonzero) |
 | [`Tensor.nonzero_static`](generated/torch.Tensor.nonzero_static.html#torch.Tensor.nonzero_static) | See [`torch.nonzero_static()`](generated/torch.nonzero_static.html#torch.nonzero_static) |
 | [`Tensor.norm`](generated/torch.Tensor.norm.html#torch.Tensor.norm) | See [`torch.linalg.norm()`](generated/torch.linalg.norm.html#torch.linalg.norm) |
-| [`Tensor.normal_`](generated/torch.Tensor.normal_.html#torch.Tensor.normal_) | Fills `self` tensor with elements samples from the normal distribution parameterized by [`mean`](generated/torch.mean.html#torch.mean) and [`std`](generated/torch.std.html#torch.std). |
+| [`Tensor.normal_`](generated/torch.Tensor.normal_.html#torch.Tensor.normal_) | Fills `self` tensor with elements sampled from the normal distribution parameterized by [`mean`](generated/torch.mean.html#torch.mean) and [`std`](generated/torch.std.html#torch.std). |
 | [`Tensor.numel`](generated/torch.Tensor.numel.html#torch.Tensor.numel) | See [`torch.numel()`](generated/torch.numel.html#torch.numel) |
 | [`Tensor.numpy`](generated/torch.Tensor.numpy.html#torch.Tensor.numpy) | Returns the tensor as a NumPy `ndarray`. |
 | [`Tensor.orgqr`](generated/torch.Tensor.orgqr.html#torch.Tensor.orgqr) | See [`torch.orgqr()`](generated/torch.orgqr.html#torch.orgqr) |

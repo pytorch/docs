@@ -5,7 +5,9 @@ torch.utils.deterministic.fill_uninitialized_memory
 A [`bool`](https://docs.python.org/3/builtins/functions.html#bool) that, if True, causes uninitialized memory to be filled with
 a known value when [`torch.use_deterministic_algorithms()`](../generated/torch.use_deterministic_algorithms.html#torch.use_deterministic_algorithms) is set to
 `True`. Floating point and complex values are set to NaN, and integer
-values are set to the maximum value.
+values are set to the maximum value. `torch.float4_e2m1fn_x2` and
+`torch.float6_e2m3fn_x4` have no NaN, so every byte is set to `0xFF`,
+which makes each value the most negative finite one.
 
 Default: `True`
 

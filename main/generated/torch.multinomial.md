@@ -19,7 +19,7 @@ Indices are ordered from left to right according to when each was sampled
 
 If `input` is a vector, `out` is a vector of size `num_samples`.
 
-If `input` is a matrix with m rows, `out` is an matrix of shape
+If `input` is a matrix with m rows, `out` is a matrix of shape
 (m×num_samples)(m \times \text{num\_samples})(m×num_samples).
 
 If replacement is `True`, samples are drawn with replacement.

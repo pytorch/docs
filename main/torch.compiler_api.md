@@ -99,7 +99,7 @@ one off, read the capture's `summary()`: `capture_errors`, `uncovered_frames` an
 `bypassed` explain a `require_complete` refusal, and `risky_dropped_guards` a
 `require_no_risky_drops` one.
 
-torch.compiler.precompile.capture(*fn*, */*, ***, *artifact_path*, *cache_path*, *tracer=DynamoTracer(guard_filter_fn=None, recompile_limit=256, dynamic=None, require_complete=True, require_no_risky_drops=True)*, *backend='inductor'*, *mode=None*, *options=None*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/_precompile.py#L3958)
+torch.compiler.precompile.capture(*fn*, */*, ***, *artifact_path*, *cache_path*, *tracer=DynamoTracer(guard_filter_fn=None, recompile_limit=256, dynamic=None, require_complete=True, require_no_risky_drops=True)*, *backend='inductor'*, *mode=None*, *options=None*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/_precompile.py#L3959)
 
 Capture `fn` across the calls YOUR loop makes, writing the artifact on exit.
 
@@ -244,8 +244,27 @@ graph as it compiled. A graph that compiled for CUDA graphs (under
 runs as one after `load()`, and a graph that compiled without them
 does not, whatever the loading process's `triton.cudagraphs` says. The
 CUDA graphs themselves do not ship: the loading process records its own
-on its first calls. `load()` lists the CUDA graph settings that stay
-the loading process's.
+on its first calls. `triton.cudagraph_trees` is read when `capture()`
+is called (`mode` and `options` over `torch._inductor.config`), holds
+for every captured call and is the one the loaded graphs are wrapped by.
+`triton.cudagraphs` is read then too, and a value taken from
+`torch._inductor.config` likewise holds for every captured call.
+`load()` lists the CUDA graph settings that stay the loading
+process's.
+
+Dynamo traces the captured calls under `torch._inductor.config`, as
+under [`torch.compile()`](generated/torch.compile.html#torch.compile), whose `mode` and `options` reach only
+Inductor. So when they turn CUDA graphs on with `graph_partition` on, a
+Python float argument that changes between calls becomes one dynamic
+input, which the partitioned graph copies to the device outside its CUDA
+graph. With `graph_partition` off that CPU scalar would keep the graph
+out of CUDA graphs, so in a process that can run CUDA graphs (one with an
+available accelerator that Inductor captures graphs on) such a capture's
+calls are traced under `triton.cudagraphs`: Dynamo then specializes
+every Python float argument, and each distinct value is its own captured
+variant, as it is whenever that flag is on in `torch._inductor.config`.
+To keep such a value one input there, pass it as a tensor on the device or
+turn `graph_partition` on.
 
 As under [`torch.compile()`](generated/torch.compile.html#torch.compile), a graph's outputs are overwritten by its
 next replay, so clone what you keep across calls or call
@@ -265,7 +284,7 @@ Return type:
 
 *Capture*[~_P, *_R*]
 
-torch.compiler.precompile.load(*artifact_path*, *cache_path*, ***, *allow_serve_time_compiles=False*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/_precompile.py#L4213)
+torch.compiler.precompile.load(*artifact_path*, *cache_path*, ***, *allow_serve_time_compiles=False*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/_precompile.py#L4233)
 
 Reconstruct a runnable from the two files a precompile capture wrote.
 
@@ -331,24 +350,24 @@ runs as plain Python; whatever ran before it, such as the entry's variant
 up to a graph break whose continuation fell back, still ran compiled.
 
 CUDA graphs: a `DynamoTracer` artifact's graphs are wrapped in CUDA
-graphs as they compiled (see `capture()`): the artifact's
-`CUDAGRAPH_CONFIG` says of each graph, together with its backward,
-whether it compiled with CUDA graphs asked for, and load post-compiles each
-under its own record, whatever the loading process's `triton.cudagraphs`
-says. So a graph that asked for them but cannot run as one is reported as
+graphs as they compiled (see `capture()`), under the capture's
+`triton.cudagraph_trees`: the artifact's `CUDAGRAPH_CONFIG` says of
+each graph, together with its backward, whether it compiled with CUDA
+graphs asked for, and load post-compiles each under its own record,
+whatever the loading process's `torch._inductor.config` says for those
+two. So a graph that asked for them but cannot run as one is reported as
 a skipped CUDA graph again, as on a [`torch.compile()`](generated/torch.compile.html#torch.compile) cache hit, and a
 graph that did not ask is not, even if another graph of the artifact runs
 as one. The settings read while the graphs are wrapped and run
-(`triton.cudagraph_trees`, `cudagraph_policy`, which can decline to
-wrap a graph, `triton.cudagraph_capture_sizes`, the rerecord limits,
+(`cudagraph_policy`, which can decline to wrap a graph,
+`triton.cudagraph_capture_sizes`, the rerecord limits,
 `triton.cudagraph_or_error`, the warmup and sync knobs, ...) are the
-loading process's, as for a [`torch.compile()`](generated/torch.compile.html#torch.compile) cache hit. So is a
-serve-time compile (`allow_serve_time_compiles`, below), which takes the
-capture's `mode` or `options` and otherwise the loading process's
-config. Loading does not apply [`torch.compile()`](generated/torch.compile.html#torch.compile)'s CUPTI workaround
-for CUDA graphs (a serve-time compile whose `mode` or `options` turn
-them on does): when profiling repeatedly on CUDA older than 12.6, set
-`DISABLE_CUPTI_LAZY_REINIT=1` and `TEARDOWN_CUPTI=0` yourself.
+loading process's, as for a [`torch.compile()`](generated/torch.compile.html#torch.compile) cache hit. Loading does
+not apply [`torch.compile()`](generated/torch.compile.html#torch.compile)'s CUPTI workaround for CUDA graphs
+(`allow_serve_time_compiles`, below, does when the capture's
+`triton.cudagraphs` was on): when profiling repeatedly on CUDA older
+than 12.6, set `DISABLE_CUPTI_LAZY_REINIT=1` and `TEARDOWN_CUPTI=0`
+yourself.
 
 Frozen C++ kernels are keyed by their build command with the PyTorch install
 taken out, so they serve a host that installed the same PyTorch build
@@ -365,9 +384,19 @@ does not gate C++ builds.
 refusal: a call no captured variant covers compiles with the artifact's
 backend and the capture's `mode` or `options` (recorded in the
 artifact's `INDUCTOR_OPTIONS`), as `torch.compile` would, under the
-process-wide stance like any other compile. An artifact whose options are
-not all Python literals (such as a custom pass) refuses the flag. The
-captured variants are still served first and do not count toward
+process-wide stance like any other compile. `INDUCTOR_OPTIONS` also
+holds `triton.cudagraphs` and `triton.cudagraph_trees` as the capture
+resolved them when `capture()` was called (its options over
+`torch._inductor.config`), so a miss is lowered under the capture's two
+settings, on or off, wherever it took them from and whatever the loading
+process's own say. Dynamo traces the miss under the loading process's
+config, though, and a `graph_partition` the capture's options did not
+set is the loading process's too. So where a miss is lowered with CUDA
+graphs and unpartitioned, turn `triton.cudagraphs` on in the loading
+process as well, or a Python float argument becomes a CPU scalar input
+that keeps the serve-time graph out of CUDA graphs. An artifact whose
+options are not all Python literals (such as a custom pass) refuses the
+flag. The captured variants are still served first and do not count toward
 `torch._dynamo.config.recompile_limit`, so each frame gets
 that many serve-time compiles on top of them; a missed call past the limit
 runs eagerly instead of compiling.
@@ -412,7 +441,7 @@ Return type:
 
 *PrecompiledRunnable*
 
-torch.compiler.precompile.no_compilation()[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/_precompile.py#L3818)
+torch.compiler.precompile.no_compilation()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/_precompile.py#L3819)
 
 Forbid graph/kernel compilation and autotuning on every thread of this process.
 
@@ -525,7 +554,7 @@ exits it cannot be entered again, so call `capture()` again to retry.
 That includes a failed write at exit: the spent capture does not keep its
 pair, so fix the path and capture again.
 
-save()[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/_precompile.py#L539)
+save()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/_precompile.py#L539)
 
 Write everything captured so far to the artifact files without ending the capture.
 
@@ -554,7 +583,7 @@ Variables:
 code objects (`SERVING_MODE = "installed"`); `False` for a
 standalone artifact.
 
-unload()[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/_precompile.py#L481)
+unload()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/_precompile.py#L481)
 
 Remove whatever this loaded artifact installed; currently a no-op in every mode.
 

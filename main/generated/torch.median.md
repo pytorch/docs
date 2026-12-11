@@ -39,7 +39,7 @@ By default, `dim` is the last dimension of the `input` tensor.
 If `keepdim` is `True`, the output tensors are of the same size
 as `input` except in the dimension `dim` where they are of size 1.
 Otherwise, `dim` is squeezed (see [`torch.squeeze()`](torch.squeeze.html#torch.squeeze)), resulting in
-the outputs tensor having 1 fewer dimension than `input`.
+the output tensors having 1 fewer dimension than `input`.
 
 Note
 

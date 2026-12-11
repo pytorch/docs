@@ -3,7 +3,7 @@
 torch.linspace(*start*, *end*, *steps*, ***, *out=None*, *dtype=None*, *layout=torch.strided*, *device=None*, *requires_grad=False*) → [Tensor](../tensors.html#torch.Tensor)
 
 Creates a one-dimensional tensor of size `steps` whose values are evenly
-spaced from `start` to `end`, inclusive. That is, the value are:
+spaced from `start` to `end`, inclusive. That is, the values are:
 
 (start,start+end−startsteps−1,...,start+(steps−2)∗end−startsteps−1,end)(\text{start},
 \text{start} + \frac{\text{end} - \text{start}}{\text{steps} - 1},

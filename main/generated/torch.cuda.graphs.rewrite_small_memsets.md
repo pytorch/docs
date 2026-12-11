@@ -1,6 +1,6 @@
 # torch.cuda.graphs.rewrite_small_memsets
 
-torch.cuda.graphs.rewrite_small_memsets(***, *max_bytes=8192*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/cuda/graphs.py#L409)
+torch.cuda.graphs.rewrite_small_memsets(***, *max_bytes=8192*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/cuda/graphs.py#L409)
 
 Return a capture-end hook that replaces the memset nodes of at most
 `max_bytes` bytes in the captured graph (what `zero_()` on a small dense tensor

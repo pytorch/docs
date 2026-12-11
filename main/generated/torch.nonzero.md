@@ -32,7 +32,7 @@ non-zero elements in the `input` tensor.
 
 Returns a tuple of 1-D tensors, one for each dimension in `input`,
 each containing the indices (in that dimension) of all non-zero elements of
-`input` .
+`input`.
 
 If `input` has nnn dimensions, then the resulting tuple contains nnn
 tensors of size zzz, where zzz is the total number of

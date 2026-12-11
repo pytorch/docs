@@ -30,9 +30,9 @@ elements or blocks in a given compressed dimension.
 - **plain_indices** (*array_like*) - Plain dimension (column or row)
 coordinates of each element or block in values. (B+1)-dimensional
 tensor with the same length as values.
-- **values** (*array_list*) - Initial values for the tensor. Can be a list,
-tuple, NumPy `ndarray`, scalar, and other types. that
-represents a (1+K)-dimensional (for CSR and CSC layouts) or
+- **values** (*array_like*) - Initial values for the tensor. Can be a list,
+tuple, NumPy `ndarray`, scalar, and other types that
+represent a (1+K)-dimensional (for CSR and CSC layouts) or
 (1+2+K)-dimensional tensor (for BSR and BSC layouts) where
 `K` is the number of dense dimensions.
 - **size** (list, tuple, [`torch.Size`](../size.html#torch.Size), optional) - Size of the

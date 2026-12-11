@@ -2,7 +2,7 @@
 
 Tensor.log_normal_(*mean=1*, *std=2*, ***, *generator=None*)
 
-Fills `self` tensor with numbers samples from the log-normal distribution
+Fills `self` tensor with numbers sampled from the log-normal distribution
 parameterized by the given mean μ\muμ and standard deviation
 σ\sigmaσ. Note that [`mean`](torch.mean.html#torch.mean) and [`std`](torch.std.html#torch.std) are the mean and
 standard deviation of the underlying normal distribution, and not of the

@@ -3,10 +3,10 @@
 torch.sparse_bsc_tensor(*ccol_indices*, *row_indices*, *values*, *size=None*, ***, *dtype=None*, *device=None*, *pin_memory=False*, *requires_grad=False*, *check_invariants=None*) → [Tensor](../tensors.html#torch.Tensor)
 
 Constructs a [sparse tensor in BSC (Block Compressed Sparse
-Column))](../sparse.html#sparse-bsc-docs) with specified 2-dimensional blocks at the
+Column)](../sparse.html#sparse-bsc-docs) with specified 2-dimensional blocks at the
 given `ccol_indices` and `row_indices`. Sparse matrix
 multiplication operations in BSC format are typically faster than that
-for sparse tensors in COO format. Make you have a look at [the
+for sparse tensors in COO format. Make sure you have a look at [the
 note on the data type of the indices](../sparse.html#sparse-bsc-docs).
 
 Note
@@ -29,13 +29,13 @@ given column.
 - **row_indices** (*array_like*) - Row block coordinates of each block in
 values. (B+1)-dimensional tensor with the same length
 as values.
-- **values** (*array_list*) - Initial blocks for the tensor. Can be a list,
+- **values** (*array_like*) - Initial blocks for the tensor. Can be a list,
 tuple, NumPy `ndarray`, and other types that
-represents a (1 + 2 + K)-dimensional tensor where `K` is the
+represent a (1 + 2 + K)-dimensional tensor where `K` is the
 number of dense dimensions.
 - **size** (list, tuple, [`torch.Size`](../size.html#torch.Size), optional) - Size of the
 sparse tensor: `(*batchsize, nrows * blocksize[0], ncols *
-blocksize[1], *densesize)` If not provided, the size will be
+blocksize[1], *densesize)`. If not provided, the size will be
 inferred as the minimum size big enough to hold all non-zero
 blocks.
 

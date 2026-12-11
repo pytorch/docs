@@ -14,7 +14,7 @@ Parameters:
 the stream. If `device` is `None` (default) or a negative
 integer, this will use the current device.
 
-query()[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/mps/streams.py#L50)
+query()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/mps/streams.py#L94)
 
 Check if all the work submitted has been completed.
 
@@ -26,6 +26,48 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-synchronize()[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/mps/streams.py#L46)
+record_event(*event=None*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/mps/streams.py#L75)
+
+Record an event.
+
+Parameters:
+
+**event** (*torch.mps.Event**,*[*torch.Event*](torch.Event.html#torch.Event)*,**optional*) - event to record. If
+not given, a new one will be allocated.
+
+Returns:
+
+Recorded event.
+
+synchronize()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/mps/streams.py#L90)
 
 Wait for all the kernels in this stream to complete.
+
+wait_event(*event*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/mps/streams.py#L50)
+
+Make all future work submitted to the stream wait for an event.
+
+Parameters:
+
+**event** (*torch.mps.Event**,*[*torch.Event*](torch.Event.html#torch.Event)) - an event to wait for.
+
+Note
+
+This function returns without waiting for [`event`](../mps.html#module-torch.mps.event):. Only
+future operations are affected.
+
+wait_stream(*stream*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/mps/streams.py#L61)
+
+Synchronize with another stream.
+
+All future work submitted to this stream will wait until all kernels
+submitted to a given stream at the time of call complete.
+
+Parameters:
+
+**stream** (*Stream**,*[*torch.Stream*](torch.Stream.html#torch.Stream)) - a stream to synchronize.
+
+Note
+
+This function returns without waiting for currently enqueued
+kernels. Only future operations are affected.

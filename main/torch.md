@@ -52,8 +52,8 @@ range of distributions.
 | [`sparse_coo_tensor`](generated/torch.sparse_coo_tensor.html#torch.sparse_coo_tensor) | Constructs a [sparse tensor in COO(rdinate) format](sparse.html#sparse-coo-docs) with specified values at the given `indices`. |
 | [`sparse_csr_tensor`](generated/torch.sparse_csr_tensor.html#torch.sparse_csr_tensor) | Constructs a [sparse tensor in CSR (Compressed Sparse Row)](sparse.html#sparse-csr-docs) with specified values at the given `crow_indices` and `col_indices`. |
 | [`sparse_csc_tensor`](generated/torch.sparse_csc_tensor.html#torch.sparse_csc_tensor) | Constructs a [sparse tensor in CSC (Compressed Sparse Column)](sparse.html#sparse-csc-docs) with specified values at the given `ccol_indices` and `row_indices`. |
-| [`sparse_bsr_tensor`](generated/torch.sparse_bsr_tensor.html#torch.sparse_bsr_tensor) | Constructs a [sparse tensor in BSR (Block Compressed Sparse Row))](sparse.html#sparse-bsr-docs) with specified 2-dimensional blocks at the given `crow_indices` and `col_indices`. |
-| [`sparse_bsc_tensor`](generated/torch.sparse_bsc_tensor.html#torch.sparse_bsc_tensor) | Constructs a [sparse tensor in BSC (Block Compressed Sparse Column))](sparse.html#sparse-bsc-docs) with specified 2-dimensional blocks at the given `ccol_indices` and `row_indices`. |
+| [`sparse_bsr_tensor`](generated/torch.sparse_bsr_tensor.html#torch.sparse_bsr_tensor) | Constructs a [sparse tensor in BSR (Block Compressed Sparse Row)](sparse.html#sparse-bsr-docs) with specified 2-dimensional blocks at the given `crow_indices` and `col_indices`. |
+| [`sparse_bsc_tensor`](generated/torch.sparse_bsc_tensor.html#torch.sparse_bsc_tensor) | Constructs a [sparse tensor in BSC (Block Compressed Sparse Column)](sparse.html#sparse-bsc-docs) with specified 2-dimensional blocks at the given `ccol_indices` and `row_indices`. |
 | [`asarray`](generated/torch.asarray.html#torch.asarray) | Converts `obj` to a tensor. |
 | [`as_tensor`](generated/torch.as_tensor.html#torch.as_tensor) | Converts `data` into a tensor, sharing data and preserving autograd history if possible. |
 | [`as_strided`](generated/torch.as_strided.html#torch.as_strided) | Create a view of an existing torch.Tensor `input` with specified `size`, `stride` and `storage_offset`. |
@@ -255,7 +255,7 @@ There are a few more in-place random sampling functions defined on Tensors as we
 | --- | --- |
 | [`load`](generated/torch.load.html#torch.load) | Loads an object saved with [`torch.save()`](generated/torch.save.html#torch.save) from a file. |
 
-torch.serialization.check_module_version_greater_or_equal(*module*, *req_version_tuple*, *error_if_malformed=True*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/serialization.py#L490)
+torch.serialization.check_module_version_greater_or_equal(*module*, *req_version_tuple*, *error_if_malformed=True*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/serialization.py#L490)
 
 Check if a module's version satisfies requirements
 
@@ -278,7 +278,7 @@ Return type:
 
 requirement_is_met
 
-torch.serialization.default_restore_location(*storage*, *location*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/serialization.py#L714)
+torch.serialization.default_restore_location(*storage*, *location*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/serialization.py#L714)
 
 Restores storage using a deserializer function registered for the location.
 
@@ -683,7 +683,7 @@ False
 | [`diag`](generated/torch.diag.html#torch.diag) | - If `input` is a vector (1-D tensor), then returns a 2-D square tensor |
 | [`diag_embed`](generated/torch.diag_embed.html#torch.diag_embed) | Creates a tensor whose diagonals of certain 2D planes (specified by `dim1` and `dim2`) are filled by `input`. |
 | [`diagflat`](generated/torch.diagflat.html#torch.diagflat) | - If `input` is a vector (1-D tensor), then returns a 2-D square tensor |
-| [`diagonal`](generated/torch.diagonal.html#torch.diagonal) | Returns a partial view of `input` with the its diagonal elements with respect to `dim1` and `dim2` appended as a dimension at the end of the shape. |
+| [`diagonal`](generated/torch.diagonal.html#torch.diagonal) | Returns a partial view of `input` with its diagonal elements with respect to `dim1` and `dim2` appended as a dimension at the end of the shape. |
 | [`diff`](generated/torch.diff.html#torch.diff) | Computes the n-th forward difference along the given dimension. |
 | [`dropout_`](generated/torch.dropout_.html#torch.dropout_) | |
 | [`einsum`](generated/torch.einsum.html#torch.einsum) | Sums the product of the elements of the input `operands` along dimensions specified using a notation based on the Einstein summation convention. |
@@ -915,13 +915,13 @@ during migration, we recommend using the public APIs.
 
 ## Symbolic Numbers
 
-*class*torch.SymInt(*node*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/__init__.py#L841)
+*class*torch.SymInt(*node*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/__init__.py#L841)
 
 Like an int (including magic methods), but redirects all operations on the
 wrapped node. This is used in particular to symbolically record operations
 in the symbolic shape workflow.
 
-as_integer_ratio()[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/__init__.py#L990)
+as_integer_ratio()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/__init__.py#L990)
 
 Represent this int as an exact integer ratio
 
@@ -929,13 +929,13 @@ Return type:
 
 [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[*SymInt*, [int](https://docs.python.org/3/builtins/functions.html#int)]
 
-*class*torch.SymFloat(*node*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/__init__.py#L1016)
+*class*torch.SymFloat(*node*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/__init__.py#L1016)
 
 Like a float (including magic methods), but redirects all operations on the
 wrapped node. This is used in particular to symbolically record operations
 in the symbolic shape workflow.
 
-as_integer_ratio()[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/__init__.py#L1092)
+as_integer_ratio()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/__init__.py#L1092)
 
 Represent this float as an exact integer ratio
 
@@ -943,7 +943,7 @@ Return type:
 
 [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[int](https://docs.python.org/3/builtins/functions.html#int), [int](https://docs.python.org/3/builtins/functions.html#int)]
 
-conjugate()[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/__init__.py#L1105)
+conjugate()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/__init__.py#L1105)
 
 Returns the complex conjugate of the float.
 
@@ -951,7 +951,7 @@ Return type:
 
 *SymFloat*
 
-hex()[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/__init__.py#L1109)
+hex()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/__init__.py#L1109)
 
 Returns the hexadecimal representation of the float.
 
@@ -959,7 +959,7 @@ Return type:
 
 [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-is_integer()[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/__init__.py#L1088)
+is_integer()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/__init__.py#L1088)
 
 Return True if the float is an integer.
 
@@ -967,7 +967,7 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-*class*torch.SymBool(*node*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/__init__.py#L1125)
+*class*torch.SymBool(*node*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/__init__.py#L1125)
 
 Like a bool (including magic methods), but redirects all operations on the
 wrapped node. This is used in particular to symbolically record operations

@@ -21,7 +21,7 @@ infinite.
 
 Parameters:
 
-- **abs** ([*Tensor*](../tensors.html#torch.Tensor)) - The absolute value the complex tensor. Must be float or double.
+- **abs** ([*Tensor*](../tensors.html#torch.Tensor)) - The absolute value of the complex tensor. Must be float or double.
 - **angle** ([*Tensor*](../tensors.html#torch.Tensor)) - The angle of the complex tensor. Must be same dtype as
 [`abs`](torch.abs.html#torch.abs).
 

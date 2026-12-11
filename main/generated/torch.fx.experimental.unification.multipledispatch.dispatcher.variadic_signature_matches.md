@@ -1,6 +1,6 @@
 # torch.fx.experimental.unification.multipledispatch.dispatcher.variadic_signature_matches
 
-torch.fx.experimental.unification.multipledispatch.dispatcher.variadic_signature_matches(*types*, *full_signature*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/fx/experimental/unification/multipledispatch/dispatcher.py#L121)
+torch.fx.experimental.unification.multipledispatch.dispatcher.variadic_signature_matches(*types*, *full_signature*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/fx/experimental/unification/multipledispatch/dispatcher.py#L121)
 
 Return type:
 

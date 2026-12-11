@@ -5,7 +5,7 @@ torch.sparse_csc_tensor(*ccol_indices*, *row_indices*, *values*, *size=None*, **
 Constructs a [sparse tensor in CSC (Compressed Sparse Column)](../sparse.html#sparse-csc-docs) with specified values at the given
 `ccol_indices` and `row_indices`. Sparse matrix
 multiplication operations in CSC format are typically faster than that
-for sparse tensors in COO format. Make you have a look at [the
+for sparse tensors in COO format. Make sure you have a look at [the
 note on the data type of the indices](../sparse.html#sparse-csc-docs).
 
 Note
@@ -28,9 +28,9 @@ column.
 - **row_indices** (*array_like*) - Row coordinates of each element in
 values. (B+1)-dimensional tensor with the same length as
 values.
-- **values** (*array_list*) - Initial values for the tensor. Can be a list,
+- **values** (*array_like*) - Initial values for the tensor. Can be a list,
 tuple, NumPy `ndarray`, scalar, and other types that
-represents a (1+K)-dimensional tensor where `K` is the number
+represent a (1+K)-dimensional tensor where `K` is the number
 of dense dimensions.
 - **size** (list, tuple, [`torch.Size`](../size.html#torch.Size), optional) - Size of the
 sparse tensor: `(*batchsize, nrows, ncols, *densesize)`. If

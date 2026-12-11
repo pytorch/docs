@@ -2,7 +2,7 @@
 
 torch.diagonal(*input*, *offset=0*, *dim1=0*, *dim2=1*) → [Tensor](../tensors.html#torch.Tensor)
 
-Returns a partial view of `input` with the its diagonal elements
+Returns a partial view of `input` with its diagonal elements
 with respect to `dim1` and `dim2` appended as a dimension
 at the end of the shape.
 

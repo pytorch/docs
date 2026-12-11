@@ -36,7 +36,7 @@ tensor(True)
 torch.any(*input*, *dim*, *keepdim=False*, ***, *out=None*) → [Tensor](../tensors.html#torch.Tensor)
 
 For each row of `input` in the given dimension `dim`,
-returns True if any element in the row evaluate to True and False otherwise.
+returns True if any element in the row evaluates to True and False otherwise.
 
 If `keepdim` is `True`, the output tensor is of the same size
 as `input` except in the dimension(s) `dim` where it is of size 1.

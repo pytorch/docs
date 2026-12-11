@@ -1,6 +1,6 @@
 # torch.fx.experimental.optimization.matches_module_pattern
 
-torch.fx.experimental.optimization.matches_module_pattern(*pattern*, *node*, *modules*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/fx/experimental/optimization.py#L46)
+torch.fx.experimental.optimization.matches_module_pattern(*pattern*, *node*, *modules*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/fx/experimental/optimization.py#L46)
 
 Return type:
 

@@ -90,7 +90,7 @@ have zero nor repeated singular values.
 Warning
 
 If the distance between any two singular values is close to zero, the gradients with respect to
-U and V will be numerically unstable, as they depends on
+U and V will be numerically unstable, as they depend on
 1min⁡i≠jσi2−σj2\frac{1}{\min_{i \neq j} \sigma_i^2 - \sigma_j^2}mini=j​σi2​−σj2​1​. The same happens when the matrix
 has small singular values, as these gradients also depend on S^{-1}.
 

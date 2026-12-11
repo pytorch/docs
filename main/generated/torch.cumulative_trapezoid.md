@@ -9,7 +9,7 @@ used to specify arbitrary spacing along `dim`.
 
 For more details, please read [`torch.trapezoid()`](torch.trapezoid.html#torch.trapezoid). The difference between [`torch.trapezoid()`](torch.trapezoid.html#torch.trapezoid)
 and this function is that, [`torch.trapezoid()`](torch.trapezoid.html#torch.trapezoid) returns a value for each integration,
-where as this function returns a cumulative value for every spacing within the integration. This
+whereas this function returns a cumulative value for every spacing within the integration. This
 is analogous to how .sum returns a value and .cumsum returns a cumulative sum.
 
 Parameters:
@@ -19,7 +19,7 @@ Parameters:
 
 Keyword Arguments:
 
-- **dx** ([*float*](https://docs.python.org/3/builtins/functions.html#float)) - constant spacing between values. If neither `x` or `dx`
+- **dx** ([*float*](https://docs.python.org/3/builtins/functions.html#float)) - constant spacing between values. If neither `x` nor `dx`
 are specified then this defaults to 1. Effectively multiplies the result by its value.
 - **dim** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) - The dimension along which to compute the trapezoidal rule.
 The last (inner-most) dimension by default.

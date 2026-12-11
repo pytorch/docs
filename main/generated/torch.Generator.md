@@ -63,7 +63,7 @@ This method is crucial for ensuring that the generator's state can be captured i
 
 Returns:
 
-A Generator point to the current state of the generator
+A Generator pointing to the current state of the generator
 
 Return type:
 
@@ -83,7 +83,7 @@ This method is crucial for ensuring that the generator's state can be captured i
 
 Parameters:
 
-**state** (*torch.Generator*) - A Generator point to the new state for the generator, typically obtained from graphsafe_get_state.
+**state** (*torch.Generator*) - A Generator pointing to the new state for the generator, typically obtained from graphsafe_get_state.
 
 Example
 
@@ -119,7 +119,7 @@ is raised. Negative inputs are remapped to positive values with the formula
 
 Returns:
 
-An torch.Generator object.
+A torch.Generator object.
 
 Return type:
 

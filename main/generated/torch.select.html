@@ -80,7 +80,7 @@
 
 <meta name="llm:navigation-file" content="https://docs.pytorch.org/docs/stable/llms.txt">
 <meta name="llm:sitemap" content="https://docs.pytorch.org/docs/stable/sitemap.xml">
-<meta name="llm:version" content="main (2.17.0a0+git84b10a5 )">
+<meta name="llm:version" content="main (2.17.0a0+git42170e0 )">
 <meta name="llm:project" content="PyTorch">
 <meta name="llm:page-type" content="api">
 <link rel="alternate" type="text/plain" href="https://docs.pytorch.org/docs/stable/llms.txt" title="LLM Navigation Guide">
@@ -186,7 +186,7 @@
   fbq('track', 'PageView');
 </script>
 <script>
-  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git84b10a5 )');
+  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git42170e0 )');
 </script>
 <noscript>
   <img height="1" width="1" src="https://www.facebook.com/tr?id=243028289693773&ev=PageView&noscript=1" />
@@ -3965,7 +3965,7 @@ This function returns a view of the original tensor with the given dimension rem
 <p class="admonition-title">Note</p>
 <p>If <code class="xref py py-attr docutils literal notranslate"><span class="pre">input</span></code> is a sparse tensor and returning a view of
 the tensor is not possible, a RuntimeError exception is
-raised. In this is the case, consider using
+raised. If this is the case, consider using
 <a class="reference internal" href="torch.select_copy.html#torch.select_copy" title="torch.select_copy"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.select_copy()</span></code></a> function.</p>
 </div>
 <dl class="field-list simple">
@@ -4341,7 +4341,7 @@ raised. In this is the case, consider using
        "headline": "torch.select",
        "description": "PyTorch Documentation. Explore PyTorch, an open-source machine learning library that accelerates the path from research prototyping to production deployment.",
        "url": "/generated/torch.select.html",
-       "articleBody": "torch.select# torch.select(input, dim, index) \u2192 Tensor# Slices the input tensor along the selected dimension at the given index. This function returns a view of the original tensor with the given dimension removed. Note If input is a sparse tensor and returning a view of the tensor is not possible, a RuntimeError exception is raised. In this is the case, consider using torch.select_copy() function. Parameters: input (Tensor) \u2013 the input tensor. dim (int) \u2013 the dimension to slice index (int) \u2013 the index to select with Note select() is equivalent to slicing. For example, tensor.select(0, index) is equivalent to tensor[index] and tensor.select(2, index) is equivalent to tensor[:,:,index].",
+       "articleBody": "torch.select# torch.select(input, dim, index) \u2192 Tensor# Slices the input tensor along the selected dimension at the given index. This function returns a view of the original tensor with the given dimension removed. Note If input is a sparse tensor and returning a view of the tensor is not possible, a RuntimeError exception is raised. If this is the case, consider using torch.select_copy() function. Parameters: input (Tensor) \u2013 the input tensor. dim (int) \u2013 the dimension to slice index (int) \u2013 the index to select with Note select() is equivalent to slicing. For example, tensor.select(0, index) is equivalent to tensor[index] and tensor.select(2, index) is equivalent to tensor[:,:,index].",
        "author": {
          "@type": "Organization",
          "name": "PyTorch Contributors",

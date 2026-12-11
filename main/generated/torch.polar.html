@@ -80,7 +80,7 @@
 
 <meta name="llm:navigation-file" content="https://docs.pytorch.org/docs/stable/llms.txt">
 <meta name="llm:sitemap" content="https://docs.pytorch.org/docs/stable/sitemap.xml">
-<meta name="llm:version" content="main (2.17.0a0+git84b10a5 )">
+<meta name="llm:version" content="main (2.17.0a0+git42170e0 )">
 <meta name="llm:project" content="PyTorch">
 <meta name="llm:page-type" content="api">
 <link rel="alternate" type="text/plain" href="https://docs.pytorch.org/docs/stable/llms.txt" title="LLM Navigation Guide">
@@ -186,7 +186,7 @@
   fbq('track', 'PageView');
 </script>
 <script>
-  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git84b10a5 )');
+  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git42170e0 )');
 </script>
 <noscript>
   <img height="1" width="1" src="https://www.facebook.com/tr?id=243028289693773&ev=PageView&noscript=1" />
@@ -3977,7 +3977,7 @@ infinite.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>abs</strong> (<a class="reference internal" href="../tensors.html#torch.Tensor" title="torch.Tensor"><em>Tensor</em></a>) – The absolute value the complex tensor. Must be float or double.</p></li>
+<li><p><strong>abs</strong> (<a class="reference internal" href="../tensors.html#torch.Tensor" title="torch.Tensor"><em>Tensor</em></a>) – The absolute value of the complex tensor. Must be float or double.</p></li>
 <li><p><strong>angle</strong> (<a class="reference internal" href="../tensors.html#torch.Tensor" title="torch.Tensor"><em>Tensor</em></a>) – The angle of the complex tensor. Must be same dtype as
 <a class="reference internal" href="torch.abs.html#torch.abs" title="torch.abs"><code class="xref py py-attr docutils literal notranslate"><span class="pre">abs</span></code></a>.</p></li>
 </ul>
@@ -4355,7 +4355,7 @@ infinite.</p>
        "headline": "torch.polar",
        "description": "PyTorch Documentation. Explore PyTorch, an open-source machine learning library that accelerates the path from research prototyping to production deployment.",
        "url": "/generated/torch.polar.html",
-       "articleBody": "torch.polar# torch.polar(abs, angle, *, out=None) \u2192 Tensor# Constructs a complex tensor whose elements are Cartesian coordinates corresponding to the polar coordinates with absolute value abs and angle angle. out=abs\u22c5cos\u2061(angle)+abs\u22c5sin\u2061(angle)\u22c5j\\text{out} = \\text{abs} \\cdot \\cos(\\text{angle}) + \\text{abs} \\cdot \\sin(\\text{angle}) \\cdot j out=abs\u22c5cos(angle)+abs\u22c5sin(angle)\u22c5j Note torch.polar is similar to std::polar and does not compute the polar decomposition of a complex tensor like Python\u2019s cmath.polar and SciPy\u2019s linalg.polar do. The behavior of this function is undefined if abs is negative or NaN, or if angle is infinite. Parameters: abs (Tensor) \u2013 The absolute value the complex tensor. Must be float or double. angle (Tensor) \u2013 The angle of the complex tensor. Must be same dtype as abs. Keyword Arguments: out (Tensor) \u2013 If the inputs are torch.float32, must be torch.complex64. If the inputs are torch.float64, must be torch.complex128. Example: \u003e\u003e\u003e import numpy as np \u003e\u003e\u003e abs = torch.tensor([1, 2], dtype=torch.float64) \u003e\u003e\u003e angle = torch.tensor([np.pi / 2, 5 * np.pi / 4], dtype=torch.float64) \u003e\u003e\u003e z = torch.polar(abs, angle) \u003e\u003e\u003e z tensor([(0.0000+1.0000j), (-1.4142-1.4142j)], dtype=torch.complex128)",
+       "articleBody": "torch.polar# torch.polar(abs, angle, *, out=None) \u2192 Tensor# Constructs a complex tensor whose elements are Cartesian coordinates corresponding to the polar coordinates with absolute value abs and angle angle. out=abs\u22c5cos\u2061(angle)+abs\u22c5sin\u2061(angle)\u22c5j\\text{out} = \\text{abs} \\cdot \\cos(\\text{angle}) + \\text{abs} \\cdot \\sin(\\text{angle}) \\cdot j out=abs\u22c5cos(angle)+abs\u22c5sin(angle)\u22c5j Note torch.polar is similar to std::polar and does not compute the polar decomposition of a complex tensor like Python\u2019s cmath.polar and SciPy\u2019s linalg.polar do. The behavior of this function is undefined if abs is negative or NaN, or if angle is infinite. Parameters: abs (Tensor) \u2013 The absolute value of the complex tensor. Must be float or double. angle (Tensor) \u2013 The angle of the complex tensor. Must be same dtype as abs. Keyword Arguments: out (Tensor) \u2013 If the inputs are torch.float32, must be torch.complex64. If the inputs are torch.float64, must be torch.complex128. Example: \u003e\u003e\u003e import numpy as np \u003e\u003e\u003e abs = torch.tensor([1, 2], dtype=torch.float64) \u003e\u003e\u003e angle = torch.tensor([np.pi / 2, 5 * np.pi / 4], dtype=torch.float64) \u003e\u003e\u003e z = torch.polar(abs, angle) \u003e\u003e\u003e z tensor([(0.0000+1.0000j), (-1.4142-1.4142j)], dtype=torch.complex128)",
        "author": {
          "@type": "Organization",
          "name": "PyTorch Contributors",

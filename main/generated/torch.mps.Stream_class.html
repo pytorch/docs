@@ -80,7 +80,7 @@
 
 <meta name="llm:navigation-file" content="https://docs.pytorch.org/docs/stable/llms.txt">
 <meta name="llm:sitemap" content="https://docs.pytorch.org/docs/stable/sitemap.xml">
-<meta name="llm:version" content="main (2.17.0a0+git84b10a5 )">
+<meta name="llm:version" content="main (2.17.0a0+git42170e0 )">
 <meta name="llm:project" content="PyTorch">
 <meta name="llm:page-type" content="api">
 <link rel="alternate" type="text/plain" href="https://docs.pytorch.org/docs/stable/llms.txt" title="LLM Navigation Guide">
@@ -186,7 +186,7 @@
   fbq('track', 'PageView');
 </script>
 <script>
-  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git84b10a5 )');
+  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git42170e0 )');
 </script>
 <noscript>
   <img height="1" width="1" src="https://www.facebook.com/tr?id=243028289693773&ev=PageView&noscript=1" />
@@ -3300,7 +3300,7 @@ integer, this will use the current device.</p>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="torch.mps.Stream.query">
-<span class="sig-name descname"><span class="pre">query</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/mps/streams.py#L50"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.mps.Stream.query" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">query</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/mps/streams.py#L94"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.mps.Stream.query" title="Link to this definition">#</a></dt>
 <dd><p>Check if all the work submitted has been completed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -3313,11 +3313,60 @@ integer, this will use the current device.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="torch.mps.Stream.record_event">
+<span class="sig-name descname"><span class="pre">record_event</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/mps/streams.py#L75"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.mps.Stream.record_event" title="Link to this definition">#</a></dt>
+<dd><p>Record an event.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>event</strong> (<em>torch.mps.Event</em><em>, </em><a class="reference internal" href="torch.Event.html#torch.Event" title="torch.Event"><em>torch.Event</em></a><em>, </em><em>optional</em>) – event to record. If
+not given, a new one will be allocated.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Recorded event.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="torch.mps.Stream.synchronize">
-<span class="sig-name descname"><span class="pre">synchronize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/mps/streams.py#L46"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.mps.Stream.synchronize" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">synchronize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/mps/streams.py#L90"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.mps.Stream.synchronize" title="Link to this definition">#</a></dt>
 <dd><p>Wait for all the kernels in this stream to complete.</p>
 <dl class="field-list simple">
 </dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="torch.mps.Stream.wait_event">
+<span class="sig-name descname"><span class="pre">wait_event</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/mps/streams.py#L50"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.mps.Stream.wait_event" title="Link to this definition">#</a></dt>
+<dd><p>Make all future work submitted to the stream wait for an event.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>event</strong> (<em>torch.mps.Event</em><em>, </em><a class="reference internal" href="torch.Event.html#torch.Event" title="torch.Event"><em>torch.Event</em></a>) – an event to wait for.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This function returns without waiting for <a class="reference internal" href="../mps.html#module-torch.mps.event" title="torch.mps.event"><code class="xref py py-attr docutils literal notranslate"><span class="pre">event</span></code></a>:. Only
+future operations are affected.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="torch.mps.Stream.wait_stream">
+<span class="sig-name descname"><span class="pre">wait_stream</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/mps/streams.py#L61"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.mps.Stream.wait_stream" title="Link to this definition">#</a></dt>
+<dd><p>Synchronize with another stream.</p>
+<p>All future work submitted to this stream will wait until all kernels
+submitted to a given stream at the time of call complete.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>stream</strong> (<a class="reference internal" href="#torch.mps.Stream" title="torch.mps.Stream"><em>Stream</em></a><em>, </em><a class="reference internal" href="torch.Stream.html#torch.Stream" title="torch.Stream"><em>torch.Stream</em></a>) – a stream to synchronize.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This function returns without waiting for currently enqueued
+kernels. Only future operations are affected.</p>
+</div>
 </dd></dl>
 
 </dd></dl>
@@ -3443,7 +3492,10 @@ integer, this will use the current device.</p>
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#torch.mps.Stream"><code class="docutils literal notranslate"><span class="pre">Stream</span></code></a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#torch.mps.Stream.query"><code class="docutils literal notranslate"><span class="pre">Stream.query()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#torch.mps.Stream.record_event"><code class="docutils literal notranslate"><span class="pre">Stream.record_event()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#torch.mps.Stream.synchronize"><code class="docutils literal notranslate"><span class="pre">Stream.synchronize()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#torch.mps.Stream.wait_event"><code class="docutils literal notranslate"><span class="pre">Stream.wait_event()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#torch.mps.Stream.wait_stream"><code class="docutils literal notranslate"><span class="pre">Stream.wait_stream()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -3682,7 +3734,7 @@ integer, this will use the current device.</p>
        "headline": "Stream",
        "description": "PyTorch Documentation. Explore PyTorch, an open-source machine learning library that accelerates the path from research prototyping to production deployment.",
        "url": "/generated/torch.mps.Stream_class.html",
-       "articleBody": "Stream# class torch.mps.Stream(device=None, **kwargs)# Wrapper around an MPS stream. An MPS stream is a linear sequence of execution that is independent from other streams. Use the stream() context manager to ensure operators run on the corresponding stream. Parameters: device (torch.device or int, optional) \u2013 a device on which to allocate the stream. If device is None (default) or a negative integer, this will use the current device. query()[source]# Check if all the work submitted has been completed. Returns: A boolean indicating if all kernels in this stream are completed. Return type: bool synchronize()[source]# Wait for all the kernels in this stream to complete.",
+       "articleBody": "Stream# class torch.mps.Stream(device=None, **kwargs)# Wrapper around an MPS stream. An MPS stream is a linear sequence of execution that is independent from other streams. Use the stream() context manager to ensure operators run on the corresponding stream. Parameters: device (torch.device or int, optional) \u2013 a device on which to allocate the stream. If device is None (default) or a negative integer, this will use the current device. query()[source]# Check if all the work submitted has been completed. Returns: A boolean indicating if all kernels in this stream are completed. Return type: bool record_event(event=None)[source]# Record an event. Parameters: event (torch.mps.Event, torch.Event, optional) \u2013 event to record. If not given, a new one will be allocated. Returns: Recorded event. synchronize()[source]# Wait for all the kernels in this stream to complete. wait_event(event)[source]# Make all future work submitted to the stream wait for an event. Parameters: event (torch.mps.Event, torch.Event) \u2013 an event to wait for. Note This function returns without waiting for event:. Only future operations are affected. wait_stream(stream)[source]# Synchronize with another stream. All future work submitted to this stream will wait until all kernels submitted to a given stream at the time of call complete. Parameters: stream (Stream, torch.Stream) \u2013 a stream to synchronize. Note This function returns without waiting for currently enqueued kernels. Only future operations are affected.",
        "author": {
          "@type": "Organization",
          "name": "PyTorch Contributors",

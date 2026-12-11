@@ -19,7 +19,7 @@ numbers indicate higher priority. By default, streams have priority 0.
 
 Returns:
 
-An torch.Stream object.
+A torch.Stream object.
 
 Return type:
 

@@ -85,7 +85,7 @@ window.addEventListener("load", () => mermaid.run());
 
 <meta name="llm:navigation-file" content="https://docs.pytorch.org/docs/stable/llms.txt">
 <meta name="llm:sitemap" content="https://docs.pytorch.org/docs/stable/sitemap.xml">
-<meta name="llm:version" content="main (2.17.0a0+git84b10a5 )">
+<meta name="llm:version" content="main (2.17.0a0+git42170e0 )">
 <meta name="llm:project" content="PyTorch">
 <meta name="llm:page-type" content="documentation">
 <link rel="alternate" type="text/plain" href="https://docs.pytorch.org/docs/stable/llms.txt" title="LLM Navigation Guide">
@@ -191,7 +191,7 @@ window.addEventListener("load", () => mermaid.run());
   fbq('track', 'PageView');
 </script>
 <script>
-  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git84b10a5 )');
+  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git42170e0 )');
 </script>
 <noscript>
   <img height="1" width="1" src="https://www.facebook.com/tr?id=243028289693773&ev=PageView&noscript=1" />
@@ -10053,7 +10053,11 @@ document.write(`
       <li><a href="distributed.html#torch.distributed.gather_object">gather_object() (in module torch.distributed)</a>
 </li>
       <li><a href="distributed.html#torch.distributed.gather_single">gather_single() (in module torch.distributed)</a>
+
+      <ul>
+        <li><a href="distributed/functional_collectives.html#torch.distributed.functional_collectives.gather_single">(in module torch.distributed.functional_collectives)</a>
 </li>
+      </ul></li>
       <li><a href="generated/torch.signal.windows.windows.gaussian.html#torch.signal.windows.windows.gaussian">gaussian() (in module torch.signal.windows.windows)</a>
 </li>
       <li><a href="generated/torch.nn.functional.gaussian_nll_loss.html#torch.nn.functional.gaussian_nll_loss">gaussian_nll_loss() (in module torch.nn.functional)</a>
@@ -10580,10 +10584,10 @@ document.write(`
 </li>
       <li><a href="distributed/elastic/utils.html#torch.distributed.elastic.utils.log_level.get_log_level">get_log_level() (in module torch.distributed.elastic.utils.log_level)</a>
 </li>
-      <li><a href="distributed/elastic/utils.html#torch.distributed.elastic.utils.logging.get_logger">get_logger() (in module torch.distributed.elastic.utils.logging)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="distributed/elastic/utils.html#torch.distributed.elastic.utils.logging.get_logger">get_logger() (in module torch.distributed.elastic.utils.logging)</a>
+</li>
       <li><a href="distributed/elastic/events.html#torch.distributed.elastic.events.get_logging_handler">get_logging_handler() (in module torch.distributed.elastic.events)</a>
 </li>
       <li><a href="generated/torch.optim.lr_scheduler.ChainedScheduler.html#torch.optim.lr_scheduler.ChainedScheduler.get_lr">get_lr() (torch.optim.lr_scheduler.ChainedScheduler method)</a>
@@ -12407,6 +12411,8 @@ document.write(`
       <li><a href="backends.html#torch.backends.mps.is_macos13_or_newer">is_macos13_or_newer() (in module torch.backends.mps)</a>
 </li>
       <li><a href="backends.html#torch.backends.mps.is_macos_or_newer">is_macos_or_newer() (in module torch.backends.mps)</a>
+</li>
+      <li><a href="cuda.tunable.html#torch.cuda.tunable.is_managed">is_managed() (in module torch.cuda.tunable)</a>
 </li>
       <li><a href="generated/torch.masked.maskedtensor.core.is_masked_tensor.html#torch.masked.maskedtensor.core.is_masked_tensor">is_masked_tensor() (in module torch.masked.maskedtensor.core)</a>
 </li>
@@ -18766,6 +18772,8 @@ document.write(`
 </li>
         <li><a href="generated/torch.cuda.streams.Stream.html#torch.cuda.streams.Stream.record_event">(torch.cuda.streams.Stream method)</a>
 </li>
+        <li><a href="generated/torch.mps.Stream_class.html#torch.mps.Stream.record_event">(torch.mps.Stream method)</a>
+</li>
         <li><a href="generated/torch.mtia.Stream_class.html#torch.mtia.Stream.record_event">(torch.mtia.Stream method)</a>
 </li>
         <li><a href="generated/torch.Stream.html#torch.Stream.record_event">(torch.Stream method)</a>
@@ -18808,7 +18816,11 @@ document.write(`
       <li><a href="distributed/tensor.html#torch.distributed.tensor.DTensor.redistribute">redistribute() (torch.distributed.tensor.DTensor method)</a>
 </li>
       <li><a href="distributed.html#torch.distributed.reduce">reduce() (in module torch.distributed)</a>
+
+      <ul>
+        <li><a href="distributed/functional_collectives.html#torch.distributed.functional_collectives.reduce">(in module torch.distributed.functional_collectives)</a>
 </li>
+      </ul></li>
       <li><a href="generated/torch.cuda.comm.reduce_add.html#torch.cuda.comm.reduce_add">reduce_add() (in module torch.cuda.comm)</a>
 </li>
       <li><a href="generated/torch.cuda.comm.reduce_add_coalesced.html#torch.cuda.comm.reduce_add_coalesced">reduce_add_coalesced() (in module torch.cuda.comm)</a>
@@ -20489,6 +20501,8 @@ document.write(`
         <li><a href="generated/torch.Tensor.scatter_reduce_.html#torch.Tensor.scatter_reduce_">(torch.Tensor method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/functional_collectives.html#torch.distributed.functional_collectives.scatter_single">scatter_single() (in module torch.distributed.functional_collectives)</a>
+</li>
       <li><a href="profiler.html#torch.profiler.profiler.schedule">schedule() (in module torch.profiler.profiler)</a>
 </li>
       <li><a href="distributed/pipelining.html#torch.distributed.pipelining.schedules.Schedule1F1B">Schedule1F1B (class in torch.distributed.pipelining.schedules)</a>
@@ -29784,6 +29798,8 @@ document.write(`
 </li>
         <li><a href="generated/torch.cuda.streams.Stream.html#torch.cuda.streams.Stream.wait_event">(torch.cuda.streams.Stream method)</a>
 </li>
+        <li><a href="generated/torch.mps.Stream_class.html#torch.mps.Stream.wait_event">(torch.mps.Stream method)</a>
+</li>
         <li><a href="generated/torch.mtia.Stream_class.html#torch.mtia.Stream.wait_event">(torch.mtia.Stream method)</a>
 </li>
         <li><a href="generated/torch.Stream.html#torch.Stream.wait_event">(torch.Stream method)</a>
@@ -29813,6 +29829,8 @@ document.write(`
         <li><a href="generated/torch.cuda.streams.ExternalStream.html#torch.cuda.streams.ExternalStream.wait_stream">(torch.cuda.streams.ExternalStream method)</a>
 </li>
         <li><a href="generated/torch.cuda.streams.Stream.html#torch.cuda.streams.Stream.wait_stream">(torch.cuda.streams.Stream method)</a>
+</li>
+        <li><a href="generated/torch.mps.Stream_class.html#torch.mps.Stream.wait_stream">(torch.mps.Stream method)</a>
 </li>
         <li><a href="generated/torch.mtia.Stream_class.html#torch.mtia.Stream.wait_stream">(torch.mtia.Stream method)</a>
 </li>

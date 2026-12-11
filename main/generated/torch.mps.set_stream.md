@@ -1,6 +1,6 @@
 # torch.mps.set_stream
 
-torch.mps.set_stream(*stream*)[[source]](https://github.com/pytorch/pytorch/blob/84b10a50790396eccb2a2b05d96c46fbcd57dd7d/torch/mps/streams.py#L99)
+torch.mps.set_stream(*stream*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/mps/streams.py#L143)
 
 Set the current stream. Usage of this function is discouraged in favor
 of the [`stream()`](torch.mps.stream_function.html#torch.mps.stream) context manager.

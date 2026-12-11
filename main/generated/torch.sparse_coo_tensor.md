@@ -46,7 +46,7 @@ returned tensor. Default: `False`.
 - **check_invariants** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)*,**optional*) - If sparse tensor invariants are checked.
 Default: as returned by [`torch.sparse.check_sparse_tensor_invariants.is_enabled()`](torch.sparse.check_sparse_tensor_invariants.html#torch.sparse.check_sparse_tensor_invariants.is_enabled),
 initially False.
-- **is_coalesced** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)*,**optional*) - When``True``, the caller is
+- **is_coalesced** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)*,**optional*) - When `True`, the caller is
 responsible for providing tensor indices that correspond to a
 coalesced tensor. If the `check_invariants` flag is
 False, no error will be raised if the prerequisites are not
@@ -54,7 +54,7 @@ met and this will lead to silently incorrect results. To force
 coalescing please use `coalesce()` on the resulting
 Tensor.
 Default: None: except for trivial cases (e.g. nnz < 2) the
-resulting Tensor has is_coalesced set to False`.
+resulting Tensor has is_coalesced set to `False`.
 
 Example:
 

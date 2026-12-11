@@ -14,7 +14,7 @@ If not given, the current [accelerator](../torch.html#accelerators) type will be
 
 Returns:
 
-An torch.Event object.
+A torch.Event object.
 
 Return type:
 

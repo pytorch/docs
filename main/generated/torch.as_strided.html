@@ -80,7 +80,7 @@
 
 <meta name="llm:navigation-file" content="https://docs.pytorch.org/docs/stable/llms.txt">
 <meta name="llm:sitemap" content="https://docs.pytorch.org/docs/stable/sitemap.xml">
-<meta name="llm:version" content="main (2.17.0a0+git84b10a5 )">
+<meta name="llm:version" content="main (2.17.0a0+git42170e0 )">
 <meta name="llm:project" content="PyTorch">
 <meta name="llm:page-type" content="api">
 <link rel="alternate" type="text/plain" href="https://docs.pytorch.org/docs/stable/llms.txt" title="LLM Navigation Guide">
@@ -186,7 +186,7 @@
   fbq('track', 'PageView');
 </script>
 <script>
-  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git84b10a5 )');
+  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git42170e0 )');
 </script>
 <noscript>
   <img height="1" width="1" src="https://www.facebook.com/tr?id=243028289693773&ev=PageView&noscript=1" />
@@ -3965,7 +3965,7 @@ document.write(`
 <p class="admonition-title">Warning</p>
 <p>Prefer using other view functions, like <a class="reference internal" href="torch.Tensor.view.html#torch.Tensor.view" title="torch.Tensor.view"><code class="xref py py-meth docutils literal notranslate"><span class="pre">torch.Tensor.view()</span></code></a> or
 <a class="reference internal" href="torch.Tensor.expand.html#torch.Tensor.expand" title="torch.Tensor.expand"><code class="xref py py-meth docutils literal notranslate"><span class="pre">torch.Tensor.expand()</span></code></a>, to setting a view’s strides manually with
-<cite>as_strided</cite>, as this function will throw an error on non-standard Pytorch
+<cite>as_strided</cite>, as this function will throw an error on non-standard PyTorch
 backends (that do not have a concept of stride) and the result will depend
 on the current layout in memory. The constructed view must only refer to
 elements within the Tensor’s storage or a runtime error will be thrown.
@@ -4357,7 +4357,7 @@ If <code class="docutils literal notranslate"><span class="pre">None</span></cod
        "headline": "torch.as_strided",
        "description": "PyTorch Documentation. Explore PyTorch, an open-source machine learning library that accelerates the path from research prototyping to production deployment.",
        "url": "/generated/torch.as_strided.html",
-       "articleBody": "torch.as_strided# torch.as_strided(input, size, stride, storage_offset=None) \u2192 Tensor# Create a view of an existing torch.Tensor input with specified size, stride and storage_offset. Warning Prefer using other view functions, like torch.Tensor.view() or torch.Tensor.expand(), to setting a view\u2019s strides manually with as_strided, as this function will throw an error on non-standard Pytorch backends (that do not have a concept of stride) and the result will depend on the current layout in memory. The constructed view must only refer to elements within the Tensor\u2019s storage or a runtime error will be thrown. If the generated view is \u201coverlapped\u201d (with multiple indices referring to the same element in memory), the behavior of inplace operations on this view is undefined (and might not throw runtime errors). Parameters: input (Tensor) \u2013 the input tensor. size (tuple or ints) \u2013 the shape of the output tensor stride (tuple or ints) \u2013 the stride of the output tensor storage_offset (int, optional) \u2013 the offset in the underlying storage of the output tensor. If None, the storage_offset of the output tensor will match the input tensor. Example: \u003e\u003e\u003e x = torch.randn(3, 3) \u003e\u003e\u003e x tensor([[ 0.9039, 0.6291, 1.0795], [ 0.1586, 2.1939, -0.4900], [-0.1909, -0.7503, 1.9355]]) \u003e\u003e\u003e t = torch.as_strided(x, (2, 2), (1, 2)) \u003e\u003e\u003e t tensor([[0.9039, 1.0795], [0.6291, 0.1586]]) \u003e\u003e\u003e t = torch.as_strided(x, (2, 2), (1, 2), 1) tensor([[0.6291, 0.1586], [1.0795, 2.1939]])",
+       "articleBody": "torch.as_strided# torch.as_strided(input, size, stride, storage_offset=None) \u2192 Tensor# Create a view of an existing torch.Tensor input with specified size, stride and storage_offset. Warning Prefer using other view functions, like torch.Tensor.view() or torch.Tensor.expand(), to setting a view\u2019s strides manually with as_strided, as this function will throw an error on non-standard PyTorch backends (that do not have a concept of stride) and the result will depend on the current layout in memory. The constructed view must only refer to elements within the Tensor\u2019s storage or a runtime error will be thrown. If the generated view is \u201coverlapped\u201d (with multiple indices referring to the same element in memory), the behavior of inplace operations on this view is undefined (and might not throw runtime errors). Parameters: input (Tensor) \u2013 the input tensor. size (tuple or ints) \u2013 the shape of the output tensor stride (tuple or ints) \u2013 the stride of the output tensor storage_offset (int, optional) \u2013 the offset in the underlying storage of the output tensor. If None, the storage_offset of the output tensor will match the input tensor. Example: \u003e\u003e\u003e x = torch.randn(3, 3) \u003e\u003e\u003e x tensor([[ 0.9039, 0.6291, 1.0795], [ 0.1586, 2.1939, -0.4900], [-0.1909, -0.7503, 1.9355]]) \u003e\u003e\u003e t = torch.as_strided(x, (2, 2), (1, 2)) \u003e\u003e\u003e t tensor([[0.9039, 1.0795], [0.6291, 0.1586]]) \u003e\u003e\u003e t = torch.as_strided(x, (2, 2), (1, 2), 1) tensor([[0.6291, 0.1586], [1.0795, 2.1939]])",
        "author": {
          "@type": "Organization",
          "name": "PyTorch Contributors",
