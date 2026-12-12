@@ -1,6 +1,6 @@
 # check_sparse_tensor_invariants
 
-*class*torch.sparse.check_sparse_tensor_invariants(*enable=True*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/sparse/__init__.py#L454)
+*class*torch.sparse.check_sparse_tensor_invariants(*enable=True*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/sparse/__init__.py#L454)
 
 A tool to control checking sparse tensor invariants.
 
@@ -43,13 +43,13 @@ Traceback (most recent call last):
 RuntimeError: `crow_indices[..., -1] == nnz` is not satisfied.
 ```
 
-*static*disable()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/sparse/__init__.py#L530)
+*static*disable()[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/sparse/__init__.py#L530)
 
 Disable sparse tensor invariants checking in sparse tensor constructors.
 
 See `torch.sparse.check_sparse_tensor_invariants.enable()` for more information.
 
-*static*enable()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/sparse/__init__.py#L510)
+*static*enable()[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/sparse/__init__.py#L510)
 
 Enable sparse tensor invariants checking in sparse tensor constructors.
 
@@ -67,7 +67,7 @@ tensor constructors, both in Python and ATen.
 The flag can be locally overridden by the `check_invariants`
 optional argument of the sparse tensor constructor functions.
 
-*static*is_enabled()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/sparse/__init__.py#L498)
+*static*is_enabled()[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/sparse/__init__.py#L498)
 
 Return True if the sparse tensor invariants checking is enabled.
 

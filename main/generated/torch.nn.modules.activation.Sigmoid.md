@@ -1,6 +1,6 @@
 # Sigmoid
 
-*class*torch.nn.modules.activation.Sigmoid(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/nn/modules/activation.py#L337)
+*class*torch.nn.modules.activation.Sigmoid(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/nn/modules/activation.py#L337)
 
 Applies the Sigmoid function element-wise.
 
@@ -25,7 +25,7 @@ Examples:
 >>> output = m(input)
 ```
 
-forward(*input*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/nn/modules/activation.py#L360)
+forward(*input*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/nn/modules/activation.py#L360)
 
 Runs the forward pass.
 

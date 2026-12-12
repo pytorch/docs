@@ -1,0 +1,6 @@
+﻿torch.nn.functional.flex\_bmm
+=============================
+
+.. currentmodule:: torch.nn.functional
+
+.. autofunction:: flex_bmm

@@ -14,7 +14,7 @@ Parameters:
 the stream. If `device` is `None` (default) or a negative
 integer, this will use the current device.
 
-query()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/mps/streams.py#L94)
+query()[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/mps/streams.py#L94)
 
 Check if all the work submitted has been completed.
 
@@ -26,7 +26,7 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-record_event(*event=None*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/mps/streams.py#L75)
+record_event(*event=None*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/mps/streams.py#L75)
 
 Record an event.
 
@@ -39,11 +39,11 @@ Returns:
 
 Recorded event.
 
-synchronize()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/mps/streams.py#L90)
+synchronize()[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/mps/streams.py#L90)
 
 Wait for all the kernels in this stream to complete.
 
-wait_event(*event*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/mps/streams.py#L50)
+wait_event(*event*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/mps/streams.py#L50)
 
 Make all future work submitted to the stream wait for an event.
 
@@ -56,7 +56,7 @@ Note
 This function returns without waiting for [`event`](../mps.html#module-torch.mps.event):. Only
 future operations are affected.
 
-wait_stream(*stream*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/mps/streams.py#L61)
+wait_stream(*stream*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/mps/streams.py#L61)
 
 Synchronize with another stream.
 

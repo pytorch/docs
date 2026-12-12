@@ -1,6 +1,6 @@
 # torch.func._random.fold_in
 
-torch.func._random.fold_in(*key*, *data*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/func/_random.py#L119)
+torch.func._random.fold_in(*key*, *data*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/func/_random.py#L119)
 
 Deterministically derive a new key by folding in an integer value.
 

@@ -15,7 +15,7 @@ out = funcol.all_reduce(tensor, "sum", group=dist.group.WORLD)
 gathered = funcol.all_gather_single(tensor, gather_dim=0, group=mesh)
 ```
 
-torch.distributed.functional_collectives.all_reduce(*self*, *reduceOp*, *group*, *tag=''*, ***, *config=None*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/distributed/_functional_collectives.py#L243)
+torch.distributed.functional_collectives.all_reduce(*self*, *reduceOp*, *group*, *tag=''*, ***, *config=None*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/distributed/_functional_collectives.py#L243)
 
 Reduces the tensor data across all machines in such a way that all get
 the final result.
@@ -38,7 +38,7 @@ every rank. With a per-rank (or tensor) factor the backward is incorrect: it
 re-applies `premul_sum` to the gradient, yielding `sum_s k_s * g_s`,
 instead of scaling the summed gradient locally by this rank's `k_r`.
 
-torch.distributed.functional_collectives.all_reduce_coalesced(*self*, *reduceOp*, *group*, *tag=''*, ***, *config=None*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/distributed/_functional_collectives.py#L496)
+torch.distributed.functional_collectives.all_reduce_coalesced(*self*, *reduceOp*, *group*, *tag=''*, ***, *config=None*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/distributed/_functional_collectives.py#L496)
 
 Reduces a list of tensors across all machines in such a way that all get
 the final result.
@@ -65,7 +65,7 @@ Return type:
 
 [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[*Tensor*](../tensors.html#torch.Tensor)]
 
-torch.distributed.functional_collectives.all_gather_single(*self*, *gather_dim*, *group*, *tag=''*, ***, *config=None*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/distributed/_functional_collectives.py#L283)
+torch.distributed.functional_collectives.all_gather_single(*self*, *gather_dim*, *group*, *tag=''*, ***, *config=None*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/distributed/_functional_collectives.py#L283)
 
 Gather tensor data across from all machines and concatenate over `gather_dim`.
 
@@ -86,7 +86,7 @@ Return type:
 
 [*Tensor*](../tensors.html#torch.Tensor)
 
-torch.distributed.functional_collectives.all_gather_single_coalesced(*self*, *group*, *tag=''*, ***, *config=None*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/distributed/_functional_collectives.py#L536)
+torch.distributed.functional_collectives.all_gather_single_coalesced(*self*, *group*, *tag=''*, ***, *config=None*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/distributed/_functional_collectives.py#L536)
 
 Gather a list of tensors across from all machines.
 
@@ -109,7 +109,7 @@ Return type:
 
 [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[*Tensor*](../tensors.html#torch.Tensor)]
 
-torch.distributed.functional_collectives.reduce_scatter_single(*self*, *reduceOp*, *scatter_dim*, *group*, *tag=''*, ***, *config=None*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/distributed/_functional_collectives.py#L351)
+torch.distributed.functional_collectives.reduce_scatter_single(*self*, *reduceOp*, *scatter_dim*, *group*, *tag=''*, ***, *config=None*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/distributed/_functional_collectives.py#L351)
 
 Reduces the tensor data across all machines in such a way that all get
 the final result, then scatter the results to corresponding ranks.
@@ -127,7 +127,7 @@ DeviceMesh: Do a SPMD collective over all ranks of the mesh
 :: N.B. If you pass a PG or a 1D list to perform a MPMD collective, the compiler won't be able to recover
 that information and perform collective algebraic optimization. Use other forms of input for that.
 
-torch.distributed.functional_collectives.reduce_scatter_single_coalesced(*inputs*, *reduceOp*, *scatter_dim*, *group*, *tag=''*, ***, *config=None*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/distributed/_functional_collectives.py#L567)
+torch.distributed.functional_collectives.reduce_scatter_single_coalesced(*inputs*, *reduceOp*, *scatter_dim*, *group*, *tag=''*, ***, *config=None*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/distributed/_functional_collectives.py#L567)
 
 Reduces a list of tensors across all machines in such a way that all get
 the final result, then scatter the results to corresponding ranks.
@@ -149,7 +149,7 @@ Return type:
 
 [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[*Tensor*](../tensors.html#torch.Tensor)]
 
-torch.distributed.functional_collectives.all_to_all_single(*self*, *output_split_sizes*, *input_split_sizes*, *group*, *tag=''*, ***, *config=None*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/distributed/_functional_collectives.py#L670)
+torch.distributed.functional_collectives.all_to_all_single(*self*, *output_split_sizes*, *input_split_sizes*, *group*, *tag=''*, ***, *config=None*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/distributed/_functional_collectives.py#L670)
 
 Each process splits input tensor and then scatters the split list
 to all processes in a group. Then concatenate the received tensors from all
@@ -170,7 +170,7 @@ Return type:
 
 [*Tensor*](../tensors.html#torch.Tensor)
 
-torch.distributed.functional_collectives.broadcast(*self*, *src*, *group*, *tag=''*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/distributed/_functional_collectives.py#L154)
+torch.distributed.functional_collectives.broadcast(*self*, *src*, *group*, *tag=''*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/distributed/_functional_collectives.py#L154)
 
 Broadcasts the tensor to all processes in the given process group.
 
@@ -180,7 +180,7 @@ Parameters:
 - **group** ([*ProcessGroup*](../distributed.html#torch.distributed.ProcessGroup)*or**List**[*[*int*](https://docs.python.org/3/builtins/functions.html#int)*]*) - The process group to work on.
 - **tag** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)*,**optional*) - A unique identifier for the collective. Default: empty string
 
-torch.distributed.functional_collectives.reduce(*tensor*, */*, *dst*, *reduceOp*, *group*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/distributed/_functional_collectives.py#L170)
+torch.distributed.functional_collectives.reduce(*tensor*, */*, *dst*, *reduceOp*, *group*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/distributed/_functional_collectives.py#L170)
 
 Reduces the tensor data across all processes onto `dst`.
 
@@ -201,7 +201,7 @@ Return type:
 
 [*Tensor*](../tensors.html#torch.Tensor)
 
-torch.distributed.functional_collectives.gather_single(*tensor*, */*, *dst*, *group*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/distributed/_functional_collectives.py#L200)
+torch.distributed.functional_collectives.gather_single(*tensor*, */*, *dst*, *group*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/distributed/_functional_collectives.py#L200)
 
 Gathers tensors from all processes onto `dst`, concatenated along dim 0.
 
@@ -221,7 +221,7 @@ Return type:
 
 [*Tensor*](../tensors.html#torch.Tensor)
 
-torch.distributed.functional_collectives.scatter_single(*tensor*, */*, *src*, *group*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/distributed/_functional_collectives.py#L220)
+torch.distributed.functional_collectives.scatter_single(*tensor*, */*, *src*, *group*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/distributed/_functional_collectives.py#L220)
 
 Splits the tensor on `src` along dim 0 and sends one chunk to each process.
 
@@ -242,7 +242,7 @@ Return type:
 
 [*Tensor*](../tensors.html#torch.Tensor)
 
-torch.distributed.functional_collectives.permute_tensor(*self*, *src_dst*, *group*, *tag=''*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/distributed/_functional_collectives.py#L1418)
+torch.distributed.functional_collectives.permute_tensor(*self*, *src_dst*, *group*, *tag=''*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/distributed/_functional_collectives.py#L1418)
 
 Permutes the elements of the tensor according to the given source/destination pairs. src_dst should
 be defined such that src_dst[m] == n means m sends to n.
@@ -259,13 +259,13 @@ Return type:
 
 [*Tensor*](../tensors.html#torch.Tensor)
 
-torch.distributed.functional_collectives.wait_tensor(*tensor*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/distributed/_functional_collectives.py#L138)
+torch.distributed.functional_collectives.wait_tensor(*tensor*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/distributed/_functional_collectives.py#L138)
 
 Wait on a tensor returned by the collectives ops.
 
 Waiting follows device semantics, which means blocking on CPU and synchronizing streams on CUDA.
 
-torch.distributed.functional_collectives.wait_tensors(*tensors*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/distributed/_functional_collectives.py#L147)
+torch.distributed.functional_collectives.wait_tensors(*tensors*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/distributed/_functional_collectives.py#L147)
 
 Wait on tensors returned by the same multi-output collective.
 
@@ -286,19 +286,19 @@ def functional_collective(self, group, tag):
  return _maybe_wrap_tensor(tensor)
 ```
 
-numpy()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/distributed/_functional_collectives.py#L1565)
+numpy()[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/distributed/_functional_collectives.py#L1565)
 
 Wait on the collective and return the result as a NumPy array.
 
-tolist()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/distributed/_functional_collectives.py#L1485)
+tolist()[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/distributed/_functional_collectives.py#L1485)
 
 Wait on the collective and return the result as a list.
 
-trigger_wait()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/distributed/_functional_collectives.py#L1509)
+trigger_wait()[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/distributed/_functional_collectives.py#L1509)
 
 Wait on the collective if not yet completed and return the result tensor.
 
-wait()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/distributed/_functional_collectives.py#L1518)
+wait()[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/distributed/_functional_collectives.py#L1518)
 
 Wait on the collective and return the result tensor.
 

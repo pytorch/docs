@@ -1,6 +1,6 @@
 # torch.is_deterministic_algorithms_warn_only_enabled
 
-torch.is_deterministic_algorithms_warn_only_enabled()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/__init__.py#L2000)
+torch.is_deterministic_algorithms_warn_only_enabled()[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/__init__.py#L2000)
 
 Returns True if deterministic algorithms are set to warn only for the
 current thread. Refer to [`torch.are_deterministic_algorithms_enabled()`](torch.are_deterministic_algorithms_enabled.html#torch.are_deterministic_algorithms_enabled)

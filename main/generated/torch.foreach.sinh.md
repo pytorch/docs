@@ -1,6 +1,6 @@
 # torch.foreach.sinh
 
-torch.foreach.sinh(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...][[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/foreach/__init__.py#L625)
+torch.foreach.sinh(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...][[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/foreach/__init__.py#L625)
 
 Applies [`torch.sinh()`](torch.sinh.html#torch.sinh) to each tensor in `inputs`.
 

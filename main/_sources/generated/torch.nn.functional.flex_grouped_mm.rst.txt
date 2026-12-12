@@ -1,0 +1,6 @@
+﻿torch.nn.functional.flex\_grouped\_mm
+=====================================
+
+.. currentmodule:: torch.nn.functional
+
+.. autofunction:: flex_grouped_mm

@@ -1,0 +1,6 @@
+﻿torch.nn.functional.flex\_scaled\_mm
+====================================
+
+.. currentmodule:: torch.nn.functional
+
+.. autofunction:: flex_scaled_mm

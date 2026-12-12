@@ -178,3 +178,69 @@ scaled_dot_product_attention.
 | [`scaled_addmm`](generated/torch.nn.functional.scaled_addmm.html#torch.nn.functional.scaled_addmm) | Compute a scaled matrix product and add it to `input`. |
 | [`scaled_addmm_`](generated/torch.nn.functional.scaled_addmm_.html#torch.nn.functional.scaled_addmm_) | In-place version of [`scaled_addmm()`](generated/torch.nn.functional.scaled_addmm.html#torch.nn.functional.scaled_addmm). |
 | [`scaled_grouped_mm`](generated/torch.nn.functional.scaled_grouped_mm.html#torch.nn.functional.scaled_grouped_mm) | scaled_grouped_mm(mat_a, mat_b, scale_a, scale_recipe_a, scale_b, scale_recipe_b, swizzle_a, swizzle_b, bias, offs, |
+
+## FlexGEMM functions
+
+| [`flex_mm`](generated/torch.nn.functional.flex_mm.html#torch.nn.functional.flex_mm) | Matrix multiply with a custom fusible epilogue: `epilogue_fn(torch.mm(mat_a, mat_b))`. |
+| --- | --- |
+| [`flex_bmm`](generated/torch.nn.functional.flex_bmm.html#torch.nn.functional.flex_bmm) | Batched matrix multiply with a custom fusible epilogue: `epilogue_fn(torch.bmm(mat_a, mat_b))`. |
+| [`flex_scaled_mm`](generated/torch.nn.functional.flex_scaled_mm.html#torch.nn.functional.flex_scaled_mm) | Scaled matrix multiply with a custom fusible epilogue. |
+| [`flex_grouped_mm`](generated/torch.nn.functional.flex_grouped_mm.html#torch.nn.functional.flex_grouped_mm) | Grouped matrix multiply with a custom fusible epilogue. |
+
+*class*torch.nn.functional.FlexGemmKernelOptions[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/nn/functional.py#L7872)
+
+Options controlling FlexGEMM backend selection and code generation.
+
+Warning
+
+This API is currently in beta and its keys and semantics may change
+in future releases.
+
+Pass a plain `dict` matching this schema as `kernel_options` to
+[`flex_mm()`](generated/torch.nn.functional.flex_mm.html#torch.nn.functional.flex_mm), [`flex_bmm()`](generated/torch.nn.functional.flex_bmm.html#torch.nn.functional.flex_bmm), [`flex_scaled_mm()`](generated/torch.nn.functional.flex_scaled_mm.html#torch.nn.functional.flex_scaled_mm), or
+[`flex_grouped_mm()`](generated/torch.nn.functional.flex_grouped_mm.html#torch.nn.functional.flex_grouped_mm) (all keys are optional). Use this class as a type
+annotation rather than constructing `FlexGemmKernelOptions(...)` inside
+a [`torch.compile()`](generated/torch.compile.html#torch.compile) region.
+
+autotune*: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
+
+Enable backend kernel autotuning when supported (used by `"QUACK"`; ignored by `"TRITON"`).
+
+backend*: [Literal](https://docs.python.org/3/library/typing.html#typing.Literal)['AUTO', 'QUACK', 'TRITON']*
+
+Execution backend for compiled FlexGEMM lowering.
+
+Defaults to `"AUTO"`, which resolves during compilation (AOT tracing /
+Inductor lowering) to `"QUACK"` on non-Windows Hopper+
+(SM≥90SM \ge 90SM≥90) NVIDIA CUDA
+devices and `"TRITON"` otherwise for [`flex_mm()`](generated/torch.nn.functional.flex_mm.html#torch.nn.functional.flex_mm), [`flex_bmm()`](generated/torch.nn.functional.flex_bmm.html#torch.nn.functional.flex_bmm),
+and [`flex_grouped_mm()`](generated/torch.nn.functional.flex_grouped_mm.html#torch.nn.functional.flex_grouped_mm), and always to `"QUACK"` for
+[`flex_scaled_mm()`](generated/torch.nn.functional.flex_scaled_mm.html#torch.nn.functional.flex_scaled_mm).
+
+If `"QUACK"` is selected (by default or explicitly) and CuTeDSL
+(`nvidia-cutlass-dsl` and `apache-tvm-ffi`) is not installed,
+[`torch.compile()`](generated/torch.compile.html#torch.compile) fails with an Inductor error wrapping
+[`NotImplementedError`](https://docs.python.org/3/builtins/exceptions.html#NotImplementedError) advising to install CuTeDSL (or, for
+[`flex_mm()`](generated/torch.nn.functional.flex_mm.html#torch.nn.functional.flex_mm), [`flex_bmm()`](generated/torch.nn.functional.flex_bmm.html#torch.nn.functional.flex_bmm), and [`flex_grouped_mm()`](generated/torch.nn.functional.flex_grouped_mm.html#torch.nn.functional.flex_grouped_mm), to pass
+`kernel_options={"backend": "TRITON"}`). `"QUACK"` is not supported
+on Windows. CUDA `"QUACK"` supports `float32` GEMMs only on
+SM100-SM11x in TF32 and requires
+`torch.set_float32_matmul_precision("high")`
+(`torch.backends.cuda.matmul.fp32_precision == "tf32"`); on SM90/SM12x
+or IEEE `float32`, pass `kernel_options={"backend": "TRITON"}` (it
+does not silently fall back to `"TRITON"`).
+
+config*: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
+
+Explicit backend kernel configuration overrides forwarded directly to
+the `"QUACK"` backend (for example `tile_m`, `tile_n`, `cluster_m`,
+`cluster_n`).
+
+Note
+
+Backend-specific config keys are experimental and have no backwards
+compatibility guarantees.
+
+fast_math*: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
+
+Enable fast-math approximations for supported epilogue operations (used by `"QUACK"`; ignored by `"TRITON"`).

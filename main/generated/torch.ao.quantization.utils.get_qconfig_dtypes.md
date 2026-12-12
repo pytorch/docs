@@ -1,6 +1,6 @@
 # get_qconfig_dtypes
 
-*class*torch.ao.quantization.utils.get_qconfig_dtypes(*qconfig*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/ao/quantization/utils.py#L365)
+*class*torch.ao.quantization.utils.get_qconfig_dtypes(*qconfig*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/ao/quantization/utils.py#L365)
 
 returns the qconfig tuple for qconfig:
 (activation_dtype, weight_dtype, activation_is_dynamic)

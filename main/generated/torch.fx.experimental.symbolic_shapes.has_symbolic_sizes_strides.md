@@ -1,6 +1,6 @@
 # torch.fx.experimental.symbolic_shapes.has_symbolic_sizes_strides
 
-torch.fx.experimental.symbolic_shapes.has_symbolic_sizes_strides(*elem*)[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/fx/experimental/symbolic_shapes.py#L446)
+torch.fx.experimental.symbolic_shapes.has_symbolic_sizes_strides(*elem*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/fx/experimental/symbolic_shapes.py#L446)
 
 Return type:
 

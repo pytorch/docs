@@ -1,6 +1,6 @@
 # torch.xpu.get_gencode_flags
 
-torch.xpu.get_gencode_flags()[[source]](https://github.com/pytorch/pytorch/blob/42170e08381a5741bf31e59209cbbce0fd3f737b/torch/xpu/__init__.py#L769)
+torch.xpu.get_gencode_flags()[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/xpu/__init__.py#L769)
 
 Return XPU AOT(ahead-of-time) build flags this library was compiled with.
 
