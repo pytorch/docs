@@ -115,10 +115,12 @@ combine function becomes a sub-graph attribute of the top-level graph module.
 - `combine_fn` must not in-place mutate its inputs.
 - `combine_fn` must not reference variables from an outer scope (closures are not supported).
 - `combine_fn`'s output cannot alias any of the inputs.
+- All `xs` leaves must have the same size along `dim`.
+- When `dim` is negative, all `xs` leaves must have the same number of dimensions.
 
 ## API Reference
 
-torch._higher_order_ops.associative_scan.associative_scan(*combine_fn*, *xs*, *dim*, *reverse=False*, *combine_mode='pointwise'*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/_higher_order_ops/associative_scan.py#L153)
+torch._higher_order_ops.associative_scan.associative_scan(*combine_fn*, *xs*, *dim*, *reverse=False*, *combine_mode='pointwise'*)[[source]](https://github.com/pytorch/pytorch/blob/114f87c934ba423606e28b66bd55ab81a0442e72/torch/_higher_order_ops/associative_scan.py#L153)
 
 Performs an inclusive scan with an associative combine function.
 
@@ -143,8 +145,10 @@ side-effects. It may close over lifted arguments (e.g. freevars), which may
 require gradients. Without gradients, under `torch.compile` with
 `backend="inductor"` tensor freevars are rejected; only `int`/`SymInt`
 lifted arguments are supported there.
-- **xs** ([*torch.Tensor*](../tensors.html#torch.Tensor)) - The input tensor, or nested pytree of tensors.
-- **dim** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) - the dimension to scan over
+- **xs** ([*torch.Tensor*](../tensors.html#torch.Tensor)) - The input tensor, or nested pytree of tensors. All leaves
+must have the same size along `dim`.
+- **dim** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) - the dimension to scan over. When `dim` is negative, all leaves
+must have the same number of dimensions.
 - **reverse** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) - A boolean stating if the scan should be reversed with respect to `dim`, default `False`.
 - **combine_mode** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) - A string indicating whether the `combine_fn` is `pointwise` or `generic`, default `pointwise`.
 If `combine_mode=pointwise`, `combine_fn` must be pure and may only contain pointwise

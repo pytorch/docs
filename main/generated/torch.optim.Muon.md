@@ -1,6 +1,6 @@
 # Muon
 
-*class*torch.optim.Muon(*params*, *lr=0.001*, *weight_decay=0.1*, *momentum=0.95*, *nesterov=True*, *ns_coefficients=(3.4445, -4.775, 2.0315)*, *eps=1e-07*, *ns_steps=5*, *adjust_lr_fn=None*)
+*class*torch.optim.Muon(*params*, *lr=0.001*, *weight_decay=0.1*, *momentum=0.95*, *nesterov=True*, *ns_coefficients=(3.4445, -4.775, 2.0315)*, *eps=1e-07*, *ns_steps=5*, *adjust_lr_fn=None*, ***, *foreach=None*)
 
 Implements Muon algorithm.
 
@@ -77,6 +77,11 @@ Newton-Schulz orthogonalization polynomial (default: (3.4445, -4.775, 2.0315))
 - **ns_steps** ([*int*](https://docs.python.org/3/builtins/functions.html#int)*,**optional*) - number of Newton-Schulz iteration steps. (default: 5)
 - **adjust_lr_fn** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)*,**optional*) - function to adjust learning rate. One of "original", "match_rms_adamw", and "spectral_unclamped".
 If not specified, we will default to use "original". (default: None)
+- **foreach** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)*,**optional*) - whether foreach implementation of optimizer is used. Note
+that the foreach implementation uses ~ sizeof(params) more peak memory than the
+for-loop version due to the intermediates being a tensorlist vs just one tensor.
+Muon will default to the for-loop implementation unless this flag is explicitly
+True. The Newton-Schulz iterations still run per parameter. (default: None)
 
 Example
 
@@ -103,7 +108,7 @@ Example
 >>> optim_adamw.step()
 ```
 
-add_param_group(*param_group*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/optim/optimizer.py#L1187)
+add_param_group(*param_group*)[[source]](https://github.com/pytorch/pytorch/blob/114f87c934ba423606e28b66bd55ab81a0442e72/torch/optim/optimizer.py#L1195)
 
 Add a param group to the [`Optimizer`](../optim.html#torch.optim.Optimizer) s param_groups.
 
@@ -115,7 +120,7 @@ Parameters:
 **param_group** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict)) - Specifies what Tensors should be optimized along with group
 specific optimization options.
 
-load_state_dict(*state_dict*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/optim/optimizer.py#L915)
+load_state_dict(*state_dict*)[[source]](https://github.com/pytorch/pytorch/blob/114f87c934ba423606e28b66bd55ab81a0442e72/torch/optim/optimizer.py#L923)
 
 Load the optimizer state.
 
@@ -194,7 +199,7 @@ Example
 >>> optimizer.load_state_dict(torch.load("./save_optim.pt"))
 ```
 
-register_load_state_dict_post_hook(*hook*, *prepend=False*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/optim/optimizer.py#L879)
+register_load_state_dict_post_hook(*hook*, *prepend=False*)[[source]](https://github.com/pytorch/pytorch/blob/114f87c934ba423606e28b66bd55ab81a0442e72/torch/optim/optimizer.py#L887)
 
 Register a load_state_dict post-hook which will be called after
 [`load_state_dict()`](torch.optim.Optimizer.load_state_dict.html#torch.optim.Optimizer.load_state_dict) is called. It should have the
@@ -228,7 +233,7 @@ Return type:
 
 `torch.utils.hooks.RemovableHandle`
 
-register_load_state_dict_pre_hook(*hook*, *prepend=False*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/optim/optimizer.py#L840)
+register_load_state_dict_pre_hook(*hook*, *prepend=False*)[[source]](https://github.com/pytorch/pytorch/blob/114f87c934ba423606e28b66bd55ab81a0442e72/torch/optim/optimizer.py#L848)
 
 Register a load_state_dict pre-hook which will be called before
 [`load_state_dict()`](torch.optim.Optimizer.load_state_dict.html#torch.optim.Optimizer.load_state_dict) is called. It should have the
@@ -265,7 +270,7 @@ Return type:
 
 `torch.utils.hooks.RemovableHandle`
 
-register_state_dict_post_hook(*hook*, *prepend=False*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/optim/optimizer.py#L684)
+register_state_dict_post_hook(*hook*, *prepend=False*)[[source]](https://github.com/pytorch/pytorch/blob/114f87c934ba423606e28b66bd55ab81a0442e72/torch/optim/optimizer.py#L692)
 
 Register a state dict post-hook which will be called after [`state_dict()`](torch.optim.Optimizer.state_dict.html#torch.optim.Optimizer.state_dict) is called.
 
@@ -297,7 +302,7 @@ Return type:
 
 `torch.utils.hooks.RemovableHandle`
 
-register_state_dict_pre_hook(*hook*, *prepend=False*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/optim/optimizer.py#L652)
+register_state_dict_pre_hook(*hook*, *prepend=False*)[[source]](https://github.com/pytorch/pytorch/blob/114f87c934ba423606e28b66bd55ab81a0442e72/torch/optim/optimizer.py#L660)
 
 Register a state dict pre-hook which will be called before [`state_dict()`](torch.optim.Optimizer.state_dict.html#torch.optim.Optimizer.state_dict) is called.
 
@@ -329,7 +334,7 @@ Return type:
 
 `torch.utils.hooks.RemovableHandle`
 
-register_step_post_hook(*hook*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/optim/optimizer.py#L631)
+register_step_post_hook(*hook*)[[source]](https://github.com/pytorch/pytorch/blob/114f87c934ba423606e28b66bd55ab81a0442e72/torch/optim/optimizer.py#L639)
 
 Register an optimizer step post hook which will be called after optimizer step.
 
@@ -354,7 +359,7 @@ Return type:
 
 `torch.utils.hooks.RemovableHandle`
 
-register_step_pre_hook(*hook*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/optim/optimizer.py#L608)
+register_step_pre_hook(*hook*)[[source]](https://github.com/pytorch/pytorch/blob/114f87c934ba423606e28b66bd55ab81a0442e72/torch/optim/optimizer.py#L616)
 
 Register an optimizer step pre hook which will be called before optimizer step.
 
@@ -381,7 +386,7 @@ Return type:
 
 `torch.utils.hooks.RemovableHandle`
 
-state_dict()[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/optim/optimizer.py#L718)
+state_dict()[[source]](https://github.com/pytorch/pytorch/blob/114f87c934ba423606e28b66bd55ab81a0442e72/torch/optim/optimizer.py#L726)
 
 Return the state of the optimizer as a [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict).
 
@@ -440,11 +445,11 @@ Return type:
 
 [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [*Any*](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-step(*closure=None*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/optim/_muon.py#L168)
+step(*closure=None*)[[source]](https://github.com/pytorch/pytorch/blob/114f87c934ba423606e28b66bd55ab81a0442e72/torch/optim/_muon.py#L203)
 
 Performs a single optimization step.
 
-zero_grad(*set_to_none=True*)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/optim/optimizer.py#L1108)
+zero_grad(*set_to_none=True*)[[source]](https://github.com/pytorch/pytorch/blob/114f87c934ba423606e28b66bd55ab81a0442e72/torch/optim/optimizer.py#L1116)
 
 Reset the gradients of all optimized [`torch.Tensor`](../tensors.html#torch.Tensor) s.
 

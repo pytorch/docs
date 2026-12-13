@@ -1,6 +1,6 @@
 # torch.nn.functional.softshrink
 
-torch.nn.functional.softshrink(*input*, *lambd=0.5*) → [Tensor](../tensors.html#torch.Tensor)[[source]](https://github.com/pytorch/pytorch/blob/6ce66a32aad6805e67df0ca5dd343b0e59d362cd/torch/nn/functional.py#L2386)
+torch.nn.functional.softshrink(*input*, *lambd=0.5*) → [Tensor](../tensors.html#torch.Tensor)[[source]](https://github.com/pytorch/pytorch/blob/114f87c934ba423606e28b66bd55ab81a0442e72/torch/nn/functional.py#L2386)
 
 Applies the soft shrinkage function elementwise
 
