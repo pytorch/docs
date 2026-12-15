@@ -1,6 +1,6 @@
 # torch.foreach.log1p
 
-torch.foreach.log1p(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...][[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/foreach/__init__.py#L514)
+torch.foreach.log1p(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...][[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/foreach/__init__.py#L514)
 
 Applies [`torch.log1p()`](torch.log1p.html#torch.log1p) to each tensor in `inputs`.
 

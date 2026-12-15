@@ -1319,7 +1319,7 @@ Range constraints: {}
 
 Note
 
-Tags: [torch.dynamic-shape](torch.dynamic-shape.html), [python.assert](python.assert.html), [python.data-structure](python.data-structure.html)
+Tags: [python.assert](python.assert.html), [torch.dynamic-shape](torch.dynamic-shape.html), [python.data-structure](python.data-structure.html)
 
 Support Level: SUPPORTED
 

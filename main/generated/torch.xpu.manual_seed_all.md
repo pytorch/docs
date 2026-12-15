@@ -1,6 +1,6 @@
 # torch.xpu.manual_seed_all
 
-torch.xpu.manual_seed_all(*seed*)[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/xpu/random.py#L97)
+torch.xpu.manual_seed_all(*seed*)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/xpu/random.py#L97)
 
 Set the seed for generating random numbers on all GPUs.
 

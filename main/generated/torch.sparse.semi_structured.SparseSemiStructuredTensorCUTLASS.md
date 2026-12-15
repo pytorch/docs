@@ -1,6 +1,6 @@
 # SparseSemiStructuredTensorCUTLASS
 
-*class*torch.sparse.semi_structured.SparseSemiStructuredTensorCUTLASS(*shape*, *packed*, *meta*, *packed_t*, *meta_t*, *compressed_swizzled_bitmask*, *fuse_transpose_cusparselt=False*, *alg_id_cusparselt=0*, *requires_grad=False*)[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/sparse/semi_structured.py#L381)
+*class*torch.sparse.semi_structured.SparseSemiStructuredTensorCUTLASS(*shape*, *packed*, *meta*, *packed_t*, *meta_t*, *compressed_swizzled_bitmask*, *fuse_transpose_cusparselt=False*, *alg_id_cusparselt=0*, *requires_grad=False*)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/sparse/semi_structured.py#L381)
 
 This class implements semi-structured sparsity for the CUTLASS backend.
 
@@ -310,7 +310,7 @@ atanh_(*other*) → [Tensor](../tensors.html#torch.Tensor)
 
 In-place version of `atanh()`
 
-backward(*gradient=None*, *retain_graph=None*, *create_graph=False*, *inputs=None*, ***, *disallow_implicit_grad_accumulation=False*)[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/_tensor.py#L571)
+backward(*gradient=None*, *retain_graph=None*, *create_graph=False*, *inputs=None*, ***, *disallow_implicit_grad_accumulation=False*)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_tensor.py#L571)
 
 Computes the gradient of current tensor wrt graph leaves.
 
@@ -888,7 +888,7 @@ dim() → [int](https://docs.python.org/3/builtins/functions.html#int)
 
 Returns the number of dimensions of `self` tensor.
 
-dim_order(*ambiguity_check=False*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/_tensor.py#L1419)
+dim_order(*ambiguity_check=False*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_tensor.py#L1419)
 
 Returns the uniquely determined tuple of int describing the dim order or
 physical layout of `self`.
@@ -1455,7 +1455,7 @@ tensor([(0.3100+0.3553j), (-0.5445-0.7896j), (-1.6492-0.0633j), (-0.0638-0.8119j
 tensor([ 0.3553, -0.7896, -0.0633, -0.8119])
 ```
 
-index(*positions*, *dims*)[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/_tensor.py#L656)
+index(*positions*, *dims*)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_tensor.py#L656)
 
 Index a regular tensor by binding specified positions to dims.
 
@@ -1861,7 +1861,7 @@ is_set_to(*tensor*) → [bool](https://docs.python.org/3/builtins/functions.html
 Returns True if both tensors are pointing to the exact same memory (same
 storage, offset, size and stride).
 
-is_shared()[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/_tensor.py#L858)
+is_shared()[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_tensor.py#L858)
 
 Checks if tensor is in shared memory.
 
@@ -1915,7 +1915,7 @@ isreal() → [Tensor](../tensors.html#torch.Tensor)
 
 See [`torch.isreal()`](torch.isreal.html#torch.isreal)
 
-istft(*n_fft*, *hop_length=None*, *win_length=None*, *window=None*, *center=True*, *normalized=False*, *onesided=None*, *length=None*, *return_complex=False*)[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/_tensor.py#L1028)
+istft(*n_fft*, *hop_length=None*, *win_length=None*, *window=None*, *center=True*, *normalized=False*, *onesided=None*, *length=None*, *return_complex=False*)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_tensor.py#L1028)
 
 See [`torch.istft()`](torch.istft.html#torch.istft)
 
@@ -2123,7 +2123,7 @@ lt_(*other*) → [Tensor](../tensors.html#torch.Tensor)
 
 In-place version of `lt()`.
 
-lu(*pivot=True*, *get_infos=False*)[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/_tensor.py#L963)
+lu(*pivot=True*, *get_infos=False*)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_tensor.py#L963)
 
 See [`torch.lu()`](torch.lu.html#torch.lu)
 
@@ -2278,7 +2278,7 @@ mode(*dim=None*, *keepdim=False*)
 
 See [`torch.mode()`](torch.mode.html#torch.mode)
 
-module_load(*other*, *assign=False*)[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/_tensor.py#L880)
+module_load(*other*, *assign=False*)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_tensor.py#L880)
 
 Defines how to transform `other` when loading it into `self` in `load_state_dict()`.
 
@@ -2664,7 +2664,7 @@ nonzero_static(***, *size*, *fill_value=-1*) → LongTensor
 
 See [`torch.nonzero_static()`](torch.nonzero_static.html#torch.nonzero_static)
 
-norm(*p='fro'*, *dim=None*, *keepdim=False*, *dtype=None*)[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/_tensor.py#L919)
+norm(*p='fro'*, *dim=None*, *keepdim=False*, *dtype=None*)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_tensor.py#L919)
 
 See [`torch.linalg.norm()`](torch.linalg.norm.html#torch.linalg.norm)
 
@@ -2770,7 +2770,7 @@ prod(*dim=None*, *keepdim=False*, *dtype=None*) → [Tensor](../tensors.html#tor
 
 See [`torch.prod()`](torch.prod.html#torch.prod)
 
-*classmethod*prune_dense_static_sort(*original_tensor*, *algorithm=''*)[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/sparse/semi_structured.py#L435)
+*classmethod*prune_dense_static_sort(*original_tensor*, *algorithm=''*)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/sparse/semi_structured.py#L435)
 
 This function takes in a unpruned dense tensor and runs a (branchless) static sort across a 4x4 tile.
 
@@ -3024,7 +3024,7 @@ necessary (as you are keeping `x` live for longer.) For a concrete
 example of how this guidance can be applied in practice, see this post:
 [FSDP and CUDACachingAllocator](https://dev-discuss.pytorch.org/t/fsdp-cudacachingallocator-an-outsider-newb-perspective/1486).
 
-register_hook(*hook*)[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/_tensor.py#L684)
+register_hook(*hook*)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_tensor.py#L684)
 
 Registers a backward hook.
 
@@ -3062,7 +3062,7 @@ Example:
 >>> h.remove() # removes the hook
 ```
 
-register_post_accumulate_grad_hook(*hook*)[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/_tensor.py#L736)
+register_post_accumulate_grad_hook(*hook*)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_tensor.py#L736)
 
 Registers a backward hook that runs after grad accumulation.
 
@@ -3640,7 +3640,7 @@ torch.Size([3, 4, 5])
 torch.Size([3, 4, 5])
 ```
 
-share_memory_()[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/_tensor.py#L867)
+share_memory_()[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_tensor.py#L867)
 
 Moves the underlying storage to shared memory.
 
@@ -3844,7 +3844,7 @@ Parameters:
 - **sparse_dim** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) - the number of sparse dimensions
 - **dense_dim** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) - the number of dense dimensions
 
-split(*split_size*, *dim=0*)[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/_tensor.py#L1085)
+split(*split_size*, *dim=0*)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_tensor.py#L1085)
 
 See [`torch.split()`](torch.split.html#torch.split)
 
@@ -3880,7 +3880,7 @@ std(*dim=None*, ***, *correction=1*, *keepdim=False*) → [Tensor](../tensors.ht
 
 See [`torch.std()`](torch.std.html#torch.std)
 
-stft(*n_fft*, *hop_length=None*, *win_length=None*, *window=None*, *center=True*, *pad_mode='reflect'*, *normalized=False*, *onesided=None*, *return_complex=None*, *align_to_window=None*)[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/_tensor.py#L979)
+stft(*n_fft*, *hop_length=None*, *win_length=None*, *window=None*, *center=True*, *pad_mode='reflect'*, *normalized=False*, *onesided=None*, *return_complex=None*, *align_to_window=None*)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_tensor.py#L979)
 
 See [`torch.stft()`](torch.stft.html#torch.stft)
 
@@ -3889,7 +3889,7 @@ Warning
 This function changed signature at version 0.4.1. Calling with
 the previous signature may cause error or return incorrect result.
 
-storage() → [torch.TypedStorage](../storage.html#torch.TypedStorage)[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/_tensor.py#L291)
+storage() → [torch.TypedStorage](../storage.html#torch.TypedStorage)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_tensor.py#L291)
 
 Returns the underlying `TypedStorage`.
 
@@ -3914,7 +3914,7 @@ Example:
 3
 ```
 
-storage_type() → [type](https://docs.python.org/3/builtins/functions.html#type)[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/_tensor.py#L1378)
+storage_type() → [type](https://docs.python.org/3/builtins/functions.html#type)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_tensor.py#L1378)
 
 Returns the type of the underlying storage.
 
@@ -4056,7 +4056,7 @@ floating-point or complex dtypes can require gradients.
 
 Here are the ways to call `to`:
 
-to(*dtype*, *non_blocking=False*, *copy=False*, *memory_format=torch.preserve_format*) → [Tensor](../tensors.html#torch.Tensor)
+to(*dtype*, *non_blocking=False*, *copy=False*, ***, *memory_format=torch.preserve_format*, *round=None*) → [Tensor](../tensors.html#torch.Tensor)
 
 > Returns a Tensor with the specified `dtype`
 > 
@@ -4066,6 +4066,13 @@ to(*dtype*, *non_blocking=False*, *copy=False*, *memory_format=torch.preserve_fo
 > 
 > memory_format ([`torch.memory_format`](../tensor_attributes.html#torch.memory_format), optional): the desired memory format of
 > returned Tensor. Default: `torch.preserve_format`.
+> 
+> 
+> 
+> 
+> round (str, optional): if given, the direction in which to round
+> values that `dtype` cannot represent; see the note on
+> `round` below.
 
 Note
 
@@ -4074,7 +4081,7 @@ converting floating point value to integer type will truncate the fractional par
 If the truncated value cannot fit into the target type (e.g., casting `torch.inf` to `torch.long`),
 the behavior is undefined and the result may vary across platforms.
 
-to(*device=None*, *dtype=None*, *non_blocking=False*, *copy=False*, *memory_format=torch.preserve_format*) → [Tensor](../tensors.html#torch.Tensor)
+to(*device=None*, *dtype=None*, *non_blocking=False*, *copy=False*, ***, *memory_format=torch.preserve_format*, *round=None*) → [Tensor](../tensors.html#torch.Tensor)
 
 > Returns a Tensor with the specified `device` and (optional)
 > `dtype`. If `dtype` is `None` it is inferred to be `self.dtype`.
@@ -4092,8 +4099,15 @@ to(*device=None*, *dtype=None*, *non_blocking=False*, *copy=False*, *memory_form
 > 
 > memory_format ([`torch.memory_format`](../tensor_attributes.html#torch.memory_format), optional): the desired memory format of
 > returned Tensor. Default: `torch.preserve_format`.
+> 
+> 
+> 
+> 
+> round (str, optional): if given, the direction in which to round
+> values that `dtype` cannot represent; see the note on
+> `round` below.
 
-to(*other*, *non_blocking=False*, *copy=False*) → [Tensor](../tensors.html#torch.Tensor)
+to(*other*, *non_blocking=False*, *copy=False*, ***, *memory_format=torch.preserve_format*, *round=None*) → [Tensor](../tensors.html#torch.Tensor)
 
 > Returns a Tensor with same [`torch.dtype`](../tensor_attributes.html#torch.dtype) and [`torch.device`](../tensor_attributes.html#torch.device) as
 > the Tensor `other`.
@@ -4104,6 +4118,20 @@ to(*other*, *non_blocking=False*, *copy=False*) → [Tensor](../tensors.html#tor
 > [tutorial on good usage of non_blocking and pin_memory](https://pytorch.org/tutorials/intermediate/pinmem_nonblock.html).
 > When `copy` is set, a new Tensor is created even when the Tensor
 > already matches the desired conversion.
+> 
+> 
+> 
+> Args:
+> 
+> memory_format ([`torch.memory_format`](../tensor_attributes.html#torch.memory_format), optional): the desired memory format of
+> returned Tensor. Default: `torch.preserve_format`.
+> 
+> 
+> 
+> 
+> round (str, optional): if given, the direction in which to round
+> values that the dtype of `other` cannot represent; see the
+> note on `round` below.
 
 Note
 
@@ -4111,6 +4139,33 @@ When `non_blocking` is `True` and the conversion is issued on
 a non-default CUDA stream, the caller is responsible for proper
 cross-stream synchronization. See [CUDA streams](../notes/cuda.html#cuda-stream-semantics) for
 the required pattern.
+
+Note
+
+`round` rounds the values that the dtype cannot represent, in an
+IEEE 754 direction: `"to_nearest_even"` (as without `round`),
+`"toward_zero"`, `"toward_positive"` or `"toward_negative"`. The exact
+value is rounded once, also from `float64`. It needs a strided, non-nested
+floating-point tensor and a dtype that cannot represent every value of the
+tensor's dtype, runs on the CPU or a CUDA device (tensors on other devices
+only while moving to or from one), and is only available in Python.
+
+Values whose magnitude is rounded down saturate at the largest finite
+value; other overflows give infinity or, for dtypes without infinity, what a
+conversion without `round` gives (the largest finite value for
+`torch.float8_e4m3fn` and `torch.float8_e5m3fnu`, NaN otherwise). The
+unsigned `torch.float8_e8m0fnu` and `torch.float8_e5m3fnu` round the
+magnitude, so `"toward_negative"` behaves like `"toward_zero"`;
+`torch.float8_e8m0fnu` clamps below 2−1272^{-127}2−127 and rounds ties up.
+Infinities and NaN convert as without `round`, in every mode (NaN's
+sign and payload may differ).
+
+A device change is a separate transfer, blocking (even with
+`non_blocking`) when the conversion then runs on the CPU, and the
+result is never `self`. The gradient is the identity, as for a plain
+conversion. On a DTensor with a `Partial` sum or average placement (or
+max or min, when converting to a float8 dtype), the input is reduced before
+it is rounded (a conversion without `round` keeps the placement).
 
 Example:
 
@@ -4133,6 +4188,12 @@ tensor([[-0.5044, 0.0005],
 >>> tensor.to(other, non_blocking=True)
 tensor([[-0.5044, 0.0005],
  [ 0.3310, -0.0584]], dtype=torch.float64, device='cuda:0')
+
+>>> x = torch.tensor([0.1, -0.1])
+>>> x.to(torch.bfloat16)
+tensor([ 0.1001, -0.1001], dtype=torch.bfloat16)
+>>> x.to(torch.bfloat16, round="toward_zero")
+tensor([ 0.0996, -0.0996], dtype=torch.bfloat16)
 ```
 
 to_mkldnn() → [Tensor](../tensors.html#torch.Tensor)
@@ -4325,7 +4386,7 @@ tensor(crow_indices=tensor([0, 2, 3]),
  layout=torch.sparse_bsr)
 ```
 
-to_sparse_coo()[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/_tensor.py#L1406)
+to_sparse_coo()[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_tensor.py#L1406)
 
 Convert a tensor to [coordinate format](../sparse.html#sparse-coo-docs).
 
@@ -4514,7 +4575,7 @@ unbind(*dim=0*) → seq
 
 See [`torch.unbind()`](torch.unbind.html#torch.unbind)
 
-unflatten(*dim*, *sizes*) → [Tensor](../tensors.html#torch.Tensor)[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/_tensor.py#L1391)
+unflatten(*dim*, *sizes*) → [Tensor](../tensors.html#torch.Tensor)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_tensor.py#L1391)
 
 See [`torch.unflatten()`](torch.unflatten.html#torch.unflatten).
 
@@ -4565,13 +4626,13 @@ f(x)=1to−fromf(x) = \dfrac{1}{\text{to} - \text{from}}
 
 f(x)=to−from1​
 
-unique(*sorted=True*, *return_inverse=False*, *return_counts=False*, *dim=None*)[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/_tensor.py#L1106)
+unique(*sorted=True*, *return_inverse=False*, *return_counts=False*, *dim=None*)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_tensor.py#L1106)
 
 Returns the unique elements of the input tensor.
 
 See [`torch.unique()`](torch.unique.html#torch.unique)
 
-unique_consecutive(*return_inverse=False*, *return_counts=False*, *dim=None*)[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/_tensor.py#L1129)
+unique_consecutive(*return_inverse=False*, *return_counts=False*, *dim=None*)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_tensor.py#L1129)
 
 Eliminates all but the first element from every consecutive group of equivalent elements.
 

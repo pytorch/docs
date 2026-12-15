@@ -1,3 +1,3 @@
 # torch.utils.hipify.hipify_python.compute_stats
 
-torch.utils.hipify.hipify_python.compute_stats(*stats*)[[source]](https://github.com/pytorch/pytorch/blob/40ef11aa563fde4cf9c0839fd3b314391e2138d3/torch/utils/hipify/hipify_python.py#L230)
+torch.utils.hipify.hipify_python.compute_stats(*stats*)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/utils/hipify/hipify_python.py#L230)
