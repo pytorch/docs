@@ -1,6 +1,6 @@
 # torch.func._random.randint
 
-torch.func._random.randint(*key*, **shape*, *low=0*, *high=None*, *dtype=None*)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/func/_random.py#L471)
+torch.func._random.randint(*key*, **shape*, *low=0*, *high=None*, *dtype=None*)[[source]](https://github.com/pytorch/pytorch/blob/c1c617d39c37f88b367722772b0e4c1db5117fc1/torch/func/_random.py#L471)
 
 Generate uniform random integers in `[low, high)` from a PRNG key.
 

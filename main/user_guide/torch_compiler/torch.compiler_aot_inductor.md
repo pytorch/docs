@@ -95,6 +95,18 @@ print(model(torch.randn(8, 10, device=device)))
 
 The input at inference time should have the same size, dtype, and stride as the input at export time.
 
+Note
+
+On Windows CPU builds using native MSVC and its VCOMP OpenMP runtime,
+AOTInductor retains the OpenMP runtime until process exit so worker threads cannot
+race its unloading. Model DLLs can still unload after their runners are destroyed,
+and output tensors can outlive the runners.
+
+Recompile existing packages to include this behavior. It relies on the native
+MSVC `omp.h` declarations and excludes Clang and LLVM OpenMP. Retaining the runtime
+does not guarantee that its threads or handles are reclaimed after each model;
+package extraction and temporary-file cleanup are separate concerns.
+
 ## Inference in C++
 
 Next, we use the following example C++ file `inference.cpp` to load the compiled artifact,
@@ -255,7 +267,7 @@ On ROCm, a compiled model copies its constants to the GPU through two pinned sta
 
 ## API Reference
 
-torch._inductor.aoti_compile_and_package(*exported_program*, *_deprecated_unused_args=None*, *_deprecated_unused_kwargs=None*, ***, *package_path=None*, *inductor_configs=None*)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_inductor/__init__.py#L64)
+torch._inductor.aoti_compile_and_package(*exported_program*, *_deprecated_unused_args=None*, *_deprecated_unused_kwargs=None*, ***, *package_path=None*, *inductor_configs=None*)[[source]](https://github.com/pytorch/pytorch/blob/c1c617d39c37f88b367722772b0e4c1db5117fc1/torch/_inductor/__init__.py#L64)
 
 Compiles the exported program with AOTInductor, and packages it into a .pt2
 artifact specified by the input package_path. To load the package, you can
@@ -306,7 +318,7 @@ Return type:
 
 [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-torch._inductor.aoti_load_package(*path*, *run_single_threaded=False*, *device_index=-1*, ***, *num_runners=1*, *use_stream_affinity=False*)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/_inductor/__init__.py#L257)
+torch._inductor.aoti_load_package(*path*, *run_single_threaded=False*, *device_index=-1*, ***, *num_runners=1*, *use_stream_affinity=False*)[[source]](https://github.com/pytorch/pytorch/blob/c1c617d39c37f88b367722772b0e4c1db5117fc1/torch/_inductor/__init__.py#L257)
 
 Loads a model from a PT2 package or an extracted PT2 package directory.
 

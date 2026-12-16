@@ -1,6 +1,6 @@
 # torch.compiler.set_stance
 
-torch.compiler.set_stance(*stance='default'*, ***, *skip_guard_eval_unsafe=False*, *force_backend=None*)[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/compiler/__init__.py#L391)
+torch.compiler.set_stance(*stance='default'*, ***, *skip_guard_eval_unsafe=False*, *force_backend=None*)[[source]](https://github.com/pytorch/pytorch/blob/c1c617d39c37f88b367722772b0e4c1db5117fc1/torch/compiler/__init__.py#L391)
 
 Set the current stance of the compiler.
 Can be used as a function, context manager, or decorator.
@@ -49,6 +49,8 @@ the first invocation.
 benefits from activation checkpointing, then compile on subsequent calls. Like
 eager_then_compile, this improves handling of dynamic shapes by avoiding an
 initial static compile.
+
+Any other value raises a RuntimeError.
 - **skip_guard_eval_unsafe** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) -
 
 A flag to run only differentiating guards.

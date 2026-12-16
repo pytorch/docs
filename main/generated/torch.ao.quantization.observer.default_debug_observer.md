@@ -1,5 +1,5 @@
 # default_debug_observer
 
-torch.ao.quantization.observer.default_debug_observer[[source]](https://github.com/pytorch/pytorch/blob/a69db4fbc2427ad27d75768a2c988c223ac20550/torch/ao/quantization/observer.py#L1563)
+torch.ao.quantization.observer.default_debug_observer[[source]](https://github.com/pytorch/pytorch/blob/c1c617d39c37f88b367722772b0e4c1db5117fc1/torch/ao/quantization/observer.py#L1563)
 
 Default debug-only observer.
