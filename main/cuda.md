@@ -314,7 +314,7 @@ This package adds support for device memory management implemented in CUDA.
 | --- | --- |
 | [`caching_allocator_enable`](generated/torch.cuda.memory.caching_allocator_enable.html#torch.cuda.memory.caching_allocator_enable) | Enable or disable the CUDA memory allocator. |
 
-*class*torch.cuda.use_mem_pool(*pool*, *device=None*, ***, *no_grow=False*)[[source]](https://github.com/pytorch/pytorch/blob/c1c617d39c37f88b367722772b0e4c1db5117fc1/torch/cuda/memory.py#L1922)
+*class*torch.cuda.use_mem_pool(*pool*, *device=None*, ***, *no_grow=False*)[[source]](https://github.com/pytorch/pytorch/blob/c2d341b5507ac2fe37ae93b5c9bf969a56cd66b4/torch/cuda/memory.py#L1922)
 
 A context manager that routes allocations to a given pool.
 
@@ -355,7 +355,7 @@ Contexts that route pinned memory must be exited in reverse order, on
 the thread that entered them; otherwise exiting raises an error and
 changes nothing.
 
-torch.cuda.nccl.version()[[source]](https://github.com/pytorch/pytorch/blob/c1c617d39c37f88b367722772b0e4c1db5117fc1/torch/cuda/nccl.py#L35)
+torch.cuda.nccl.version()[[source]](https://github.com/pytorch/pytorch/blob/c2d341b5507ac2fe37ae93b5c9bf969a56cd66b4/torch/cuda/nccl.py#L35)
 
 Returns the version of the NCCL.
 
@@ -530,6 +530,6 @@ cover ownership and cleanup behavior.
 | [`get_num_sms_per_locality_domain`](generated/torch.cuda.green_contexts.get_num_sms_per_locality_domain.html#torch.cuda.green_contexts.get_num_sms_per_locality_domain) | Return CUDA's nominal SM count per locality domain, excluding supplemental SMs. |
 | [`is_localization_supported`](generated/torch.cuda.green_contexts.is_localization_supported.html#torch.cuda.green_contexts.is_localization_supported) | Return whether the software supports localization on a multi-domain GPU. |
 
-torch.cuda.nccl.is_available(*tensors*)[[source]](https://github.com/pytorch/pytorch/blob/c1c617d39c37f88b367722772b0e4c1db5117fc1/torch/cuda/nccl.py#L14)
+torch.cuda.nccl.is_available(*tensors*)[[source]](https://github.com/pytorch/pytorch/blob/c2d341b5507ac2fe37ae93b5c9bf969a56cd66b4/torch/cuda/nccl.py#L14)
 
 This package adds support for NVIDIA Tools Extension (NVTX) used in profiling.

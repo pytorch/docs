@@ -80,7 +80,7 @@
 
 <meta name="llm:navigation-file" content="https://docs.pytorch.org/docs/stable/llms.txt">
 <meta name="llm:sitemap" content="https://docs.pytorch.org/docs/stable/sitemap.xml">
-<meta name="llm:version" content="main (2.17.0a0+gitc1c617d )">
+<meta name="llm:version" content="main (2.17.0a0+gitc2d341b )">
 <meta name="llm:project" content="PyTorch">
 <meta name="llm:page-type" content="documentation">
 <link rel="alternate" type="text/plain" href="https://docs.pytorch.org/docs/stable/llms.txt" title="LLM Navigation Guide">
@@ -186,7 +186,7 @@
   fbq('track', 'PageView');
 </script>
 <script>
-  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+gitc1c617d )');
+  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+gitc2d341b )');
 </script>
 <noscript>
   <img height="1" width="1" src="https://www.facebook.com/tr?id=243028289693773&ev=PageView&noscript=1" />
@@ -6907,7 +6907,7 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="miscellaneous-environment-variables">
 <span id="id1"></span><h1>Miscellaneous Environment Variables<a class="headerlink" href="#miscellaneous-environment-variables" title="Link to this heading">#</a></h1>
-<p class="date-info-last-verified" style="color: #6c6c6d; font-size: small;">Created On: Jun 17, 2025 | Last Updated On: Jun 17, 2025</p>
+<p class="date-info-last-verified" style="color: #6c6c6d; font-size: small;">Created On: Jun 17, 2025 | Last Updated On: Dec 16, 2026</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Variable</p></th>
@@ -6926,6 +6926,9 @@ document.write(`
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TORCH_DEVICE_BACKEND_AUTOLOAD</span></code></p></td>
 <td><p>If set to <code class="docutils literal notranslate"><span class="pre">1</span></code>, out-of-tree backend extensions will be automatically imported when running <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">torch</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYTORCH_ROCM_GRID_SAMPLER_CHANNEL_LANE</span></code></p></td>
+<td><p>ROCm only; only <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code> is accepted. If set to <code class="docutils literal notranslate"><span class="pre">1</span></code>, the backward of 2D <code class="docutils literal notranslate"><span class="pre">grid_sample</span></code> uses its channel-parallel kernel for eligible calls; if set to <code class="docutils literal notranslate"><span class="pre">0</span></code>, it does not. For debugging and testing; it may change or be removed without notice. See <a class="reference internal" href="notes/hip.html#grid-sample-backward-on-rocm"><span class="std std-ref">2D grid sampling gradients</span></a>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -7290,7 +7293,7 @@ document.write(`
        "headline": "Miscellaneous Environment Variables",
        "description": "PyTorch Documentation. Explore PyTorch, an open-source machine learning library that accelerates the path from research prototyping to production deployment.",
        "url": "/miscellaneous_environment_variables.html",
-       "articleBody": "Miscellaneous Environment Variables# Created On: Jun 17, 2025 | Last Updated On: Jun 17, 2025 Variable Description TORCH_FORCE_WEIGHTS_ONLY_LOAD If set to [1, y, yes, true], the torch.load will use weights_only=True. This will happen even if weights_only=False was passed at the callsite. For more documentation on this, see torch.load. TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD If set to [1, y, yes, true], the torch.load will use weights_only=False if the weights_only variable was not passed at the callsite. For more documentation on this, see torch.load. TORCH_AUTOGRAD_SHUTDOWN_WAIT_LIMIT Under some conditions, autograd threads can hang on shutdown, therefore we do not wait for them to shutdown indefinitely but rely on a timeout that is by default set to 10 seconds. This environment variable can be used to set the timeout in seconds. TORCH_DEVICE_BACKEND_AUTOLOAD If set to 1, out-of-tree backend extensions will be automatically imported when running import torch.",
+       "articleBody": "Miscellaneous Environment Variables# Created On: Jun 17, 2025 | Last Updated On: Dec 16, 2026 Variable Description TORCH_FORCE_WEIGHTS_ONLY_LOAD If set to [1, y, yes, true], the torch.load will use weights_only=True. This will happen even if weights_only=False was passed at the callsite. For more documentation on this, see torch.load. TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD If set to [1, y, yes, true], the torch.load will use weights_only=False if the weights_only variable was not passed at the callsite. For more documentation on this, see torch.load. TORCH_AUTOGRAD_SHUTDOWN_WAIT_LIMIT Under some conditions, autograd threads can hang on shutdown, therefore we do not wait for them to shutdown indefinitely but rely on a timeout that is by default set to 10 seconds. This environment variable can be used to set the timeout in seconds. TORCH_DEVICE_BACKEND_AUTOLOAD If set to 1, out-of-tree backend extensions will be automatically imported when running import torch. PYTORCH_ROCM_GRID_SAMPLER_CHANNEL_LANE ROCm only; only 0 or 1 is accepted. If set to 1, the backward of 2D grid_sample uses its channel-parallel kernel for eligible calls; if set to 0, it does not. For debugging and testing; it may change or be removed without notice. See 2D grid sampling gradients.",
        "author": {
          "@type": "Organization",
          "name": "PyTorch Contributors",
@@ -7302,7 +7305,7 @@ document.write(`
          "@id": "/miscellaneous_environment_variables.html"
        },
        "datePublished": "Jun 17, 2025T00:00:00Z",
-       "dateModified": "Jun 17, 2025T00:00:00Z"
+       "dateModified": "Dec 16, 2026T00:00:00Z"
      }
  </script>
   <script>

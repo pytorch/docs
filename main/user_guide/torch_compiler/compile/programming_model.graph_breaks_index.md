@@ -38,6 +38,11 @@ The following sections outline strategies for addressing graph breaks.
 - [Interaction with `fullgraph`](programming_model.error_on_graph_break.html#interaction-with-fullgraph)
 - [Summary of `fullgraph=True/False` vs `error_on_graph_break`](programming_model.error_on_graph_break.html#summary-of-fullgraph-true-false-vs-error-on-graph-break)
 - [Nested Graph Breaks](programming_model.nested_graph_breaks.html)
+
+- [Nested resumption](programming_model.nested_graph_breaks.html#nested-resumption)
+
+- [Disabling nested graph breaks](programming_model.nested_graph_breaks.html#disabling-nested-graph-breaks)
+- [Legacy behavior](programming_model.nested_graph_breaks.html#legacy-behavior)
 - [Skipped Functions](programming_model.skipped_functions.html)
 
 - [Graph Break in a Loop](programming_model.skipped_functions.html#graph-break-in-a-loop)

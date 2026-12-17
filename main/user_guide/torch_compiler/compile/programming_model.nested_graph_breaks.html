@@ -80,7 +80,7 @@
 
 <meta name="llm:navigation-file" content="https://docs.pytorch.org/docs/stable/llms.txt">
 <meta name="llm:sitemap" content="https://docs.pytorch.org/docs/stable/sitemap.xml">
-<meta name="llm:version" content="main (2.17.0a0+gitc1c617d )">
+<meta name="llm:version" content="main (2.17.0a0+gitc2d341b )">
 <meta name="llm:project" content="PyTorch">
 <meta name="llm:page-type" content="documentation">
 <link rel="alternate" type="text/plain" href="https://docs.pytorch.org/docs/stable/llms.txt" title="LLM Navigation Guide">
@@ -186,7 +186,7 @@
   fbq('track', 'PageView');
 </script>
 <script>
-  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+gitc1c617d )');
+  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+gitc2d341b )');
 </script>
 <noscript>
   <img height="1" width="1" src="https://www.facebook.com/tr?id=243028289693773&ev=PageView&noscript=1" />
@@ -3429,7 +3429,74 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="nested-graph-breaks">
 <h1>Nested Graph Breaks<a class="headerlink" href="#nested-graph-breaks" title="Link to this heading">#</a></h1>
-<p class="date-info-last-verified" style="color: #6c6c6d; font-size: small;">Created On: Jul 28, 2025 | Last Updated On: Dec 03, 2025</p>
+<p class="date-info-last-verified" style="color: #6c6c6d; font-size: small;">Created On: Jul 28, 2025 | Last Updated On: Dec 09, 2026</p>
+<section id="nested-resumption">
+<h2>Nested resumption<a class="headerlink" href="#nested-resumption" title="Link to this heading">#</a></h2>
+<p>Nested graph breaks are enabled by default in open-source PyTorch.</p>
+<p>With nested graph breaks enabled, Dynamo creates resume functions for the frame that breaks and its eligible callers.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">inner1</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">torch</span><span class="o">.</span><span class="n">_dynamo</span><span class="o">.</span><span class="n">graph_break</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">2</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">inner2</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">4</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">inner1</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">8</span>
+
+<span class="nd">@torch</span><span class="o">.</span><span class="n">compile</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">16</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">inner2</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">32</span>
+
+<span class="n">f</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Dynamo traces from <code class="docutils literal notranslate"><span class="pre">f</span></code> through <code class="docutils literal notranslate"><span class="pre">inner2</span></code> into <code class="docutils literal notranslate"><span class="pre">inner1</span></code> and compiles the three additions before the break.
+After the graph-break site runs in Python, the resume function for <code class="docutils literal notranslate"><span class="pre">f</span></code> calls the resume function for <code class="docutils literal notranslate"><span class="pre">inner2</span></code>, which calls the resume function for <code class="docutils literal notranslate"><span class="pre">inner1</span></code>.
+Dynamo traces that resume chain as one more graph in this example. The following sketch shows the calls between the resume functions.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">compiled_before_break</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">16</span> <span class="o">+</span> <span class="mi">4</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">resume_inner1</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">2</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">resume_inner2</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">resume_inner1</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">y</span> <span class="o">+</span> <span class="mi">8</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">resume_f</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">resume_inner2</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">y</span> <span class="o">+</span> <span class="mi">32</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">compiled_f_semantics</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">compiled_before_break</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">torch</span><span class="o">.</span><span class="n">_dynamo</span><span class="o">.</span><span class="n">graph_break</span><span class="p">()</span>  <span class="c1"># runs between the compiled regions</span>
+    <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">resume_f</span><span class="p">)(</span><span class="n">x</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Nested resumption requires every frame in the caller chain to be eligible for partial graph compilation.
+It is unavailable for <code class="docutils literal notranslate"><span class="pre">fullgraph=True</span></code>, generators, and functions that Dynamo explicitly suppresses.
+Depending on why resumption is unavailable, Dynamo propagates the break outward, skips the frame, or reports an error.</p>
+<p>For a single break at nesting depth <span class="math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span></span></span>, Dynamo traces the <span class="math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">K</span></span></span></span></span> instructions leading to the break once and builds a chain of resume functions. This takes <span class="math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">O</mi><mo stretchy="false">(</mo><mi>N</mi><mo>+</mo><mi>K</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal O(N + K)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">K</span><span class="mclose">)</span></span></span></span></span> work in this example.</p>
+<section id="disabling-nested-graph-breaks">
+<h3>Disabling nested graph breaks<a class="headerlink" href="#disabling-nested-graph-breaks" title="Link to this heading">#</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">torch._dynamo.disable_nested_graph_breaks</span></code> as a decorator or context manager to restore the legacy behavior for a region.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@torch</span><span class="o">.</span><span class="n">_dynamo</span><span class="o">.</span><span class="n">disable_nested_graph_breaks</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">inner2</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">inner1</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">_dynamo</span><span class="o">.</span><span class="n">disable_nested_graph_breaks</span><span class="p">():</span>
+    <span class="n">compiled_fn</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="legacy-behavior">
+<h2>Legacy behavior<a class="headerlink" href="#legacy-behavior" title="Link to this heading">#</a></h2>
 <p>Summary:</p>
 <ul class="simple">
 <li><p>Graph breaks in nested functions can result in hard-to-understand compiler behavior, which we document below</p></li>
@@ -3606,6 +3673,7 @@ The graph break is from <code class="docutils literal notranslate"><span class="
 and <span class="math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">K</span></span></span></span></span> is the number of instructions from the top-level function to the graph break.
 We end up tracing <span class="math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">O</mi><mo stretchy="false">(</mo><msup><mi>N</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal O(N^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span> frames, and we trace the same graph break <span class="math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">O</mi><mo stretchy="false">(</mo><mi>N</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal O(N)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mclose">)</span></span></span></span></span> times.</p>
 </section>
+</section>
 
 
                 </article>
@@ -3715,6 +3783,22 @@ We end up tracing <span class="math"><span class="katex"><span class="katex-math
               
                 <div class="bd-sidebar-secondary bd-toc">
 <div class="sidebar-secondary-items sidebar-secondary__inner">
+    
+       <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nested-resumption">Nested resumption</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#disabling-nested-graph-breaks">Disabling nested graph breaks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#legacy-behavior">Legacy behavior</a></li>
+</ul>
+  </nav></div>
     
        <div class="sidebar-secondary-item">
 
@@ -3965,7 +4049,7 @@ We end up tracing <span class="math"><span class="katex"><span class="katex-math
        "headline": "Nested Graph Breaks",
        "description": "PyTorch Documentation. Explore PyTorch, an open-source machine learning library that accelerates the path from research prototyping to production deployment.",
        "url": "/user_guide/torch_compiler/compile/programming_model.nested_graph_breaks.html",
-       "articleBody": "Nested Graph Breaks# Created On: Jul 28, 2025 | Last Updated On: Dec 03, 2025 Summary: Graph breaks in nested functions can result in hard-to-understand compiler behavior, which we document below A nested graph break results in O(N)\\mathcal O(N)O(N) duplicate graph break behavior Recall that when torch.compile is applied to a function, any nested function calls are also traced. A nested graph break refers to any graph break that happens in a nested function call. def inner(x): ... torch._dynamo.graph_break() # nested graph break ... @torch.compile def outer(x): ... y = inner(x) ... The resumption semantics around nested graph breaks can be confusing, so we describe the behavior here. Recall that in fullgraph=False, graph breaks are handled by compiling the FX graph that has been determined so far, running the unsupported code in regular Python, then resuming tracing after the unsupported code with a new FX graph. Resuming a function is actually a fairly complicated technical feat, so resuming tracing is only supported on top-level functions. We can therefore resume tracing after a nested graph break with this restriction in the following way: First, consider the below example where torch.compile traces from f and traces all the way until the graph break in inner1 is encountered. def inner1(x): x = x + 1 torch._dynamo.graph_break() # stop tracing due to graph break return x + 2 def inner2(x): x = x + 4 x = inner1(x) x = x + 8 @torch.compile def f(x): # start tracing from here x = x + 16 x = inner2(x) x = x + 32 f(torch.randn(3)) Since we can only resume from top-level functions, we graph break on the inner2 call in f. # The semantics of torch.compile(f)(x) is roughly this: def compiled_f_semantics(x): y = x + 16 z = inner2(y) return torch.compile(resume_f_semantics)(z) def resume_f_semantics(x): return x + 32 compiled_f_semantics(torch.randn(3)) inner2 is then automatically compiled as a top-level function. We trace all the way until the graph break in inner1 is encountered again. def inner1(x): x = x + 1 torch._dynamo.graph_break() # stop tracing due to graph break return x + 2 # this torch.compile is automatically applied @torch.compile def inner2(x): # start tracing from here x = x + 4 x = inner1(x) x = x + 8 def compiled_f_semantics(x): y = x + 16 z = inner2(y) return torch.compile(resume_f_semantics)(z) def resume_f_semantics(x): return x + 32 compiled_f_semantics(torch.randn(3)) Then we graph break on the inner1 call in inner2. def compiled_inner2_semantics(x): y = x + 4 z = inner1(y) return torch.compile(resume_inner2_semantics)(z) def resume_inner2_semantics(x): return x + 8 inner1 is then automatically compiled as a top-level function. The graph break is from inner1, so we handle the graph break normally. # this torch.compile is automatically applied @torch.compile def inner1(x): # start tracing from here x = x + 1 torch._dynamo.graph_break() # stop tracing due to graph break return x + 2 def compiled_f_semantics(x): y = x + 16 z = compiled_inner2_semantics(y) return torch.compile(resume_f_semantics)(z) def resume_f_semantics(x): return x + 32 def compiled_inner2_semantics(x): y = x + 4 z = inner1(y) return torch.compile(resume_inner2_semantics)(z) def resume_inner2_semantics(x): return x + 8 compiled_f_semantics(torch.randn(3)) inner1 is handled normally: def compiled_inner1_semantics(x): y = x + 1 torch._dynamo.graph_break() return torch.compile(resume_inner1_semantics)(y) def resume_inner1_semantics(x): return x + 2 So the initial code is semantically equivalent to def compiled_f_semantics(x): y = x + 16 z = compiled_inner2_semantics(y) return torch.compile(resume_f_semantics)(z) def resume_f_semantics(x): return x + 32 def compiled_inner2_semantics(x): y = x + 4 z = compiled_inner1_semantics(y) return torch.compile(resume_inner2_semantics)(z) def resume_inner2_semantics(x): return x + 8 def compiled_inner1_semantics(x): y = x + 1 torch._dynamo.graph_break() return torch.compile(resume_inner1_semantics)(y) def resume_inner1_semantics(x): return x + 2 compiled_f_semantics(torch.randn(3)) Note in particular that we traced 3 top-level functions, and that we traced the same graph break 3 times. This explains why you may encounter duplicate graph breaks when using torch.compile. In summary, nested graph breaks are handled by: Tracing from the top-level function all the way to the nested graph break Graph breaking on the top-level function at the call to the second-level function Compiling the PyTorch ops tracked so far and running the compiled graph Calling the second-level function, which gets automatically compiled as a top-level function Resuming tracing after the second-level function call Note that the runtime of handling this graph break is O(NK)\\mathcal O(NK)O(NK), where NNN is the nesting depth, and KKK is the number of instructions from the top-level function to the graph break. We end up tracing O(N2)\\mathcal O(N^2)O(N2) frames, and we trace the same graph break O(N)\\mathcal O(N)O(N) times.",
+       "articleBody": "Nested Graph Breaks# Created On: Jul 28, 2025 | Last Updated On: Dec 09, 2026 Nested resumption# Nested graph breaks are enabled by default in open-source PyTorch. With nested graph breaks enabled, Dynamo creates resume functions for the frame that breaks and its eligible callers. import torch def inner1(x): x = x + 1 torch._dynamo.graph_break() return x + 2 def inner2(x): x = x + 4 x = inner1(x) return x + 8 @torch.compile def f(x): x = x + 16 x = inner2(x) return x + 32 f(torch.randn(3)) Dynamo traces from f through inner2 into inner1 and compiles the three additions before the break. After the graph-break site runs in Python, the resume function for f calls the resume function for inner2, which calls the resume function for inner1. Dynamo traces that resume chain as one more graph in this example. The following sketch shows the calls between the resume functions. def compiled_before_break(x): return x + 16 + 4 + 1 def resume_inner1(x): return x + 2 def resume_inner2(x): y = resume_inner1(x) return y + 8 def resume_f(x): y = resume_inner2(x) return y + 32 def compiled_f_semantics(x): x = compiled_before_break(x) torch._dynamo.graph_break() # runs between the compiled regions return torch.compile(resume_f)(x) Nested resumption requires every frame in the caller chain to be eligible for partial graph compilation. It is unavailable for fullgraph=True, generators, and functions that Dynamo explicitly suppresses. Depending on why resumption is unavailable, Dynamo propagates the break outward, skips the frame, or reports an error. For a single break at nesting depth NNN, Dynamo traces the KKK instructions leading to the break once and builds a chain of resume functions. This takes O(N+K)\\mathcal O(N + K)O(N+K) work in this example. Disabling nested graph breaks# Use torch._dynamo.disable_nested_graph_breaks as a decorator or context manager to restore the legacy behavior for a region. @torch._dynamo.disable_nested_graph_breaks def inner2(x): return inner1(x) with torch._dynamo.disable_nested_graph_breaks(): compiled_fn(x) Legacy behavior# Summary: Graph breaks in nested functions can result in hard-to-understand compiler behavior, which we document below A nested graph break results in O(N)\\mathcal O(N)O(N) duplicate graph break behavior Recall that when torch.compile is applied to a function, any nested function calls are also traced. A nested graph break refers to any graph break that happens in a nested function call. def inner(x): ... torch._dynamo.graph_break() # nested graph break ... @torch.compile def outer(x): ... y = inner(x) ... The resumption semantics around nested graph breaks can be confusing, so we describe the behavior here. Recall that in fullgraph=False, graph breaks are handled by compiling the FX graph that has been determined so far, running the unsupported code in regular Python, then resuming tracing after the unsupported code with a new FX graph. Resuming a function is actually a fairly complicated technical feat, so resuming tracing is only supported on top-level functions. We can therefore resume tracing after a nested graph break with this restriction in the following way: First, consider the below example where torch.compile traces from f and traces all the way until the graph break in inner1 is encountered. def inner1(x): x = x + 1 torch._dynamo.graph_break() # stop tracing due to graph break return x + 2 def inner2(x): x = x + 4 x = inner1(x) x = x + 8 @torch.compile def f(x): # start tracing from here x = x + 16 x = inner2(x) x = x + 32 f(torch.randn(3)) Since we can only resume from top-level functions, we graph break on the inner2 call in f. # The semantics of torch.compile(f)(x) is roughly this: def compiled_f_semantics(x): y = x + 16 z = inner2(y) return torch.compile(resume_f_semantics)(z) def resume_f_semantics(x): return x + 32 compiled_f_semantics(torch.randn(3)) inner2 is then automatically compiled as a top-level function. We trace all the way until the graph break in inner1 is encountered again. def inner1(x): x = x + 1 torch._dynamo.graph_break() # stop tracing due to graph break return x + 2 # this torch.compile is automatically applied @torch.compile def inner2(x): # start tracing from here x = x + 4 x = inner1(x) x = x + 8 def compiled_f_semantics(x): y = x + 16 z = inner2(y) return torch.compile(resume_f_semantics)(z) def resume_f_semantics(x): return x + 32 compiled_f_semantics(torch.randn(3)) Then we graph break on the inner1 call in inner2. def compiled_inner2_semantics(x): y = x + 4 z = inner1(y) return torch.compile(resume_inner2_semantics)(z) def resume_inner2_semantics(x): return x + 8 inner1 is then automatically compiled as a top-level function. The graph break is from inner1, so we handle the graph break normally. # this torch.compile is automatically applied @torch.compile def inner1(x): # start tracing from here x = x + 1 torch._dynamo.graph_break() # stop tracing due to graph break return x + 2 def compiled_f_semantics(x): y = x + 16 z = compiled_inner2_semantics(y) return torch.compile(resume_f_semantics)(z) def resume_f_semantics(x): return x + 32 def compiled_inner2_semantics(x): y = x + 4 z = inner1(y) return torch.compile(resume_inner2_semantics)(z) def resume_inner2_semantics(x): return x + 8 compiled_f_semantics(torch.randn(3)) inner1 is handled normally: def compiled_inner1_semantics(x): y = x + 1 torch._dynamo.graph_break() return torch.compile(resume_inner1_semantics)(y) def resume_inner1_semantics(x): return x + 2 So the initial code is semantically equivalent to def compiled_f_semantics(x): y = x + 16 z = compiled_inner2_semantics(y) return torch.compile(resume_f_semantics)(z) def resume_f_semantics(x): return x + 32 def compiled_inner2_semantics(x): y = x + 4 z = compiled_inner1_semantics(y) return torch.compile(resume_inner2_semantics)(z) def resume_inner2_semantics(x): return x + 8 def compiled_inner1_semantics(x): y = x + 1 torch._dynamo.graph_break() return torch.compile(resume_inner1_semantics)(y) def resume_inner1_semantics(x): return x + 2 compiled_f_semantics(torch.randn(3)) Note in particular that we traced 3 top-level functions, and that we traced the same graph break 3 times. This explains why you may encounter duplicate graph breaks when using torch.compile. In summary, nested graph breaks are handled by: Tracing from the top-level function all the way to the nested graph break Graph breaking on the top-level function at the call to the second-level function Compiling the PyTorch ops tracked so far and running the compiled graph Calling the second-level function, which gets automatically compiled as a top-level function Resuming tracing after the second-level function call Note that the runtime of handling this graph break is O(NK)\\mathcal O(NK)O(NK), where NNN is the nesting depth, and KKK is the number of instructions from the top-level function to the graph break. We end up tracing O(N2)\\mathcal O(N^2)O(N2) frames, and we trace the same graph break O(N)\\mathcal O(N)O(N) times.",
        "author": {
          "@type": "Organization",
          "name": "PyTorch Contributors",
@@ -3977,7 +4061,7 @@ We end up tracing <span class="math"><span class="katex"><span class="katex-math
          "@id": "/user_guide/torch_compiler/compile/programming_model.nested_graph_breaks.html"
        },
        "datePublished": "Jul 28, 2025T00:00:00Z",
-       "dateModified": "Dec 03, 2025T00:00:00Z"
+       "dateModified": "Dec 09, 2026T00:00:00Z"
      }
  </script>
   <script>

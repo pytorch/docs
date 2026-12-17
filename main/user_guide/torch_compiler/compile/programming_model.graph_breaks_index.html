@@ -80,7 +80,7 @@
 
 <meta name="llm:navigation-file" content="https://docs.pytorch.org/docs/stable/llms.txt">
 <meta name="llm:sitemap" content="https://docs.pytorch.org/docs/stable/sitemap.xml">
-<meta name="llm:version" content="main (2.17.0a0+gitc1c617d )">
+<meta name="llm:version" content="main (2.17.0a0+gitc2d341b )">
 <meta name="llm:project" content="PyTorch">
 <meta name="llm:page-type" content="documentation">
 <link rel="alternate" type="text/plain" href="https://docs.pytorch.org/docs/stable/llms.txt" title="LLM Navigation Guide">
@@ -186,7 +186,7 @@
   fbq('track', 'PageView');
 </script>
 <script>
-  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+gitc1c617d )');
+  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+gitc2d341b )');
 </script>
 <noscript>
   <img height="1" width="1" src="https://www.facebook.com/tr?id=243028289693773&ev=PageView&noscript=1" />
@@ -3456,7 +3456,14 @@ If you’re not seeing the expected speedups, we recommend checking for graph br
 <li class="toctree-l3"><a class="reference internal" href="programming_model.error_on_graph_break.html#summary-of-fullgraph-true-false-vs-error-on-graph-break">Summary of <code class="docutils literal notranslate"><span class="pre">fullgraph=True/False</span></code> vs <code class="docutils literal notranslate"><span class="pre">error_on_graph_break</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="programming_model.nested_graph_breaks.html">Nested Graph Breaks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="programming_model.nested_graph_breaks.html">Nested Graph Breaks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="programming_model.nested_graph_breaks.html#nested-resumption">Nested resumption</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="programming_model.nested_graph_breaks.html#disabling-nested-graph-breaks">Disabling nested graph breaks</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="programming_model.nested_graph_breaks.html#legacy-behavior">Legacy behavior</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="programming_model.skipped_functions.html">Skipped Functions</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="programming_model.skipped_functions.html#graph-break-in-a-loop">Graph Break in a Loop</a></li>
 <li class="toctree-l3"><a class="reference internal" href="programming_model.skipped_functions.html#graph-break-in-a-context-manager">Graph Break in a Context Manager</a></li>
@@ -3830,7 +3837,7 @@ If you’re not seeing the expected speedups, we recommend checking for graph br
        "headline": "Working with Graph Breaks",
        "description": "PyTorch Documentation. Explore PyTorch, an open-source machine learning library that accelerates the path from research prototyping to production deployment.",
        "url": "/user_guide/torch_compiler/compile/programming_model.graph_breaks_index.html",
-       "articleBody": "Working with Graph Breaks# Created On: Jul 28, 2025 | Last Updated On: Dec 03, 2025 As you might remember from Dynamo Core Concepts that Dynamo performs a graph break when it encounters code that can\u2019t be traced. In the default torch.compile settings, Dynamo compiles the FX graph that has been determined up to that point, executes the unsupported code in regular Python, and then resumes tracing. Graph breaks enable Dynamo to trace through arbitrary Python code and carve out functional subgraphs that can each be individually optimized. However, graph breaks may cause unexpected slowness in torch.compile. If you\u2019re not seeing the expected speedups, we recommend checking for graph breaks and removing them. The following sections outline strategies for addressing graph breaks. Use fullgraph=True to Identify and Eliminate Graph Breaks Strategy 1: Rewrite the unsupported code to use features supported by Dynamo Strategy 2: Pure functions can always be compiled via an escape hatch. Strategy 3: Don\u2019t compile the code Common Graph Breaks Incorrect Code Data-dependent operations Printing and logging Use torch._dynamo.nonstrict_trace Custom Operators Working with fullgraph=False Where to apply torch.compile? compile(model) vs model.compile() Disabling and Suppressing Errors Toggling error_on_graph_break error_on_graph_break(False) example error_on_graph_break(True) example error_on_graph_break nesting behavior Interaction with fullgraph Summary of fullgraph=True/False vs error_on_graph_break Nested Graph Breaks Skipped Functions Graph Break in a Loop Graph Break in a Context Manager Graph Break in a Try Block Hitting a Recompilation Limit Compiler Errors Dealing with Skipped Functions",
+       "articleBody": "Working with Graph Breaks# Created On: Jul 28, 2025 | Last Updated On: Dec 03, 2025 As you might remember from Dynamo Core Concepts that Dynamo performs a graph break when it encounters code that can\u2019t be traced. In the default torch.compile settings, Dynamo compiles the FX graph that has been determined up to that point, executes the unsupported code in regular Python, and then resumes tracing. Graph breaks enable Dynamo to trace through arbitrary Python code and carve out functional subgraphs that can each be individually optimized. However, graph breaks may cause unexpected slowness in torch.compile. If you\u2019re not seeing the expected speedups, we recommend checking for graph breaks and removing them. The following sections outline strategies for addressing graph breaks. Use fullgraph=True to Identify and Eliminate Graph Breaks Strategy 1: Rewrite the unsupported code to use features supported by Dynamo Strategy 2: Pure functions can always be compiled via an escape hatch. Strategy 3: Don\u2019t compile the code Common Graph Breaks Incorrect Code Data-dependent operations Printing and logging Use torch._dynamo.nonstrict_trace Custom Operators Working with fullgraph=False Where to apply torch.compile? compile(model) vs model.compile() Disabling and Suppressing Errors Toggling error_on_graph_break error_on_graph_break(False) example error_on_graph_break(True) example error_on_graph_break nesting behavior Interaction with fullgraph Summary of fullgraph=True/False vs error_on_graph_break Nested Graph Breaks Nested resumption Disabling nested graph breaks Legacy behavior Skipped Functions Graph Break in a Loop Graph Break in a Context Manager Graph Break in a Try Block Hitting a Recompilation Limit Compiler Errors Dealing with Skipped Functions",
        "author": {
          "@type": "Organization",
          "name": "PyTorch Contributors",
