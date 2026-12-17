@@ -1,6 +1,6 @@
 # torch.fx.experimental.symbolic_shapes.compute_unbacked_bindings
 
-torch.fx.experimental.symbolic_shapes.compute_unbacked_bindings(*shape_env*, *example_value*, *old_example_value=None*, *peek=False*)[[source]](https://github.com/pytorch/pytorch/blob/c2d341b5507ac2fe37ae93b5c9bf969a56cd66b4/torch/fx/experimental/symbolic_shapes.py#L1484)
+torch.fx.experimental.symbolic_shapes.compute_unbacked_bindings(*shape_env*, *example_value*, *old_example_value=None*, *peek=False*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/fx/experimental/symbolic_shapes.py#L1484)
 
 After having run fake tensor propagation and producing example_value
 result, traverse example_value looking for freshly bound unbacked

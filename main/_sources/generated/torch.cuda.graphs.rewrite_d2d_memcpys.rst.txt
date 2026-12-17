@@ -1,0 +1,6 @@
+﻿torch.cuda.graphs.rewrite\_d2d\_memcpys
+=======================================
+
+.. currentmodule:: torch.cuda.graphs
+
+.. autofunction:: rewrite_d2d_memcpys

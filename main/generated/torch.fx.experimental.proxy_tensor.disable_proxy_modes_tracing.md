@@ -1,6 +1,6 @@
 # torch.fx.experimental.proxy_tensor.disable_proxy_modes_tracing
 
-torch.fx.experimental.proxy_tensor.disable_proxy_modes_tracing()[[source]](https://github.com/pytorch/pytorch/blob/c2d341b5507ac2fe37ae93b5c9bf969a56cd66b4/torch/fx/experimental/proxy_tensor.py#L3783)
+torch.fx.experimental.proxy_tensor.disable_proxy_modes_tracing()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/fx/experimental/proxy_tensor.py#L3790)
 
 Return type:
 

@@ -1,6 +1,6 @@
 # torch.func._random.randint_
 
-torch.func._random.randint_(*key*, *result*, ***, *low=0*, *high=None*)[[source]](https://github.com/pytorch/pytorch/blob/c2d341b5507ac2fe37ae93b5c9bf969a56cd66b4/torch/func/_random.py#L366)
+torch.func._random.randint_(*key*, *result*, ***, *low=0*, *high=None*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/func/_random.py#L366)
 
 Fill `result` in-place with uniform random integers in `[low, high)`.
 

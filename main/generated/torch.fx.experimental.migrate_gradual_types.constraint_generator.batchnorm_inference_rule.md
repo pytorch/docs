@@ -1,6 +1,6 @@
 # torch.fx.experimental.migrate_gradual_types.constraint_generator.batchnorm_inference_rule
 
-torch.fx.experimental.migrate_gradual_types.constraint_generator.batchnorm_inference_rule(*n*, *module_instance*, *symbols*, *constraints*, *counter*)[[source]](https://github.com/pytorch/pytorch/blob/c2d341b5507ac2fe37ae93b5c9bf969a56cd66b4/torch/fx/experimental/migrate_gradual_types/constraint_generator.py#L1566)
+torch.fx.experimental.migrate_gradual_types.constraint_generator.batchnorm_inference_rule(*n*, *module_instance*, *symbols*, *constraints*, *counter*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/fx/experimental/migrate_gradual_types/constraint_generator.py#L1566)
 
 Return type:
 
