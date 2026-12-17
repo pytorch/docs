@@ -1,6 +1,6 @@
 # torch.fx.experimental.symbolic_shapes.is_symbolic
 
-torch.fx.experimental.symbolic_shapes.is_symbolic(*val*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/fx/experimental/symbolic_shapes.py#L2415)
+torch.fx.experimental.symbolic_shapes.is_symbolic(*val*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/fx/experimental/symbolic_shapes.py#L2451)
 
 Return type:
 

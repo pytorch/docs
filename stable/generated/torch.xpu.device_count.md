@@ -1,6 +1,6 @@
 # torch.xpu.device_count
 
-torch.xpu.device_count()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/xpu/__init__.py#L259)
+torch.xpu.device_count()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/xpu/__init__.py#L297)
 
 Return the number of XPU device available.
 

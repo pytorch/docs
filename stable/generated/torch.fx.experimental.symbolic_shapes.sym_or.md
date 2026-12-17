@@ -1,6 +1,6 @@
 # torch.fx.experimental.symbolic_shapes.sym_or
 
-torch.fx.experimental.symbolic_shapes.sym_or(*x*, **others*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/fx/experimental/symbolic_shapes.py#L1710)
+torch.fx.experimental.symbolic_shapes.sym_or(*x*, **others*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/fx/experimental/symbolic_shapes.py#L1757)
 
 or, but for symbolic expressions, without bool casting.
 

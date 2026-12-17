@@ -1,6 +1,6 @@
 # torch.cuda.memory.reset_accumulated_memory_stats
 
-torch.cuda.memory.reset_accumulated_memory_stats(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/cuda/memory.py#L362)
+torch.cuda.memory.reset_accumulated_memory_stats(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/cuda/memory.py#L381)
 
 Reset the "accumulated" (historical) stats tracked by the CUDA memory allocator.
 

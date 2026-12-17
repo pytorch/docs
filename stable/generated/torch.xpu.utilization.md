@@ -1,6 +1,6 @@
 # torch.xpu.utilization
 
-torch.xpu.utilization(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/xpu/__init__.py#L1206)
+torch.xpu.utilization(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/xpu/__init__.py#L1255)
 
 Return the GPU engine utilization as a percentage.
 

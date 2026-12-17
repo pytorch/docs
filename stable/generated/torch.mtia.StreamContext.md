@@ -1,6 +1,6 @@
 # StreamContext
 
-*class*torch.mtia.StreamContext(*stream*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/mtia/__init__.py#L318)
+*class*torch.mtia.StreamContext(*stream*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/mtia/__init__.py#L318)
 
 Context-manager that selects a given stream.
 

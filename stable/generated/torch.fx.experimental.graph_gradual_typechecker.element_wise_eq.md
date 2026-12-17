@@ -1,6 +1,6 @@
 # torch.fx.experimental.graph_gradual_typechecker.element_wise_eq
 
-torch.fx.experimental.graph_gradual_typechecker.element_wise_eq(*n*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/fx/experimental/graph_gradual_typechecker.py#L795)
+torch.fx.experimental.graph_gradual_typechecker.element_wise_eq(*n*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/fx/experimental/graph_gradual_typechecker.py#L795)
 
 For element-wise operations and handles broadcasting.
 Note that after applying broadcasting to the arguments

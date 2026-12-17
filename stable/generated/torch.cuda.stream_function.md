@@ -1,6 +1,6 @@
 # torch.cuda.stream
 
-torch.cuda.stream(*stream*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/cuda/__init__.py#L966)
+torch.cuda.stream(*stream*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/cuda/__init__.py#L970)
 
 Wrap around the Context-manager StreamContext that selects a given stream.
 

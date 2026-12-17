@@ -43,34 +43,12 @@ It also implies that a tensor storage can be changed, as the following example s
 >>> t = torch.ones(3)
 >>> s0 = t.untyped_storage()
 >>> s0
- 0
- 0
- 128
- 63
- 0
- 0
- 128
- 63
- 0
- 0
- 128
- 63
 [torch.storage.UntypedStorage(device=cpu) of size 12]
+>>> s0.tolist()
+[0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 63]
 >>> s1 = s0.clone()
->>> s1.fill_(0)
- 0
- 0
- 0
- 0
- 0
- 0
- 0
- 0
- 0
- 0
- 0
- 0
-[torch.storage.UntypedStorage(device=cpu) of size 12]
+>>> s1.fill_(0).tolist()
+[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 >>> # Fill the tensor with a zeroed storage
 >>> t.set_(s1, storage_offset=t.storage_offset(), stride=t.stride(), size=t.size())
 tensor([0., 0., 0.])
@@ -115,47 +93,47 @@ and do not hold actual data.
 Tensor subclasses or tensor-like objects can also display unusual behaviours. In general, we do not
 expect many use cases to require operating at the Storage level!
 
-*class*torch.UntypedStorage(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L476)
+*class*torch.UntypedStorage(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L472)
 
-bfloat16()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L336)
+bfloat16()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L332)
 
 Casts this storage to bfloat16 type.
 
-bool()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L332)
+bool()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L328)
 
 Casts this storage to bool type.
 
-byte()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L328)
+byte()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L324)
 
 Casts this storage to byte type.
 
-byteswap(*dtype*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L428)
+byteswap(*dtype*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L424)
 
 Swap bytes in underlying data.
 
-char()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L324)
+char()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L320)
 
 Casts this storage to char type.
 
-clone()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L262)
+clone()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L258)
 
 Return a copy of this storage.
 
-complex_double()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L340)
+complex_double()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L336)
 
 Casts this storage to complex double type.
 
-complex_float()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L344)
+complex_float()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L340)
 
 Casts this storage to complex float type.
 
 copy_()
 
-cpu()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L270)
+cpu()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L266)
 
 Return a CPU copy of this storage if it's not already on the CPU.
 
-cuda(*device=None*, *non_blocking=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L91)
+cuda(*device=None*, *non_blocking=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L91)
 
 Returns a copy of this object in CUDA memory.
 
@@ -177,7 +155,7 @@ data_ptr()
 
 device*: [device](tensor_attributes.html#torch.device)*
 
-double()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L300)
+double()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L296)
 
 Casts this storage to double type.
 
@@ -192,23 +170,23 @@ The file name will be a string if the storage is on CPU and was created via
 
 fill_()
 
-float()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L304)
+float()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L300)
 
 Casts this storage to float type.
 
-float8_e4m3fn()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L352)
+float8_e4m3fn()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L348)
 
 Casts this storage to float8_e4m3fn type
 
-float8_e4m3fnuz()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L360)
+float8_e4m3fnuz()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L356)
 
 Casts this storage to float8_e4m3fnuz type
 
-float8_e5m2()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L348)
+float8_e5m2()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L344)
 
 Casts this storage to float8_e5m2 type
 
-float8_e5m2fnuz()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L356)
+float8_e5m2fnuz()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L352)
 
 Casts this storage to float8_e5m2fnuz type
 
@@ -234,17 +212,17 @@ Parameters:
 underlying [mmap(2) call](https://man7.org/linux/man-pages/man2/mmap.2.html))
 - **nbytes** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) - number of bytes of storage
 
-get_device()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L124)
+get_device()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L124)
 
 Return type:
 
 [int](https://docs.python.org/3/builtins/functions.html#int)
 
-half()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L308)
+half()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L304)
 
 Casts this storage to half type.
 
-hpu(*device=None*, *non_blocking=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L106)
+hpu(*device=None*, *non_blocking=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L106)
 
 Returns a copy of this object in HPU memory.
 
@@ -262,7 +240,7 @@ Return type:
 
 *_StorageBase* | *TypedStorage*
 
-int()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L316)
+int()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L312)
 
 Casts this storage to int type.
 
@@ -270,7 +248,7 @@ Casts this storage to int type.
 
 *property*is_hpu
 
-is_pinned(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L364)
+is_pinned(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L360)
 
 Determine whether the CPU storage is already pinned on device.
 
@@ -289,11 +267,11 @@ is_sparse*: [bool](https://docs.python.org/3/builtins/functions.html#bool)**= Fa
 
 is_sparse_csr*: [bool](https://docs.python.org/3/builtins/functions.html#bool)**= False*
 
-long()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L312)
+long()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L308)
 
 Casts this storage to long type.
 
-mps()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L276)
+mps()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L272)
 
 Return a MPS copy of this storage if it's not already on the MPS.
 
@@ -301,7 +279,7 @@ nbytes()
 
 new()
 
-pin_memory(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L380)
+pin_memory(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L376)
 
 Copy the CPU storage to pinned memory, if it's not already pinned.
 
@@ -318,7 +296,7 @@ resizable()
 
 resize_()
 
-share_memory_(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L499)
+share_memory_(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L495)
 
 Moves the storage to shared memory.
 
@@ -352,29 +330,29 @@ Returns:
 
 `self`
 
-short()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L320)
+short()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L316)
 
 Casts this storage to short type.
 
-size()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L83)
+size()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L83)
 
 Return type:
 
 [int](https://docs.python.org/3/builtins/functions.html#int)
 
-to(***, *device*, *non_blocking=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L295)
+to(***, *device*, *non_blocking=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L291)
 
-tolist()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L266)
+tolist()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L262)
 
 Return a list containing the elements of this storage.
 
-type(*dtype=None*, *non_blocking=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L86)
+type(*dtype=None*, *non_blocking=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L86)
 
 Return type:
 
 *_StorageBase* | *TypedStorage*
 
-untyped()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L425)
+untyped()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L421)
 
 ## Legacy Typed Storage
 
@@ -407,43 +385,43 @@ holds the data as an untyped array of bytes.
 Every strided [`torch.Tensor`](tensors.html#torch.Tensor) contains a `torch.TypedStorage`,
 which stores all of the data that the [`torch.Tensor`](tensors.html#torch.Tensor) views.
 
-*class*torch.TypedStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L685)
+*class*torch.TypedStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L687)
 
-bfloat16()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1384)
+bfloat16()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1377)
 
 Casts this storage to bfloat16 type.
 
-bool()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1379)
+bool()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1372)
 
 Casts this storage to bool type.
 
-byte()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1374)
+byte()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1367)
 
 Casts this storage to byte type.
 
-char()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1369)
+char()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1362)
 
 Casts this storage to char type.
 
-clone()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1162)
+clone()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1155)
 
 Return a copy of this storage.
 
-complex_double()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1389)
+complex_double()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1382)
 
 Casts this storage to complex double type.
 
-complex_float()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1394)
+complex_float()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1387)
 
 Casts this storage to complex float type.
 
-copy_(*source*, *non_blocking=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1038)
+copy_(*source*, *non_blocking=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1040)
 
-cpu()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1172)
+cpu()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1165)
 
 Return a CPU copy of this storage if it's not already on the CPU.
 
-cuda(*device=None*, *non_blocking=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1071)
+cuda(*device=None*, *non_blocking=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1073)
 
 Returns a copy of this object in CUDA memory.
 
@@ -461,48 +439,48 @@ Return type:
 
 [*Self*](https://docs.python.org/3/library/typing.html#typing.Self)
 
-data_ptr()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1262)
+data_ptr()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1255)
 
 *property*device
 
-double()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1339)
+double()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1332)
 
 Casts this storage to double type.
 
 dtype*: [dtype](tensor_attributes.html#torch.dtype)*
 
-element_size()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1114)
+element_size()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1116)
 
 *property*filename*: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 Returns the file name associated with this storage if the storage was memory mapped from a file.
 or `None` if the storage was not created by memory mapping a file.
 
-fill_(*value*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L702)
+fill_(*value*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L704)
 
-float()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1344)
+float()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1337)
 
 Casts this storage to float type.
 
-float8_e4m3fn()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1404)
+float8_e4m3fn()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1397)
 
 Casts this storage to float8_e4m3fn type
 
-float8_e4m3fnuz()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1414)
+float8_e4m3fnuz()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1407)
 
 Casts this storage to float8_e4m3fnuz type
 
-float8_e5m2()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1399)
+float8_e5m2()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1392)
 
 Casts this storage to float8_e5m2 type
 
-float8_e5m2fnuz()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1409)
+float8_e5m2fnuz()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1402)
 
 Casts this storage to float8_e5m2fnuz type
 
-*classmethod*from_buffer(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1289)
+*classmethod*from_buffer(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1282)
 
-*classmethod*from_file(*filename*, *shared=False*, *size=0*) → Storage[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1419)
+*classmethod*from_file(*filename*, *shared=False*, *size=0*) → Storage[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1412)
 
 Creates a CPU storage backed by a memory-mapped file.
 
@@ -521,17 +499,17 @@ Parameters:
 underlying [mmap(2) call](https://man7.org/linux/man-pages/man2/mmap.2.html))
 - **size** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) - number of elements in the storage
 
-get_device()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1122)
+get_device()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1124)
 
 Return type:
 
 [int](https://docs.python.org/3/builtins/functions.html#int)
 
-half()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1349)
+half()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1342)
 
 Casts this storage to half type.
 
-hpu(*device=None*, *non_blocking=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1084)
+hpu(*device=None*, *non_blocking=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1086)
 
 Returns a copy of this object in HPU memory.
 
@@ -549,7 +527,7 @@ Return type:
 
 [*Self*](https://docs.python.org/3/library/typing.html#typing.Self)
 
-int()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1359)
+int()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1352)
 
 Casts this storage to int type.
 
@@ -557,7 +535,7 @@ Casts this storage to int type.
 
 *property*is_hpu
 
-is_pinned(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1177)
+is_pinned(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1170)
 
 Determine whether the CPU TypedStorage is already pinned on device.
 
@@ -570,19 +548,19 @@ Returns:
 
 A boolean variable.
 
-is_shared()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1464)
+is_shared()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1457)
 
 is_sparse*: [bool](https://docs.python.org/3/builtins/functions.html#bool)**= False*
 
-long()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1354)
+long()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1347)
 
 Casts this storage to long type.
 
-nbytes()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1046)
+nbytes()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1048)
 
-pickle_storage_type()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1246)
+pickle_storage_type()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1239)
 
-pin_memory(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1190)
+pin_memory(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1183)
 
 Copy the CPU TypedStorage to pinned memory, if it's not already pinned.
 
@@ -595,21 +573,21 @@ Returns:
 
 A pinned CPU storage.
 
-resizable()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1270)
+resizable()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1263)
 
-resize_(*size*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1274)
+resize_(*size*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1267)
 
-share_memory_()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1205)
+share_memory_()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1198)
 
 See `torch.UntypedStorage.share_memory_()`
 
-short()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1364)
+short()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1357)
 
 Casts this storage to short type.
 
-size()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1236)
+size()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1229)
 
-to(***, *device*, *non_blocking=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1097)
+to(***, *device*, *non_blocking=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1099)
 
 Returns a copy of this object in device memory.
 
@@ -627,11 +605,11 @@ Return type:
 
 Self
 
-tolist()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1167)
+tolist()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1160)
 
 Return a list containing the elements of this storage.
 
-type(*dtype=None*, *non_blocking=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L1054)
+type(*dtype=None*, *non_blocking=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L1056)
 
 Returns the type if dtype is not provided, else casts this object to
 the specified type.
@@ -653,74 +631,74 @@ Return type:
 
 *_StorageBase* | *TypedStorage* | [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-untyped()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/storage.py#L900)
+untyped()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/storage.py#L902)
 
 Return the internal `torch.UntypedStorage`.
 
-*class*torch.DoubleStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L2380)
+*class*torch.DoubleStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L2412)
 
 dtype*: [torch.dtype](tensor_attributes.html#torch.dtype)**= torch.float64*
 
-*class*torch.FloatStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L2391)
+*class*torch.FloatStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L2423)
 
 dtype*: [torch.dtype](tensor_attributes.html#torch.dtype)**= torch.float32*
 
-*class*torch.HalfStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L2402)
+*class*torch.HalfStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L2434)
 
 dtype*: [torch.dtype](tensor_attributes.html#torch.dtype)**= torch.float16*
 
-*class*torch.LongStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L2413)
+*class*torch.LongStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L2445)
 
 dtype*: [torch.dtype](tensor_attributes.html#torch.dtype)**= torch.int64*
 
-*class*torch.IntStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L2424)
+*class*torch.IntStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L2456)
 
 dtype*: [torch.dtype](tensor_attributes.html#torch.dtype)**= torch.int32*
 
-*class*torch.ShortStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L2435)
+*class*torch.ShortStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L2467)
 
 dtype*: [torch.dtype](tensor_attributes.html#torch.dtype)**= torch.int16*
 
-*class*torch.CharStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L2446)
+*class*torch.CharStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L2478)
 
 dtype*: [torch.dtype](tensor_attributes.html#torch.dtype)**= torch.int8*
 
-*class*torch.ByteStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L2369)
+*class*torch.ByteStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L2401)
 
 dtype*: [torch.dtype](tensor_attributes.html#torch.dtype)**= torch.uint8*
 
-*class*torch.BoolStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L2457)
+*class*torch.BoolStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L2489)
 
 dtype*: [torch.dtype](tensor_attributes.html#torch.dtype)**= torch.bool*
 
-*class*torch.BFloat16Storage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L2468)
+*class*torch.BFloat16Storage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L2500)
 
 dtype*: [torch.dtype](tensor_attributes.html#torch.dtype)**= torch.bfloat16*
 
-*class*torch.ComplexDoubleStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L2479)
+*class*torch.ComplexDoubleStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L2511)
 
 dtype*: [torch.dtype](tensor_attributes.html#torch.dtype)**= torch.complex128*
 
-*class*torch.ComplexFloatStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L2490)
+*class*torch.ComplexFloatStorage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L2522)
 
 dtype*: [torch.dtype](tensor_attributes.html#torch.dtype)**= torch.complex64*
 
-*class*torch.QUInt8Storage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L2501)
+*class*torch.QUInt8Storage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L2533)
 
 dtype*: [torch.dtype](tensor_attributes.html#torch.dtype)**= torch.quint8*
 
-*class*torch.QInt8Storage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L2512)
+*class*torch.QInt8Storage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L2544)
 
 dtype*: [torch.dtype](tensor_attributes.html#torch.dtype)**= torch.qint8*
 
-*class*torch.QInt32Storage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L2523)
+*class*torch.QInt32Storage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L2555)
 
 dtype*: [torch.dtype](tensor_attributes.html#torch.dtype)**= torch.qint32*
 
-*class*torch.QUInt4x2Storage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L2534)
+*class*torch.QUInt4x2Storage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L2566)
 
 dtype*: [torch.dtype](tensor_attributes.html#torch.dtype)**= torch.quint4x2*
 
-*class*torch.QUInt2x4Storage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L2545)
+*class*torch.QUInt2x4Storage(**args*, *wrap_storage=None*, *dtype=None*, *device=None*, *_internal=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L2577)
 
 dtype*: [torch.dtype](tensor_attributes.html#torch.dtype)**= torch.quint2x4*

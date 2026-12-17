@@ -294,6 +294,10 @@ Accessing this property is equivalent to calling [`adjoint()`](generated/torch.a
 | [`Tensor.chunk`](generated/torch.Tensor.chunk.html#torch.Tensor.chunk) | See [`torch.chunk()`](generated/torch.chunk.html#torch.chunk) |
 | [`Tensor.clamp`](generated/torch.Tensor.clamp.html#torch.Tensor.clamp) | See [`torch.clamp()`](generated/torch.clamp.html#torch.clamp) |
 | [`Tensor.clamp_`](generated/torch.Tensor.clamp_.html#torch.Tensor.clamp_) | In-place version of [`clamp()`](generated/torch.Tensor.clamp.html#torch.Tensor.clamp) |
+| [`Tensor.clamp_max`](generated/torch.Tensor.clamp_max.html#torch.Tensor.clamp_max) | See [`torch.clamp_max()`](generated/torch.clamp_max.html#torch.clamp_max). |
+| [`Tensor.clamp_max_`](generated/torch.Tensor.clamp_max_.html#torch.Tensor.clamp_max_) | In-place version of [`clamp_max()`](generated/torch.Tensor.clamp_max.html#torch.Tensor.clamp_max). |
+| [`Tensor.clamp_min`](generated/torch.Tensor.clamp_min.html#torch.Tensor.clamp_min) | See [`torch.clamp_min()`](generated/torch.clamp_min.html#torch.clamp_min). |
+| [`Tensor.clamp_min_`](generated/torch.Tensor.clamp_min_.html#torch.Tensor.clamp_min_) | In-place version of [`clamp_min()`](generated/torch.Tensor.clamp_min.html#torch.Tensor.clamp_min). |
 | [`Tensor.clip`](generated/torch.Tensor.clip.html#torch.Tensor.clip) | Alias for [`clamp()`](generated/torch.Tensor.clamp.html#torch.Tensor.clamp). |
 | [`Tensor.clip_`](generated/torch.Tensor.clip_.html#torch.Tensor.clip_) | Alias for [`clamp_()`](generated/torch.Tensor.clamp_.html#torch.Tensor.clamp_). |
 | [`Tensor.clone`](generated/torch.Tensor.clone.html#torch.Tensor.clone) | See [`torch.clone()`](generated/torch.clone.html#torch.clone) |

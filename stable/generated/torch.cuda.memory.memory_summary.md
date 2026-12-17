@@ -1,6 +1,6 @@
 # torch.cuda.memory.memory_summary
 
-torch.cuda.memory.memory_summary(*device=None*, *abbreviated=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/cuda/memory.py#L653)
+torch.cuda.memory.memory_summary(*device=None*, *abbreviated=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/cuda/memory.py#L751)
 
 Return a human-readable printout of the current memory allocator statistics for a given device.
 

@@ -1,6 +1,6 @@
 # torch.Tensor.register_hook
 
-Tensor.register_hook(*hook*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/_tensor.py#L655)
+Tensor.register_hook(*hook*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/_tensor.py#L684)
 
 Registers a backward hook.
 

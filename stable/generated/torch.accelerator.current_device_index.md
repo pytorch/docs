@@ -1,6 +1,6 @@
 # torch.accelerator.current_device_index
 
-torch.accelerator.current_device_index()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/accelerator/__init__.py#L136)
+torch.accelerator.current_device_index()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/accelerator/__init__.py#L136)
 
 Return the index of a currently selected device for the current [accelerator](../torch.html#accelerators).
 

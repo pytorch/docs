@@ -1,6 +1,6 @@
 # torch.fx.experimental.unification.multipledispatch.conflict.supercedes
 
-torch.fx.experimental.unification.multipledispatch.conflict.supercedes(*a*, *b*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/fx/experimental/unification/multipledispatch/conflict.py#L30)
+torch.fx.experimental.unification.multipledispatch.conflict.supercedes(*a*, *b*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/fx/experimental/unification/multipledispatch/conflict.py#L30)
 
 A is consistent and strictly more specific than B
 

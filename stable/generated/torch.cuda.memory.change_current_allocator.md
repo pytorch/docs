@@ -1,6 +1,6 @@
 # torch.cuda.memory.change_current_allocator
 
-torch.cuda.memory.change_current_allocator(*allocator*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/cuda/memory.py#L1364)
+torch.cuda.memory.change_current_allocator(*allocator*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/cuda/memory.py#L1662)
 
 Change the currently used memory allocator to be the one provided.
 

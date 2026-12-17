@@ -1,6 +1,6 @@
 # torch.nn.parameter.is_lazy
 
-torch.nn.parameter.is_lazy(*param*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/nn/parameter.py#L193)
+torch.nn.parameter.is_lazy(*param*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/nn/parameter.py#L204)
 
 Returns whether `param` is an `UninitializedParameter` or `UninitializedBuffer`.
 

@@ -1,6 +1,6 @@
 # torch.cuda.graphs.is_current_stream_capturing
 
-torch.cuda.graphs.is_current_stream_capturing()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/cuda/graphs.py#L87)
+torch.cuda.graphs.is_current_stream_capturing()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/cuda/graphs.py#L89)
 
 Return True if CUDA graph capture is underway on the current CUDA stream, False otherwise.
 

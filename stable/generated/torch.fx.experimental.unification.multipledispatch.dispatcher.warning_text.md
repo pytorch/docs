@@ -1,6 +1,6 @@
 # torch.fx.experimental.unification.multipledispatch.dispatcher.warning_text
 
-torch.fx.experimental.unification.multipledispatch.dispatcher.warning_text(*name*, *amb*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/fx/experimental/unification/multipledispatch/dispatcher.py#L475)
+torch.fx.experimental.unification.multipledispatch.dispatcher.warning_text(*name*, *amb*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/fx/experimental/unification/multipledispatch/dispatcher.py#L475)
 
 The text for ambiguity warnings
 

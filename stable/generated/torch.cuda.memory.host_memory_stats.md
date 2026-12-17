@@ -1,6 +1,6 @@
 # torch.cuda.memory.host_memory_stats
 
-torch.cuda.memory.host_memory_stats()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/cuda/memory.py#L401)
+torch.cuda.memory.host_memory_stats()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/cuda/memory.py#L420)
 
 Return a dictionary of pinned (host) allocator statistics.
 

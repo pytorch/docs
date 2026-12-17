@@ -79,13 +79,13 @@ programs, and produce lower-level graphs (at the `torch.ops.aten` operator
 level). Note that users can still use [`torch.fx.symbolic_trace()`](../../fx.html#torch.fx.symbolic_trace) as a
 preprocessing step before `torch.export`.
 
-Compared to `torch.jit.script()`, `torch.export` does not capture Python
+Compared to legacy TorchScript scripting, `torch.export` does not capture Python
 control flow or data structures, unless using explicit [control flow operators](../../higher_order_ops/index.html#higher-order-ops),
 but it supports more Python language features due to its comprehensive coverage
 over Python bytecodes. The resulting graphs are simpler and only have straight
 line control flow, except for explicit control flow operators.
 
-Compared to `torch.jit.trace()`, `torch.export` is sound:
+Compared to legacy TorchScript tracing, `torch.export` is sound:
 it can trace code that performs integer computation on sizes and records
 all of the side-conditions necessary to ensure that a particular
 trace is valid for other inputs.
@@ -627,6 +627,53 @@ for more details.
 
 In the unfortunate case where your model uses an ATen operator that is does not
 have a FakeTensor kernel implementation yet, please file an issue.
+
+### Autocast Active Outside the Module
+
+`torch.export` records a [`torch.autocast`](../../amp.html#torch.autocast) region only when it starts
+inside `forward`. An autocast that is already active when
+[`torch.export.export()`](export/api_reference.html#torch.export.export) is called is not recorded. Export still traces under
+it, so the dtypes in the graph follow the autocast, but the graph has none of
+the casts that autocast inserts. When the exported program runs outside that
+autocast, it gives different results, or fails with a dtype mismatch.
+
+To keep the autocast, do one of these:
+
+- Enter [`torch.autocast`](../../amp.html#torch.autocast) inside `forward`. Export records it as a region
+of the graph. A submodule called inside the region cannot be swapped or
+preserved by [`unflatten()`](export/api_reference.html#torch.export.unflatten.unflatten), so for a submodule you
+plan to swap or preserve, enter the autocast inside that submodule instead,
+and export with the default `strict=False`. With `strict=True`, export
+currently puts an autocast region inside a submodule into the top-level
+module, so unflatten moves the region out of that submodule, and fails for a
+submodule listed in `preserve_module_call_signature`.
+- Call the module returned by
+[`ExportedProgram.module()`](export/api_reference.html#torch.export.ExportedProgram.module) inside
+the same autocast. This adds nothing to the program, so every caller has to
+enter the autocast, and a saved copy runs without it.
+- Lower the program inside the same autocast with
+[`run_decompositions()`](export/api_reference.html#torch.export.ExportedProgram.run_decompositions) or
+[`torch._inductor.aoti_compile_and_package()`](torch.compiler_aot_inductor.html#torch._inductor.aoti_compile_and_package). This adds the casts to the
+lowered program, so run the lowered program outside the autocast.
+
+In this example the autocast starts inside `forward`, so the program returns
+bfloat16 even outside any autocast:
+
+```
+import torch
+
+class M(torch.nn.Module):
+ def forward(self, x, y):
+ with torch.autocast("cpu", dtype=torch.bfloat16):
+ return x @ y
+
+x, y = torch.randn(4, 4), torch.randn(4, 4)
+ep = torch.export.export(M(), (x, y))
+print(ep.module()(x, y).dtype) # torch.bfloat16
+```
+
+Recording an outer autocast in the exported program is tracked in
+[#205461](https://github.com/pytorch/pytorch/issues/205461).
 
 ## Read More
 

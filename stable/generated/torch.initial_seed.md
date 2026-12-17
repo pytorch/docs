@@ -1,6 +1,6 @@
 # torch.initial_seed
 
-torch.initial_seed()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/random.py#L144)
+torch.initial_seed()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/random.py#L149)
 
 Returns the initial seed for generating random numbers as a
 Python long.

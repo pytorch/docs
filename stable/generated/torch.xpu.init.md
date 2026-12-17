@@ -1,6 +1,6 @@
 # torch.xpu.init
 
-torch.xpu.init()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/xpu/__init__.py#L331)
+torch.xpu.init()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/xpu/__init__.py#L373)
 
 Initialize PyTorch's XPU state.
 This is a Python API about lazy initialization that avoids initializing

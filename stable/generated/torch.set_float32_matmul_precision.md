@@ -1,6 +1,6 @@
 # torch.set_float32_matmul_precision
 
-torch.set_float32_matmul_precision(*precision*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L2008)
+torch.set_float32_matmul_precision(*precision*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L2060)
 
 Sets the internal precision of float32 matrix multiplications.
 

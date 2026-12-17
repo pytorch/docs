@@ -1,6 +1,6 @@
 # torch.typename
 
-torch.typename(*obj*, */*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L1500)
+torch.typename(*obj*, */*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L1539)
 
 String representation of the type of an object.
 

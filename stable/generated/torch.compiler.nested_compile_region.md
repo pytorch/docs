@@ -1,6 +1,6 @@
 # torch.compiler.nested_compile_region
 
-torch.compiler.nested_compile_region(*fn=None*, ***, *options=None*, *max_reuse_entries=8*, *reuse_hash_fn=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/compiler/__init__.py#L919)
+torch.compiler.nested_compile_region(*fn=None*, ***, *options=None*, *max_reuse_entries=8*, *reuse_hash_fn=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/compiler/__init__.py#L957)
 
 Tells **``torch.compile``** that the marked set of operations forms a nested
 compile region (which is often repeated in the full model) whose code can be
@@ -20,8 +20,8 @@ call is a no-op, so existing workflows remain unaffected.
 
 Note that `nested_compile_region` **does not** promise that a region will
 be compiled exactly once. If the compiler detects that new input conditions
-(shape, dtype, device, stride, globals etc.) make the cached version invalid
-to reuse, it will transparently re-compile the region. Using it is
+(shape, dtype, device, stride, globals, autocast state etc.) make the cached
+version invalid to reuse, it will transparently re-compile the region. Using it is
 therefore *safe*: correctness is always preserved, and you pay the extra
 compilation cost only when required.
 
@@ -34,17 +34,18 @@ with `get_invoke_subgraph_compile_options` from
 `fw_inductor_config_patches` argument is stored as
 `inductor_config_patches`; its `bw_inductor_config_patches`
 argument retains the same name. Both mappings accept only the
-Inductor config keys `fallback_by_default`, `max_autotune`.
+Inductor config keys `combo_kernels`, `fallback_by_default`, `max_autotune`, `max_autotune_gemm`, `max_autotune_pointwise`, `max_autotune_reduction`.
 Warning: this is an experimental feature under development and
 not ready for use yet.
 - **max_reuse_entries** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) - Maximum number of reuse cache entries per function
-before raising an error. If this limit is hit, guards keep failing
-across invocations and hierarchical compilation is not effective.
+and autocast state before raising an error. If this limit is hit,
+guards keep failing across invocations and hierarchical compilation
+is not effective.
 - **reuse_hash_fn** - Optional callable that takes the same `*args, **kwargs`
 as the wrapped function and returns an integer hash key. When
 provided, Dynamo traces this function to obtain a constant integer
 and uses it as the cache key for subgraph reuse, bypassing the
 automatic fingerprint/guard machinery. Two calls that produce the
-same hash key reuse the same cached subgraph. The hash function
-must be fully traceable (no graph breaks) and must return a
-constant integer.
+same hash key under the same autocast state reuse the same cached
+subgraph. The hash function must be fully traceable (no graph
+breaks) and must return a constant integer.

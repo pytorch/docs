@@ -1,6 +1,6 @@
 # torch.fx.experimental.unification.multipledispatch.conflict.ambiguities
 
-torch.fx.experimental.unification.multipledispatch.conflict.ambiguities(*signatures*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/fx/experimental/unification/multipledispatch/conflict.py#L108)
+torch.fx.experimental.unification.multipledispatch.conflict.ambiguities(*signatures*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/fx/experimental/unification/multipledispatch/conflict.py#L108)
 
 All signature pairs such that A is ambiguous with B
 

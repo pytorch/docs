@@ -1,6 +1,6 @@
 # torch.foreach.acos
 
-torch.foreach.acos(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...][[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/foreach/__init__.py#L347)
+torch.foreach.acos(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...][[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/foreach/__init__.py#L347)
 
 Applies [`torch.acos()`](torch.acos.html#torch.acos) to each tensor in `inputs`.
 

@@ -1,6 +1,6 @@
 # torch.manual_seed
 
-torch.manual_seed(*seed*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/random.py#L49)
+torch.manual_seed(*seed*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/random.py#L49)
 
 Sets the seed for generating random numbers on all devices. Returns a
 torch.Generator object.
@@ -15,3 +15,9 @@ is raised. Negative inputs are remapped to positive values with the formula
 Return type:
 
 [*Generator*](torch.Generator.html#torch.Generator)
+
+See also
+
+For a stateless, JAX-style PRNG API (explicit `key`, `split`,
+`fold_in`) that does not touch global generator state, see the
+experimental [`torch.func._random`](../func._random.html#module-torch.func._random) module.

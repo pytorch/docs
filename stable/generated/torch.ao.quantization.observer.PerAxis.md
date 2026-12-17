@@ -1,6 +1,6 @@
 # PerAxis
 
-*class*torch.ao.quantization.observer.PerAxis(*axis*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/ao/quantization/observer.py#L1724)
+*class*torch.ao.quantization.observer.PerAxis(*axis*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/ao/quantization/observer.py#L1747)
 
 Represents per-axis granularity in quantization.
 

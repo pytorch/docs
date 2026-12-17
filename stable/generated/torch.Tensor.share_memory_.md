@@ -1,6 +1,6 @@
 # torch.Tensor.share_memory_
 
-Tensor.share_memory_()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/_tensor.py#L838)
+Tensor.share_memory_()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/_tensor.py#L867)
 
 Moves the underlying storage to shared memory.
 

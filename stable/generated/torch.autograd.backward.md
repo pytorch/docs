@@ -1,6 +1,6 @@
 # torch.autograd.backward
 
-torch.autograd.backward(*tensors*, *grad_tensors=None*, *retain_graph=None*, *create_graph=False*, *grad_variables=None*, *inputs=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/autograd/__init__.py#L255)
+torch.autograd.backward(*tensors*, *grad_tensors=None*, *retain_graph=None*, *create_graph=False*, *grad_variables=None*, *inputs=None*, ***, *disallow_implicit_grad_accumulation=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/autograd/__init__.py#L256)
 
 Compute the sum of gradients of given tensors with respect to graph leaves.
 
@@ -55,9 +55,14 @@ way. Defaults to the value of `create_graph`.
 - **create_graph** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)*,**optional*) - If `True`, graph of the derivative will
 be constructed, allowing to compute higher order derivative products.
 Defaults to `False`.
-- **inputs** (*Sequence**[*[*Tensor*](../tensors.html#torch.Tensor)*] or*[*Tensor*](../tensors.html#torch.Tensor)*or**Sequence**[*[*GradientEdge*](../autograd.html#torch.autograd.graph.GradientEdge)*] or*[*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict)*[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str)*,*[*Tensor*](../tensors.html#torch.Tensor)*]**,**optional*) - Inputs w.r.t. which the gradient will be accumulated into `.grad`.
+- **inputs** (*Sequence**[*[*Tensor*](../tensors.html#torch.Tensor)*] or*[*Tensor*](../tensors.html#torch.Tensor)*or**Sequence**[*[*GradientEdge*](../autograd.html#torch.autograd.graph.GradientEdge)*] or**Mapping**[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str)*,*[*Tensor*](../tensors.html#torch.Tensor)*]**,**optional*) - Inputs w.r.t. which the gradient will be accumulated into `.grad`.
 All other Tensors will be ignored. If not provided, the gradient is
 accumulated into all the leaf Tensors that were used to compute the
-`tensors`. A dict of tensors (e.g.
+`tensors`. A mapping of tensors (e.g.
 `dict(model.named_parameters())`) is also accepted, in which case
 the values are used as the input tensors.
+- **disallow_implicit_grad_accumulation** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)*,**optional*) - When a tensor is used
+more than once in forward, backward accumulates the gradient
+contributions from each use. If `True`, raise an error instead of
+performing that accumulation. See
+[Disallowing implicit gradient accumulation](../notes/autograd.html#disallow-implicit-grad-accumulation). Defaults to `False`.

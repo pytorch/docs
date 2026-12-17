@@ -1,6 +1,6 @@
 # torch.Tensor.is_shared
 
-Tensor.is_shared()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/_tensor.py#L829)
+Tensor.is_shared()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/_tensor.py#L858)
 
 Checks if tensor is in shared memory.
 

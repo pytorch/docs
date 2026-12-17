@@ -1,6 +1,6 @@
 # torch.foreach.cosh
 
-torch.foreach.cosh(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...][[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/foreach/__init__.py#L402)
+torch.foreach.cosh(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...][[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/foreach/__init__.py#L402)
 
 Applies [`torch.cosh()`](torch.cosh.html#torch.cosh) to each tensor in `inputs`.
 

@@ -1,6 +1,6 @@
 # torch.use_deterministic_algorithms
 
-torch.use_deterministic_algorithms(*mode*, ***, *warn_only=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L1765)
+torch.use_deterministic_algorithms(*mode*, ***, *warn_only=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L1804)
 
 Sets whether PyTorch operations must use "deterministic"
 algorithms. That is, algorithms which, given the same input, and when
@@ -31,7 +31,15 @@ deterministically when `mode=True`:
 > - [`torch.nn.ReplicationPad1d`](torch.nn.ReplicationPad1d.html#torch.nn.ReplicationPad1d) when attempting to differentiate a CUDA tensor
 > - [`torch.nn.ReplicationPad2d`](torch.nn.ReplicationPad2d.html#torch.nn.ReplicationPad2d) when attempting to differentiate a CUDA tensor
 > - [`torch.nn.ReplicationPad3d`](torch.nn.ReplicationPad3d.html#torch.nn.ReplicationPad3d) when attempting to differentiate a CUDA tensor
-> - [`torch.bmm()`](torch.bmm.html#torch.bmm) when called on sparse-dense CUDA tensors
+> - [`torch.bmm()`](torch.bmm.html#torch.bmm) when called on sparse-dense CUDA tensors, except for a sparse
+> CSR tensor on ROCm
+> - [`torch.mm()`](torch.mm.html#torch.mm), [`torch.addmm()`](torch.addmm.html#torch.addmm), [`torch.sparse.mm()`](torch.sparse.mm.html#torch.sparse.mm) and
+> [`torch.sparse.addmm()`](torch.sparse.addmm.html#torch.sparse.addmm) when called on sparse-dense CUDA tensors with a
+> sparse COO, CSR or CSC operand, except on ROCm
+> - [`torch.mv()`](torch.mv.html#torch.mv) when called on a sparse COO, CSR or CSC CUDA tensor and
+> [`torch.addmv()`](torch.addmv.html#torch.addmv) when called on a sparse CSR or CSC CUDA tensor, except on ROCm
+> - [`torch.baddbmm()`](torch.baddbmm.html#torch.baddbmm) when called on a sparse CSR CUDA tensor, except on ROCm
+> - [`torch.hspmm()`](torch.hspmm.html#torch.hspmm) when called on a CUDA tensor, except on ROCm
 > - [`torch.cumsum()`](torch.cumsum.html#torch.cumsum) when called on a CUDA tensor when dtype is floating point or complex
 > - `torch.Tensor.__getitem__()` when attempting to differentiate a CPU tensor
 > and the index is a list of tensors
@@ -49,7 +57,18 @@ deterministically when `mode=True`:
 > - [`torch.Tensor.scatter()`](torch.Tensor.scatter.html#torch.Tensor.scatter) when src type is Tensor and called on CUDA tensor
 > - [`torch.Tensor.scatter_reduce()`](torch.Tensor.scatter_reduce.html#torch.Tensor.scatter_reduce) when `reduce='sum'` or `reduce='mean'` and called on CUDA tensor
 > - [`torch.nn.MaxPool3d`](torch.nn.MaxPool3d.html#torch.nn.MaxPool3d) when attempting to differentiate a CUDA tensor
+> - [`torch.nn.functional.interpolate()`](torch.nn.functional.interpolate.html#torch.nn.functional.interpolate) with `mode='bilinear'` and `antialias=False`
+> when attempting to differentiate a CUDA tensor
 > - [`torch.nn.Embedding`](torch.nn.Embedding.html#torch.nn.Embedding) when attempting to differentiate a CUDA tensor
+> - [`torch.Tensor.scatter_reduce()`](torch.Tensor.scatter_reduce.html#torch.Tensor.scatter_reduce) when called on MPS tensor
+> - [`torch.Tensor.index_reduce()`](torch.Tensor.index_reduce.html#torch.Tensor.index_reduce) with `reduce='prod'\'mean'`
+> when called on an MPS tensor with floating or complex dtype
+> - [`torch.nn.functional.grid_sample()`](torch.nn.functional.grid_sample.html#torch.nn.functional.grid_sample) when attempting to differentiate an MPS tensor
+> - [`torch.nn.MaxPool3d()`](torch.nn.MaxPool3d.html#torch.nn.MaxPool3d), [`torch.nn.AdaptiveMaxPool2d()`](torch.nn.AdaptiveMaxPool2d.html#torch.nn.AdaptiveMaxPool2d), and [`torch.nn.AvgPool3d()`](torch.nn.AvgPool3d.html#torch.nn.AvgPool3d)
+> when attempting to differentiate an MPS tensor
+> - [`torch.nn.functional.interpolate()`](torch.nn.functional.interpolate.html#torch.nn.functional.interpolate) when attempting to differentiate an MPS tensor
+> in some cases
+> - [`torch.nn.CTCLoss`](torch.nn.CTCLoss.html#torch.nn.CTCLoss) when attempting to differentiate a CUDA tensor
 
 The following normally-nondeterministic operations will throw a
 [`RuntimeError`](https://docs.python.org/3/builtins/exceptions.html#RuntimeError) when `mode=True`:
@@ -70,14 +89,12 @@ The following normally-nondeterministic operations will throw a
 > 
 > 
 > - `linear`
-> - `bilinear`
 > - `bicubic`
 > - `trilinear`
 > - [`torch.nn.ReflectionPad1d`](torch.nn.ReflectionPad1d.html#torch.nn.ReflectionPad1d) when attempting to differentiate a CUDA tensor
 > - [`torch.nn.ReflectionPad2d`](torch.nn.ReflectionPad2d.html#torch.nn.ReflectionPad2d) when attempting to differentiate a CUDA tensor
 > - [`torch.nn.ReflectionPad3d`](torch.nn.ReflectionPad3d.html#torch.nn.ReflectionPad3d) when attempting to differentiate a CUDA tensor
 > - [`torch.nn.NLLLoss`](torch.nn.NLLLoss.html#torch.nn.NLLLoss) when called on a CUDA tensor
-> - [`torch.nn.CTCLoss`](torch.nn.CTCLoss.html#torch.nn.CTCLoss) when attempting to differentiate a CUDA tensor
 > - [`torch.nn.EmbeddingBag`](torch.nn.EmbeddingBag.html#torch.nn.EmbeddingBag) when attempting to differentiate a CUDA tensor when
 > `mode='max'`
 > - [`torch.Tensor.put_()`](torch.Tensor.put_.html#torch.Tensor.put_) when `accumulate=False`
@@ -85,26 +102,22 @@ The following normally-nondeterministic operations will throw a
 > - [`torch.histc()`](torch.histc.html#torch.histc) when called on a CUDA tensor
 > - [`torch.bincount()`](torch.bincount.html#torch.bincount) when called on a CUDA tensor and `weights`
 > tensor is given
-> - [`torch.median()`](torch.median.html#torch.median) with indices output when called on a CUDA tensor
 > - [`torch.nn.functional.grid_sample()`](torch.nn.functional.grid_sample.html#torch.nn.functional.grid_sample) when attempting to differentiate a CUDA tensor
-> - [`torch.Tensor.scatter_reduce()`](torch.Tensor.scatter_reduce.html#torch.Tensor.scatter_reduce) when called on CUDA or MPS tensor
+> - [`torch.Tensor.scatter_reduce()`](torch.Tensor.scatter_reduce.html#torch.Tensor.scatter_reduce) when called on a CUDA tensor
+> - [`torch.mm()`](torch.mm.html#torch.mm), [`torch.addmm()`](torch.addmm.html#torch.addmm), [`torch.sparse.mm()`](torch.sparse.mm.html#torch.sparse.mm), [`torch.sparse.addmm()`](torch.sparse.addmm.html#torch.sparse.addmm),
+> [`torch.mv()`](torch.mv.html#torch.mv), [`torch.addmv()`](torch.addmv.html#torch.addmv), [`torch.baddbmm()`](torch.baddbmm.html#torch.baddbmm) and [`torch.hspmm()`](torch.hspmm.html#torch.hspmm)
+> when called on sparse-dense tensors on ROCm, with the sparse layouts listed above, and
+> [`torch.bmm()`](torch.bmm.html#torch.bmm) when called on a sparse CSR tensor on ROCm
 > - [`torch.Tensor.index_put()`](torch.Tensor.index_put.html#torch.Tensor.index_put) with `accumulate=True` when called on
 > an MPS tensor with floating or complex dtype
-> - [`torch.Tensor.index_reduce()`](torch.Tensor.index_reduce.html#torch.Tensor.index_reduce) with `reduce='prod'\'mean'`
-> when called on an MPS tensor with floating or complex dtype
 > - [`torch.kthvalue()`](torch.kthvalue.html#torch.kthvalue) when called on an MPS tensor
 > - [`torch.nn.Embedding`](torch.nn.Embedding.html#torch.nn.Embedding) when attempting to differentiate an MPS tensor
 > - [`torch.nn.EmbeddingBag`](torch.nn.EmbeddingBag.html#torch.nn.EmbeddingBag) when attempting to differentiate an MPS tensor
-> - [`torch.nn.functional.grid_sample()`](torch.nn.functional.grid_sample.html#torch.nn.functional.grid_sample) when attempting to differentiate an MPS tensor
-> - [`torch.nn.MaxPool2d()`](torch.nn.MaxPool2d.html#torch.nn.MaxPool2d), [`torch.nn.MaxPool3d()`](torch.nn.MaxPool3d.html#torch.nn.MaxPool3d), and [`torch.nn.AvgPool3d()`](torch.nn.AvgPool3d.html#torch.nn.AvgPool3d)
-> when attempting to differentiate an MPS tensor
-> - [`torch.nn.functional.interpolate()`](torch.nn.functional.interpolate.html#torch.nn.functional.interpolate) when attempting to differentiate an MPS tensor
-> in some cases
 > - [`torch.Tensor.resize_()`](torch.Tensor.resize_.html#torch.Tensor.resize_) when called with a quantized tensor
 
 In addition, several operations fill uninitialized memory when this setting
 is turned on and when
-[`torch.utils.deterministic.fill_uninitialized_memory`](../deterministic.html#torch.utils.deterministic.fill_uninitialized_memory) is turned on.
+[`torch.utils.deterministic.fill_uninitialized_memory`](../utils/deterministic.html#torch.utils.deterministic.fill_uninitialized_memory) is turned on.
 See the documentation for that attribute for more information.
 
 Note that deterministic operations tend to have worse performance than

@@ -1,6 +1,6 @@
 # torch.fx.experimental.migrate_gradual_types.constraint_generator.arange_inference_rule
 
-torch.fx.experimental.migrate_gradual_types.constraint_generator.arange_inference_rule(*n*, *symbols*, *constraints*, *counter*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/fx/experimental/migrate_gradual_types/constraint_generator.py#L1122)
+torch.fx.experimental.migrate_gradual_types.constraint_generator.arange_inference_rule(*n*, *symbols*, *constraints*, *counter*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/fx/experimental/migrate_gradual_types/constraint_generator.py#L1122)
 
 Return type:
 

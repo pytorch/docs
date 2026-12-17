@@ -1,6 +1,6 @@
 # torch.fx.experimental.migrate_gradual_types.constraint_generator.conv2d_inference_rule
 
-torch.fx.experimental.migrate_gradual_types.constraint_generator.conv2d_inference_rule(*n*, *module_instance*, *symbols*, *constraints*, *counter*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/fx/experimental/migrate_gradual_types/constraint_generator.py#L1638)
+torch.fx.experimental.migrate_gradual_types.constraint_generator.conv2d_inference_rule(*n*, *module_instance*, *symbols*, *constraints*, *counter*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/fx/experimental/migrate_gradual_types/constraint_generator.py#L1638)
 
 Return type:
 
