@@ -1,6 +1,6 @@
 # torch.cuda.current_device
 
-torch.cuda.current_device()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/cuda/__init__.py#L1355)
+torch.cuda.current_device()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/cuda/__init__.py#L1369)
 
 Return the index of a currently selected device.
 

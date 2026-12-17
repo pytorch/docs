@@ -1,6 +1,6 @@
 # torch.cuda.memory.memory_allocated
 
-torch.cuda.memory.memory_allocated(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/cuda/memory.py#L526)
+torch.cuda.memory.memory_allocated(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/cuda/memory.py#L545)
 
 Return the current GPU memory occupied by tensors in bytes for a given device.
 

@@ -1,6 +1,6 @@
 # torch.linalg.cross
 
-torch.linalg.cross(*input*, *other*, ***, *dim=-1*, *out=None*) → [Tensor](../tensors.html#torch.Tensor)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/linalg/__init__.py#L22)
+torch.linalg.cross(*input*, *other*, ***, *dim=-1*, *out=None*) → [Tensor](../tensors.html#torch.Tensor)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/linalg/__init__.py#L22)
 
 Computes the cross product of two 3-dimensional vectors.
 

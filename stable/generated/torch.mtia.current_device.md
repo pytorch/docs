@@ -1,6 +1,6 @@
 # torch.mtia.current_device
 
-torch.mtia.current_device()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/mtia/__init__.py#L174)
+torch.mtia.current_device()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/mtia/__init__.py#L174)
 
 Return the index of a currently selected device.
 

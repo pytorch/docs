@@ -1,6 +1,6 @@
 # torch.fx.experimental.migrate_gradual_types.constraint_generator.generate_flatten_constraints
 
-torch.fx.experimental.migrate_gradual_types.constraint_generator.generate_flatten_constraints(*start_dim*, *end_dim*, *input*, *flattened*, *n*, *counter*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/fx/experimental/migrate_gradual_types/constraint_generator.py#L130)
+torch.fx.experimental.migrate_gradual_types.constraint_generator.generate_flatten_constraints(*start_dim*, *end_dim*, *input*, *flattened*, *n*, *counter*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/fx/experimental/migrate_gradual_types/constraint_generator.py#L130)
 
 Return type:
 

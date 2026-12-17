@@ -1,6 +1,6 @@
 # torch.xpu.temperature
 
-torch.xpu.temperature(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/xpu/__init__.py#L897)
+torch.xpu.temperature(*device=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/xpu/__init__.py#L952)
 
 Return the GPU temperature in degrees Celsius.
 

@@ -1,6 +1,6 @@
 # torch.get_default_device
 
-torch.get_default_device()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L1584)
+torch.get_default_device()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L1623)
 
 Gets the default `torch.Tensor` to be allocated on `device`
 

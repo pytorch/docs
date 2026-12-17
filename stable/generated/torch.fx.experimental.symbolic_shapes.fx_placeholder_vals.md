@@ -1,6 +1,6 @@
 # torch.fx.experimental.symbolic_shapes.fx_placeholder_vals
 
-torch.fx.experimental.symbolic_shapes.fx_placeholder_vals(*gm*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/fx/experimental/symbolic_shapes.py#L1964)
+torch.fx.experimental.symbolic_shapes.fx_placeholder_vals(*gm*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/fx/experimental/symbolic_shapes.py#L2000)
 
 Return type:
 

@@ -1,6 +1,6 @@
 # torch.fx.experimental.migrate_gradual_types.constraint_transformation.gen_consistency_constraints
 
-torch.fx.experimental.migrate_gradual_types.constraint_transformation.gen_consistency_constraints(*constraint*, *counter*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/fx/experimental/migrate_gradual_types/constraint_transformation.py#L1280)
+torch.fx.experimental.migrate_gradual_types.constraint_transformation.gen_consistency_constraints(*constraint*, *counter*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/fx/experimental/migrate_gradual_types/constraint_transformation.py#L1280)
 
 Parameters:
 

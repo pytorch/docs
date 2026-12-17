@@ -1,6 +1,6 @@
 # torch.foreach.lgamma_
 
-torch.foreach.lgamma_(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...] | [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Tensor](../tensors.html#torch.Tensor)][[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/foreach/__init__.py#L484)
+torch.foreach.lgamma_(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...] | [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Tensor](../tensors.html#torch.Tensor)][[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/foreach/__init__.py#L484)
 
 Applies [`torch.lgamma()`](torch.lgamma.html#torch.lgamma) to each tensor in `inputs` in-place.
 

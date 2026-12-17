@@ -1,6 +1,6 @@
 # torch.fx.experimental.unification.multipledispatch.utils.groupby
 
-torch.fx.experimental.unification.multipledispatch.utils.groupby(*func*, *seq*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/fx/experimental/unification/multipledispatch/utils.py#L103)
+torch.fx.experimental.unification.multipledispatch.utils.groupby(*func*, *seq*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/fx/experimental/unification/multipledispatch/utils.py#L103)
 
 Group a collection by a key function
 >>> names = ["Alice", "Bob", "Charlie", "Dan", "Edith", "Frank"]

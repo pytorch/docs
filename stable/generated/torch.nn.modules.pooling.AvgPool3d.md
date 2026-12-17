@@ -1,6 +1,6 @@
 # AvgPool3d
 
-*class*torch.nn.modules.pooling.AvgPool3d(*kernel_size*, *stride=None*, *padding=0*, *ceil_mode=False*, *count_include_pad=True*, *divisor_override=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/nn/modules/pooling.py#L790)
+*class*torch.nn.modules.pooling.AvgPool3d(*kernel_size*, *stride=None*, *padding=0*, *ceil_mode=False*, *count_include_pad=True*, *divisor_override=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/nn/modules/pooling.py#L790)
 
 Applies a 3D average pooling over an input signal composed of several input planes.
 
@@ -31,7 +31,7 @@ pad should be at most half of effective kernel size.
 
 The parameters `kernel_size`, `stride` can either be:
 
-> - a single `int` - in which case the same value is used for the depth, height and width dimension
+> - a single `int` or a single-element tuple - in which case the same value is used for the depth, height and width dimension
 > - a `tuple` of three ints - in which case, the first int is used for the depth dimension,
 > the second int for the height dimension and the third int for the width dimension
 
@@ -80,7 +80,7 @@ Examples:
 >>> output = m(input)
 ```
 
-forward(*input*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/nn/modules/pooling.py#L894)
+forward(*input*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/nn/modules/pooling.py#L894)
 
 Runs the forward pass.
 

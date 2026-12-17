@@ -1,6 +1,6 @@
 # torch.xpu.is_bf16_supported
 
-torch.xpu.is_bf16_supported(*including_emulation=True*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/xpu/__init__.py#L290)
+torch.xpu.is_bf16_supported(*including_emulation=True*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/xpu/__init__.py#L332)
 
 Return a bool indicating if the current XPU device supports dtype bfloat16.
 

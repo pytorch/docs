@@ -1,6 +1,6 @@
 # torch.fx.experimental.sym_node.sympy_is_contiguous_generic
 
-torch.fx.experimental.sym_node.sympy_is_contiguous_generic(*sizes*, *strides*, *dim_order*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/fx/experimental/sym_node.py#L1280)
+torch.fx.experimental.sym_node.sympy_is_contiguous_generic(*sizes*, *strides*, *dim_order*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/fx/experimental/sym_node.py#L1282)
 
 Return type:
 

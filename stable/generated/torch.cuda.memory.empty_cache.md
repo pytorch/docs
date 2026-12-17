@@ -1,6 +1,6 @@
 # torch.cuda.memory.empty_cache
 
-torch.cuda.memory.empty_cache()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/cuda/memory.py#L218)
+torch.cuda.memory.empty_cache()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/cuda/memory.py#L237)
 
 Release all unoccupied cached memory currently held by the caching
 allocator so that those can be used in other GPU application and visible in

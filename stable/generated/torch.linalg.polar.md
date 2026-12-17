@@ -1,6 +1,6 @@
 # torch.linalg.polar
 
-torch.linalg.polar(*A*, ***, *out=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/linalg/__init__.py#L2968)
+torch.linalg.polar(*A*, ***, *out=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/linalg/__init__.py#L2981)
 
 Computes the polar decomposition of a matrix.
 

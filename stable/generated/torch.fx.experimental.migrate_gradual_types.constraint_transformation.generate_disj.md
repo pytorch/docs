@@ -1,6 +1,6 @@
 # torch.fx.experimental.migrate_gradual_types.constraint_transformation.generate_disj
 
-torch.fx.experimental.migrate_gradual_types.constraint_transformation.generate_disj(*constraint*, *counter*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/fx/experimental/migrate_gradual_types/constraint_transformation.py#L449)
+torch.fx.experimental.migrate_gradual_types.constraint_transformation.generate_disj(*constraint*, *counter*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/fx/experimental/migrate_gradual_types/constraint_transformation.py#L449)
 
 Transform disjunctions
 

@@ -1,6 +1,6 @@
 # torch.nn.attention.list_flash_attention_impls
 
-torch.nn.attention.list_flash_attention_impls()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/nn/attention/_registry.py#L102)
+torch.nn.attention.list_flash_attention_impls()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/nn/attention/_registry.py#L107)
 
 Return the names of all available flash attention implementations.
 

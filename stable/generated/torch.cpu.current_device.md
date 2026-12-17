@@ -1,6 +1,6 @@
 # torch.cpu.current_device
 
-torch.cpu.current_device()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/cpu/__init__.py#L239)
+torch.cpu.current_device()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/cpu/__init__.py#L239)
 
 Returns current device for cpu. Always 'cpu'.
 

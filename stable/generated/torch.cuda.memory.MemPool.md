@@ -1,9 +1,13 @@
 # MemPool
 
-*class*torch.cuda.memory.MemPool(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/cuda/memory.py#L1387)
+*class*torch.cuda.memory.MemPool(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/cuda/memory.py#L1685)
 
 MemPool represents a pool of memory in a caching allocator. Currently,
 it's just the ID of the pool object maintained in the CUDACachingAllocator.
+
+The pool belongs to the device that is current when the pool is created. A
+pool with an `allocator` can route allocations only on that device,
+given by `allocator_device`.
 
 Parameters:
 
@@ -18,11 +22,46 @@ to Out Of Memory. This is False by default.
 - **no_split** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) - a bool that indicates if this pool should not split a segment.
 This is False by default.
 
+*property*allocator_device*: [int](https://docs.python.org/3/builtins/functions.html#int) | [None](https://docs.python.org/3/builtins/constants.html#None)*
+
+Returns the device of the custom allocator of this pool, or `None`
+if the pool has no custom allocator.
+
+*classmethod*from_py_allocator(*alloc_fn*, *free_fn*, ***, *use_on_oom=False*, *no_split=False*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/cuda/memory.py#L1715)
+
+Create a MemPool backed by Python allocation callbacks.
+
+`alloc_fn(size, device, stream)` allocates a backing segment and
+returns its device address as an integer. Return `None` or zero if the
+allocation cannot be satisfied. `free_fn(ptr, size, device, stream)`
+releases a segment, where `size` is the backing segment's size and
+`stream` is the raw address of its allocation stream. The callbacks
+are responsible for establishing any required CUDA device or stream
+context.
+
+Parameters:
+
+- **alloc_fn** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)*[**[*[*int*](https://docs.python.org/3/builtins/functions.html#int)*,*[*int*](https://docs.python.org/3/builtins/functions.html#int)*,*[*int*](https://docs.python.org/3/builtins/functions.html#int)*]**,*[*int*](https://docs.python.org/3/builtins/functions.html#int)*|**None**]*) - Callable that allocates a segment and receives its size,
+device, and allocation stream.
+- **free_fn** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)*[**[*[*int*](https://docs.python.org/3/builtins/functions.html#int)*,*[*int*](https://docs.python.org/3/builtins/functions.html#int)*,*[*int*](https://docs.python.org/3/builtins/functions.html#int)*,*[*int*](https://docs.python.org/3/builtins/functions.html#int)*]**,**None**]*) - Callable that frees a segment and receives its device
+address, backing segment size, device, and allocation stream.
+- **use_on_oom** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) - Whether allocations outside this pool may borrow its
+cached blocks as a last resort. Defaults to `False`.
+- **no_split** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) - Whether the caching allocator should avoid splitting this
+pool's segments. Defaults to `False`.
+
+Return type:
+
+*MemPool*
+
+See [Python-defined CUDA allocators](../notes/cuda.html#cuda-memory-python-allocators) for callback requirements and
+examples.
+
 *property*id*: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[int](https://docs.python.org/3/builtins/functions.html#int), [int](https://docs.python.org/3/builtins/functions.html#int)]*
 
 Returns the ID of this pool as a tuple of two ints.
 
-snapshot(*include_traces=True*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/cuda/memory.py#L1422)
+snapshot(*include_traces=True*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/cuda/memory.py#L1765)
 
 Return a snapshot of the CUDA memory allocator pool state across all
 devices.
@@ -41,7 +80,7 @@ Note
 See [Memory management](../notes/cuda.html#cuda-memory-management) for more details about GPU memory
 management.
 
-use_count()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/cuda/memory.py#L1418)
+use_count()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/cuda/memory.py#L1761)
 
 Returns the reference count of this pool.
 

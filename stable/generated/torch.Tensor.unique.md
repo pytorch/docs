@@ -1,6 +1,6 @@
 # torch.Tensor.unique
 
-Tensor.unique(*sorted=True*, *return_inverse=False*, *return_counts=False*, *dim=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/_tensor.py#L1077)
+Tensor.unique(*sorted=True*, *return_inverse=False*, *return_counts=False*, *dim=None*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/_tensor.py#L1106)
 
 Returns the unique elements of the input tensor.
 

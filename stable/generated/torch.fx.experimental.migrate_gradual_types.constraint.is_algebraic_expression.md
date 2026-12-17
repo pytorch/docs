@@ -1,6 +1,6 @@
 # torch.fx.experimental.migrate_gradual_types.constraint.is_algebraic_expression
 
-torch.fx.experimental.migrate_gradual_types.constraint.is_algebraic_expression(*constraint*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/fx/experimental/migrate_gradual_types/constraint.py#L718)
+torch.fx.experimental.migrate_gradual_types.constraint.is_algebraic_expression(*constraint*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/fx/experimental/migrate_gradual_types/constraint.py#L718)
 
 Return type:
 

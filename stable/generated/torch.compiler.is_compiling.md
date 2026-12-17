@@ -1,8 +1,12 @@
 # torch.compiler.is_compiling
 
-torch.compiler.is_compiling()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/compiler/__init__.py#L583)
+torch.compiler.is_compiling()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/compiler/__init__.py#L631)
 
 Indicates whether a graph is executed/traced as part of torch.compile() or torch.export().
+
+The flag is per session: it is True in the thread running a
+`torch.compile` / `torch.export` tracing session. Any other
+threads will see False.
 
 Note that there are 2 other related flags that should deprecated eventually:
 

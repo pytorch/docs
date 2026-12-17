@@ -1,6 +1,6 @@
 # torch.sym_int
 
-torch.sym_int(*a: PySymType*) → IntLikeType[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L1219)
+torch.sym_int(*a: PySymType*) → IntLikeType[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L1258)
 
 torch.sym_int(*a: [object](https://docs.python.org/3/builtins/functions.html#object)*) → [int](https://docs.python.org/3/builtins/functions.html#int)
 

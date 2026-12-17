@@ -255,7 +255,7 @@ There are a few more in-place random sampling functions defined on Tensors as we
 | --- | --- |
 | [`load`](generated/torch.load.html#torch.load) | Loads an object saved with [`torch.save()`](generated/torch.save.html#torch.save) from a file. |
 
-torch.serialization.check_module_version_greater_or_equal(*module*, *req_version_tuple*, *error_if_malformed=True*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/serialization.py#L490)
+torch.serialization.check_module_version_greater_or_equal(*module*, *req_version_tuple*, *error_if_malformed=True*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/serialization.py#L490)
 
 Check if a module's version satisfies requirements
 
@@ -278,7 +278,7 @@ Return type:
 
 requirement_is_met
 
-torch.serialization.default_restore_location(*storage*, *location*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/serialization.py#L714)
+torch.serialization.default_restore_location(*storage*, *location*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/serialization.py#L714)
 
 Restores storage using a deserializer function registered for the location.
 
@@ -414,8 +414,10 @@ False
 | [`ceil_`](generated/torch.ceil_.html#torch.ceil_) | In-place version of [`torch.ceil()`](generated/torch.ceil.html#torch.ceil) |
 | [`clamp`](generated/torch.clamp.html#torch.clamp) | Clamps all elements in `input` into the range [ [`min`](generated/torch.min.html#torch.min), [`max`](generated/torch.max.html#torch.max) ]. |
 | [`clamp_`](generated/torch.clamp_.html#torch.clamp_) | In-place version of [`torch.clamp()`](generated/torch.clamp.html#torch.clamp) |
-| [`clamp_max_`](generated/torch.clamp_max_.html#torch.clamp_max_) | |
-| [`clamp_min_`](generated/torch.clamp_min_.html#torch.clamp_min_) | |
+| [`clamp_max`](generated/torch.clamp_max.html#torch.clamp_max) | Clamps each element of `input` to be at most [`max`](generated/torch.max.html#torch.max). |
+| [`clamp_max_`](generated/torch.clamp_max_.html#torch.clamp_max_) | In-place version of [`torch.clamp_max()`](generated/torch.clamp_max.html#torch.clamp_max). |
+| [`clamp_min`](generated/torch.clamp_min.html#torch.clamp_min) | Clamps each element of `input` to be at least [`min`](generated/torch.min.html#torch.min). |
+| [`clamp_min_`](generated/torch.clamp_min_.html#torch.clamp_min_) | In-place version of [`torch.clamp_min()`](generated/torch.clamp_min.html#torch.clamp_min). |
 | [`clip`](generated/torch.clip.html#torch.clip) | Alias for [`torch.clamp()`](generated/torch.clamp.html#torch.clamp). |
 | [`clip_`](generated/torch.clip_.html#torch.clip_) | In-place version of [`torch.clip()`](generated/torch.clip.html#torch.clip) |
 | [`conj_physical`](generated/torch.conj_physical.html#torch.conj_physical) | Computes the element-wise conjugate of the given `input` tensor. |
@@ -912,13 +914,13 @@ during migration, we recommend using the public APIs.
 
 ## Symbolic Numbers
 
-*class*torch.SymInt(*node*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L816)
+*class*torch.SymInt(*node*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L835)
 
 Like an int (including magic methods), but redirects all operations on the
 wrapped node. This is used in particular to symbolically record operations
 in the symbolic shape workflow.
 
-as_integer_ratio()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L945)
+as_integer_ratio()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L984)
 
 Represent this int as an exact integer ratio
 
@@ -926,13 +928,13 @@ Return type:
 
 [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[*SymInt*, [int](https://docs.python.org/3/builtins/functions.html#int)]
 
-*class*torch.SymFloat(*node*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L971)
+*class*torch.SymFloat(*node*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L1010)
 
 Like a float (including magic methods), but redirects all operations on the
 wrapped node. This is used in particular to symbolically record operations
 in the symbolic shape workflow.
 
-as_integer_ratio()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L1047)
+as_integer_ratio()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L1086)
 
 Represent this float as an exact integer ratio
 
@@ -940,7 +942,7 @@ Return type:
 
 [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[int](https://docs.python.org/3/builtins/functions.html#int), [int](https://docs.python.org/3/builtins/functions.html#int)]
 
-conjugate()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L1060)
+conjugate()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L1099)
 
 Returns the complex conjugate of the float.
 
@@ -948,7 +950,7 @@ Return type:
 
 *SymFloat*
 
-hex()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L1064)
+hex()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L1103)
 
 Returns the hexadecimal representation of the float.
 
@@ -956,7 +958,7 @@ Return type:
 
 [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-is_integer()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L1043)
+is_integer()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L1082)
 
 Return True if the float is an integer.
 
@@ -964,7 +966,7 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-*class*torch.SymBool(*node*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L1080)
+*class*torch.SymBool(*node*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L1119)
 
 Like a bool (including magic methods), but redirects all operations on the
 wrapped node. This is used in particular to symbolically record operations
@@ -1059,9 +1061,22 @@ view_copy
 
 *property*name
 
+Warning
+
+`torch.utils.model_dump` is deprecated and will be removed in a future
+release. It is unsafe to use on untrusted models: inspecting a model can
+execute arbitrary code stored in it. See the
+[security policy](https://github.com/pytorch/pytorch/blob/main/SECURITY.md#torchscript-models).
+
 | [`get_inline_skeleton`](generated/torch.utils.model_dump.get_inline_skeleton.html#torch.utils.model_dump.get_inline_skeleton) | Get a fully-inlined skeleton of the frontend. |
 | --- | --- |
 | [`get_model_info`](generated/torch.utils.model_dump.get_model_info.html#torch.utils.model_dump.get_model_info) | Get JSON-friendly information about a model. |
 
 | [`StorageType`](generated/torch.serialization.StorageType.html#torch.serialization.StorageType) | |
 | --- | --- |
+
+torch.version.xpu_ops_commit*: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)*
+
+Full torch-xpu-ops commit SHA used to build the XPU implementation.
+`None` for non-XPU builds or when the SHA is unavailable, including
+Python-only builds that use an external LibTorch without this metadata.

@@ -1,6 +1,6 @@
 # torch.sym_sqrt
 
-torch.sym_sqrt(*a*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/__init__.py#L1363)
+torch.sym_sqrt(*a*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/__init__.py#L1402)
 
 Return type:
 

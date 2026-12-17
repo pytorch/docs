@@ -1,11 +1,12 @@
 # torch.compiler.is_exporting
 
-torch.compiler.is_exporting()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/compiler/__init__.py#L736)
+torch.compiler.is_exporting()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/compiler/__init__.py#L773)
 
 Indicates whether we're under exporting.
 
 It's stricter than is_compiling() flag, as it would only be set to True when
-torch.export is used.
+torch.export is used. See is_compiling() for the session visibility
+semantics of the session flags.
 
 Example:
 

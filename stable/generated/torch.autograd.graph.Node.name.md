@@ -1,6 +1,6 @@
 # torch.autograd.graph.Node.name
 
-*abstract*Node.name()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/autograd/graph.py#L60)
+*abstract*Node.name()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/autograd/graph.py#L60)
 
 Return the name.
 

@@ -1,6 +1,6 @@
 # torch.fx.experimental.graph_gradual_typechecker.all_eq
 
-torch.fx.experimental.graph_gradual_typechecker.all_eq(*n*)[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/fx/experimental/graph_gradual_typechecker.py#L760)
+torch.fx.experimental.graph_gradual_typechecker.all_eq(*n*)[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/fx/experimental/graph_gradual_typechecker.py#L760)
 
 For operations where the input shape is equal to the output shape
 

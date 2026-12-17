@@ -1,6 +1,6 @@
 # torch.autograd.graph.Node.metadata
 
-*abstract*Node.metadata()[[source]](https://github.com/pytorch/pytorch/blob/v2.15.0/torch/autograd/graph.py#L86)
+*abstract*Node.metadata()[[source]](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/autograd/graph.py#L86)
 
 Return the metadata.
 
