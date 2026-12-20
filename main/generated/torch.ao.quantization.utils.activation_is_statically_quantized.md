@@ -1,6 +1,6 @@
 # activation_is_statically_quantized
 
-*class*torch.ao.quantization.utils.activation_is_statically_quantized(*qconfig*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/ao/quantization/utils.py#L280)
+*class*torch.ao.quantization.utils.activation_is_statically_quantized(*qconfig*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/ao/quantization/utils.py#L280)
 
 Given a qconfig, decide if the activation needs to be
 quantized or not, this includes quantizing to quint8, qint8 and qint32 and float16

@@ -61,7 +61,7 @@
     <link rel="canonical" href="https://docs.pytorch.org/docs/stable/generated/torch.accelerator.memory.empty_host_cache.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="torch.accelerator.memory.get_memory_info" href="torch.accelerator.memory.get_memory_info.html" />
+    <link rel="next" title="torch.accelerator.memory.get_allocator_settings" href="torch.accelerator.memory.get_allocator_settings.html" />
     <link rel="prev" title="torch.accelerator.memory.empty_cache" href="torch.accelerator.memory.empty_cache.html" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -80,7 +80,7 @@
 
 <meta name="llm:navigation-file" content="https://docs.pytorch.org/docs/stable/llms.txt">
 <meta name="llm:sitemap" content="https://docs.pytorch.org/docs/stable/sitemap.xml">
-<meta name="llm:version" content="main (2.17.0a0+gitde54147 )">
+<meta name="llm:version" content="main (2.17.0a0+git1069c6a )">
 <meta name="llm:project" content="PyTorch">
 <meta name="llm:page-type" content="api">
 <link rel="alternate" type="text/plain" href="https://docs.pytorch.org/docs/stable/llms.txt" title="LLM Navigation Guide">
@@ -186,7 +186,7 @@
   fbq('track', 'PageView');
 </script>
 <script>
-  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+gitde54147 )');
+  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git1069c6a )');
 </script>
 <noscript>
   <img height="1" width="1" src="https://www.facebook.com/tr?id=243028289693773&ev=PageView&noscript=1" />
@@ -3106,7 +3106,9 @@ document.write(`
 <li class="toctree-l2"><a class="reference internal" href="torch.accelerator.Graph.html">Graph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torch.accelerator.memory.empty_cache.html">torch.accelerator.memory.empty_cache</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">torch.accelerator.memory.empty_host_cache</a></li>
+<li class="toctree-l2"><a class="reference internal" href="torch.accelerator.memory.get_allocator_settings.html">torch.accelerator.memory.get_allocator_settings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torch.accelerator.memory.get_memory_info.html">torch.accelerator.memory.get_memory_info</a></li>
+<li class="toctree-l2"><a class="reference internal" href="torch.accelerator.memory.ipc_collect.html">torch.accelerator.memory.ipc_collect</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torch.accelerator.memory.max_memory_allocated.html">torch.accelerator.memory.max_memory_allocated</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torch.accelerator.memory.max_memory_reserved.html">torch.accelerator.memory.max_memory_reserved</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torch.accelerator.memory.memory_allocated.html">torch.accelerator.memory.memory_allocated</a></li>
@@ -3114,6 +3116,7 @@ document.write(`
 <li class="toctree-l2"><a class="reference internal" href="torch.accelerator.memory.memory_stats.html">torch.accelerator.memory.memory_stats</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torch.accelerator.memory.reset_accumulated_memory_stats.html">torch.accelerator.memory.reset_accumulated_memory_stats</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torch.accelerator.memory.reset_peak_memory_stats.html">torch.accelerator.memory.reset_peak_memory_stats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="torch.accelerator.memory.set_allocator_settings.html">torch.accelerator.memory.set_allocator_settings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torch.accelerator.random.get_rng_state.html">torch.accelerator.random.get_rng_state</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torch.accelerator.random.get_rng_state_all.html">torch.accelerator.random.get_rng_state_all</a></li>
 <li class="toctree-l2"><a class="reference internal" href="torch.accelerator.random.initial_seed.html">torch.accelerator.random.initial_seed</a></li>
@@ -3286,7 +3289,7 @@ document.write(`
 <h1>torch.accelerator.memory.empty_host_cache<a class="headerlink" href="#torch-accelerator-memory-empty-host-cache" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="torch.accelerator.memory.empty_host_cache">
-<span class="sig-prename descclassname"><span class="pre">torch.accelerator.memory.</span></span><span class="sig-name descname"><span class="pre">empty_host_cache</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/accelerator/memory.py#L36"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.accelerator.memory.empty_host_cache" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">torch.accelerator.memory.</span></span><span class="sig-name descname"><span class="pre">empty_host_cache</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/accelerator/memory.py#L101"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.accelerator.memory.empty_host_cache" title="Link to this definition">#</a></dt>
 <dd><p>Release all unoccupied cached host (pinned) memory currently held by the host caching
 allocator so that it can be used by other applications.</p>
 <div class="admonition note">
@@ -3357,11 +3360,11 @@ allocator so that it can be used by other applications.</p>
       </div>
     </a>
     <a class="right-next"
-       href="torch.accelerator.memory.get_memory_info.html"
+       href="torch.accelerator.memory.get_allocator_settings.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">torch.accelerator.memory.get_memory_info</p>
+        <p class="prev-next-title">torch.accelerator.memory.get_allocator_settings</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -3396,11 +3399,11 @@ allocator so that it can be used by other applications.</p>
       </div>
     </a>
     <a class="right-next"
-       href="torch.accelerator.memory.get_memory_info.html"
+       href="torch.accelerator.memory.get_allocator_settings.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">torch.accelerator.memory.get_memory_info</p>
+        <p class="prev-next-title">torch.accelerator.memory.get_allocator_settings</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

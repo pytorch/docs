@@ -128,8 +128,11 @@ counterpart on [`torch.cuda.CUDAGraph`](generated/torch.cuda.CUDAGraph.html#torc
 replaces small memset nodes - what `zero_()` on a small dense tensor records - with
 fill-kernel nodes, which can replay faster inside a graph of kernels.
 [`torch.cuda.graphs.rewrite_d2d_memcpys()`](generated/torch.cuda.graphs.rewrite_d2d_memcpys.html#torch.cuda.graphs.rewrite_d2d_memcpys) replaces intra-device 1-D device-to-device
-memcpy nodes with single-kernel copy nodes, avoiding CUDA's 2-exec-node lowering while
-keeping host, peer-to-peer, and multicast copies on copy engines. Both are opt-in: register
+memcpy nodes (and, with `cuda-bindings >= 13.5` on CUDA 13.5+ drivers, `flags == 0`
+local copies inside `MEMCPY_BATCH` nodes from `cudaMemcpyWithAttributesAsync` /
+`cudaMemcpyBatchAsync` as a per-entry chain of copy kernels) with single-kernel copy
+nodes, avoiding CUDA's 2-exec-node lowering while keeping host, peer-to-peer, multicast,
+and `PreferOverlapWithCompute` copies on copy engines. Both are opt-in: register
 them on the graphs, or globally in the application, that were measured to benefit.
 
 | [`register_graph_capture_start_hook`](generated/torch.cuda.graphs.register_graph_capture_start_hook.html#torch.cuda.graphs.register_graph_capture_start_hook) | Register a hook run with each CUDA graph as its capture begins. |
@@ -318,7 +321,7 @@ This package adds support for device memory management implemented in CUDA.
 | --- | --- |
 | [`caching_allocator_enable`](generated/torch.cuda.memory.caching_allocator_enable.html#torch.cuda.memory.caching_allocator_enable) | Enable or disable the CUDA memory allocator. |
 
-*class*torch.cuda.use_mem_pool(*pool*, *device=None*, ***, *no_grow=False*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/memory.py#L1922)
+*class*torch.cuda.use_mem_pool(*pool*, *device=None*, ***, *no_grow=False*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/memory.py#L1922)
 
 A context manager that routes allocations to a given pool.
 
@@ -359,7 +362,7 @@ Contexts that route pinned memory must be exited in reverse order, on
 the thread that entered them; otherwise exiting raises an error and
 changes nothing.
 
-torch.cuda.nccl.version()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/nccl.py#L35)
+torch.cuda.nccl.version()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/nccl.py#L35)
 
 Returns the version of the NCCL.
 
@@ -534,6 +537,6 @@ cover ownership and cleanup behavior.
 | [`get_num_sms_per_locality_domain`](generated/torch.cuda.green_contexts.get_num_sms_per_locality_domain.html#torch.cuda.green_contexts.get_num_sms_per_locality_domain) | Return CUDA's nominal SM count per locality domain, excluding supplemental SMs. |
 | [`is_localization_supported`](generated/torch.cuda.green_contexts.is_localization_supported.html#torch.cuda.green_contexts.is_localization_supported) | Return whether the software supports localization on a multi-domain GPU. |
 
-torch.cuda.nccl.is_available(*tensors*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/nccl.py#L14)
+torch.cuda.nccl.is_available(*tensors*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/nccl.py#L14)
 
 This package adds support for NVIDIA Tools Extension (NVTX) used in profiling.

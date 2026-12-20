@@ -80,7 +80,7 @@
 
 <meta name="llm:navigation-file" content="https://docs.pytorch.org/docs/stable/llms.txt">
 <meta name="llm:sitemap" content="https://docs.pytorch.org/docs/stable/sitemap.xml">
-<meta name="llm:version" content="main (2.17.0a0+gitde54147 )">
+<meta name="llm:version" content="main (2.17.0a0+git1069c6a )">
 <meta name="llm:project" content="PyTorch">
 <meta name="llm:page-type" content="api">
 <link rel="alternate" type="text/plain" href="https://docs.pytorch.org/docs/stable/llms.txt" title="LLM Navigation Guide">
@@ -186,7 +186,7 @@
   fbq('track', 'PageView');
 </script>
 <script>
-  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+gitde54147 )');
+  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git1069c6a )');
 </script>
 <noscript>
   <img height="1" width="1" src="https://www.facebook.com/tr?id=243028289693773&ev=PageView&noscript=1" />
@@ -3394,17 +3394,24 @@ document.write(`
 <h1>torch.cuda.graphs.rewrite_d2d_memcpys<a class="headerlink" href="#torch-cuda-graphs-rewrite-d2d-memcpys" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="torch.cuda.graphs.rewrite_d2d_memcpys">
-<span class="sig-prename descclassname"><span class="pre">torch.cuda.graphs.</span></span><span class="sig-name descname"><span class="pre">rewrite_d2d_memcpys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L654"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.cuda.graphs.rewrite_d2d_memcpys" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">torch.cuda.graphs.</span></span><span class="sig-name descname"><span class="pre">rewrite_d2d_memcpys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L925"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.cuda.graphs.rewrite_d2d_memcpys" title="Link to this definition">#</a></dt>
 <dd><p>Return a capture-end hook that replaces intra-device 1-D device-to-device
 memcpy nodes in the captured graph with single-kernel copy nodes, keeping their
 dependencies, edge data and <code class="docutils literal notranslate"><span class="pre">mark_kernels</span></code> annotations.</p>
-<p>CUDA graph instantiation normally lowers each intra-device D2D memcpy node to two
+<p>CUDA graph instantiation normally lowers each intra-device D2D memcpy node (and
+each <code class="docutils literal notranslate"><span class="pre">flags</span> <span class="pre">==</span> <span class="pre">0</span></code> local D2D entry of a <code class="docutils literal notranslate"><span class="pre">CU_GRAPH_NODE_TYPE_MEMCPY_BATCH</span></code> node
+from <code class="docutils literal notranslate"><span class="pre">cudaMemcpyWithAttributesAsync</span></code> / <code class="docutils literal notranslate"><span class="pre">cudaMemcpyBatchAsync</span></code>) to two
 executable compute-kernel nodes (marking the second inactive when unused, which
 still adds launch overhead and breaks 1-to-1 CUPTI attribution). Replacing local
-D2D memcpy nodes with a single copy kernel avoids the 2-node expansion while
-leaving host transfers, peer-to-peer transfers (including cross-host MNNVL peer
-GPU-0 imports), multicast mappings, overlapping ranges, and 2-D/3-D copies on the
-original memcpy nodes.</p>
+D2D copies with a single copy kernel avoids the 2-node expansion while leaving
+host transfers, peer-to-peer transfers (including cross-host MNNVL peer GPU-0
+imports), multicast mappings, <code class="docutils literal notranslate"><span class="pre">PreferOverlapWithCompute</span></code> copies (<code class="docutils literal notranslate"><span class="pre">flags</span> <span class="pre">!=</span> <span class="pre">0</span></code>),
+overlapping ranges, and 2-D/3-D copies on the original memcpy nodes. A multi-entry
+<code class="docutils literal notranslate"><span class="pre">MEMCPY_BATCH</span></code> node is replaced by a per-entry chain of copy kernels (linked with
+<code class="docutils literal notranslate"><span class="pre">CU_GRAPH_KERNEL_NODE_PORT_LAUNCH_ORDER</span></code> on <code class="docutils literal notranslate"><span class="pre">sm_90+</span></code>). When a <code class="docutils literal notranslate"><span class="pre">MEMCPY_BATCH</span></code>
+node mixes eligible local <code class="docutils literal notranslate"><span class="pre">flags</span> <span class="pre">==</span> <span class="pre">0</span></code> entries with ineligible ones, the eligible
+entries are split out as a kernel chain in parallel with the batch node, which is
+shrunk in place to retain the rest.</p>
 <p>Nothing registers this hook by default. Register it on the graphs that should be
 rewritten with <a class="reference internal" href="torch.cuda.graphs.CUDAGraph.html#torch.cuda.graphs.CUDAGraph.register_capture_end_hook" title="torch.cuda.graphs.CUDAGraph.register_capture_end_hook"><code class="xref py py-meth docutils literal notranslate"><span class="pre">CUDAGraph.register_capture_end_hook()</span></code></a>, or for every graph of
 the process with <a class="reference internal" href="torch.cuda.graphs.register_graph_capture_end_hook.html#torch.cuda.graphs.register_graph_capture_end_hook" title="torch.cuda.graphs.register_graph_capture_end_hook"><code class="xref py py-func docutils literal notranslate"><span class="pre">register_graph_capture_end_hook()</span></code></a>:</p>
@@ -3412,15 +3419,17 @@ the process with <a class="reference internal" href="torch.cuda.graphs.register_
 <span class="n">g</span><span class="o">.</span><span class="n">register_capture_end_hook</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">graphs</span><span class="o">.</span><span class="n">rewrite_d2d_memcpys</span><span class="p">())</span>
 </pre></div>
 </div>
-<p>Nodes inside child or conditional graphs are left alone. Ineligible copies (host,
-peer-to-peer, multicast, overlapping, or 2-D/3-D) are left on the original memcpy
-nodes; an eligible node that cannot be rewritten raises (for example, a graph
-holding memory allocation or free nodes forbids node destruction). Annotations are
-carried over when captured with <code class="docutils literal notranslate"><span class="pre">enable_annotations=True</span></code>. Memcpy nodes captured
-on a green-context stream are neither detected nor supported.</p>
+<p>Nodes inside child or conditional graphs are left alone. Eligibility is determined
+from pointer attributes (not <code class="docutils literal notranslate"><span class="pre">cudaMemcpyKind</span></code>). Graphs containing both memcpy
+(or <code class="docutils literal notranslate"><span class="pre">MEMCPY_BATCH</span></code>) nodes and memory allocation or free nodes raise
+<a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeError</span></code></a> before mutating the graph; other driver errors during node
+replacement roll back the current node and raise <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeError</span></code></a>. Annotations
+are carried over when captured with <code class="docutils literal notranslate"><span class="pre">enable_annotations=True</span></code>. Memcpy nodes
+captured on a green-context stream are neither detected nor supported.</p>
 <p>Requires Linux with DMA-BUF support (<code class="docutils literal notranslate"><span class="pre">CU_DEVICE_ATTRIBUTE_DMA_BUF_SUPPORTED</span></code>),
-the cuda-bindings package (13.2 or newer), and a CUDA 13.2 or newer driver; raises
-<a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeError</span></code></a> otherwise.</p>
+the cuda-bindings package (13.2 or newer; 13.5 or newer to rewrite
+<code class="docutils literal notranslate"><span class="pre">MEMCPY_BATCH</span></code> nodes), and a CUDA 13.2 or newer driver (13.5 or newer for
+<code class="docutils literal notranslate"><span class="pre">MEMCPY_BATCH</span></code>); raises <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeError</span></code></a> otherwise.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>This API is in beta and may change in future releases.</p>
@@ -3788,7 +3797,7 @@ the cuda-bindings package (13.2 or newer), and a CUDA 13.2 or newer driver; rais
        "headline": "torch.cuda.graphs.rewrite_d2d_memcpys",
        "description": "PyTorch Documentation. Explore PyTorch, an open-source machine learning library that accelerates the path from research prototyping to production deployment.",
        "url": "/generated/torch.cuda.graphs.rewrite_d2d_memcpys.html",
-       "articleBody": "torch.cuda.graphs.rewrite_d2d_memcpys# torch.cuda.graphs.rewrite_d2d_memcpys()[source]# Return a capture-end hook that replaces intra-device 1-D device-to-device memcpy nodes in the captured graph with single-kernel copy nodes, keeping their dependencies, edge data and mark_kernels annotations. CUDA graph instantiation normally lowers each intra-device D2D memcpy node to two executable compute-kernel nodes (marking the second inactive when unused, which still adds launch overhead and breaks 1-to-1 CUPTI attribution). Replacing local D2D memcpy nodes with a single copy kernel avoids the 2-node expansion while leaving host transfers, peer-to-peer transfers (including cross-host MNNVL peer GPU-0 imports), multicast mappings, overlapping ranges, and 2-D/3-D copies on the original memcpy nodes. Nothing registers this hook by default. Register it on the graphs that should be rewritten with CUDAGraph.register_capture_end_hook(), or for every graph of the process with register_graph_capture_end_hook(): g = torch.cuda.CUDAGraph() g.register_capture_end_hook(torch.cuda.graphs.rewrite_d2d_memcpys()) Nodes inside child or conditional graphs are left alone. Ineligible copies (host, peer-to-peer, multicast, overlapping, or 2-D/3-D) are left on the original memcpy nodes; an eligible node that cannot be rewritten raises (for example, a graph holding memory allocation or free nodes forbids node destruction). Annotations are carried over when captured with enable_annotations=True. Memcpy nodes captured on a green-context stream are neither detected nor supported. Requires Linux with DMA-BUF support (CU_DEVICE_ATTRIBUTE_DMA_BUF_SUPPORTED), the cuda-bindings package (13.2 or newer), and a CUDA 13.2 or newer driver; raises RuntimeError otherwise. Warning This API is in beta and may change in future releases. Return type: Callable[[CUDAGraph], None]",
+       "articleBody": "torch.cuda.graphs.rewrite_d2d_memcpys# torch.cuda.graphs.rewrite_d2d_memcpys()[source]# Return a capture-end hook that replaces intra-device 1-D device-to-device memcpy nodes in the captured graph with single-kernel copy nodes, keeping their dependencies, edge data and mark_kernels annotations. CUDA graph instantiation normally lowers each intra-device D2D memcpy node (and each flags == 0 local D2D entry of a CU_GRAPH_NODE_TYPE_MEMCPY_BATCH node from cudaMemcpyWithAttributesAsync / cudaMemcpyBatchAsync) to two executable compute-kernel nodes (marking the second inactive when unused, which still adds launch overhead and breaks 1-to-1 CUPTI attribution). Replacing local D2D copies with a single copy kernel avoids the 2-node expansion while leaving host transfers, peer-to-peer transfers (including cross-host MNNVL peer GPU-0 imports), multicast mappings, PreferOverlapWithCompute copies (flags != 0), overlapping ranges, and 2-D/3-D copies on the original memcpy nodes. A multi-entry MEMCPY_BATCH node is replaced by a per-entry chain of copy kernels (linked with CU_GRAPH_KERNEL_NODE_PORT_LAUNCH_ORDER on sm_90+). When a MEMCPY_BATCH node mixes eligible local flags == 0 entries with ineligible ones, the eligible entries are split out as a kernel chain in parallel with the batch node, which is shrunk in place to retain the rest. Nothing registers this hook by default. Register it on the graphs that should be rewritten with CUDAGraph.register_capture_end_hook(), or for every graph of the process with register_graph_capture_end_hook(): g = torch.cuda.CUDAGraph() g.register_capture_end_hook(torch.cuda.graphs.rewrite_d2d_memcpys()) Nodes inside child or conditional graphs are left alone. Eligibility is determined from pointer attributes (not cudaMemcpyKind). Graphs containing both memcpy (or MEMCPY_BATCH) nodes and memory allocation or free nodes raise RuntimeError before mutating the graph; other driver errors during node replacement roll back the current node and raise RuntimeError. Annotations are carried over when captured with enable_annotations=True. Memcpy nodes captured on a green-context stream are neither detected nor supported. Requires Linux with DMA-BUF support (CU_DEVICE_ATTRIBUTE_DMA_BUF_SUPPORTED), the cuda-bindings package (13.2 or newer; 13.5 or newer to rewrite MEMCPY_BATCH nodes), and a CUDA 13.2 or newer driver (13.5 or newer for MEMCPY_BATCH); raises RuntimeError otherwise. Warning This API is in beta and may change in future releases. Return type: Callable[[CUDAGraph], None]",
        "author": {
          "@type": "Organization",
          "name": "PyTorch Contributors",

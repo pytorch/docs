@@ -1,0 +1,6 @@
+﻿torch.accelerator.memory.get\_allocator\_settings
+=================================================
+
+.. currentmodule:: torch.accelerator.memory
+
+.. autofunction:: get_allocator_settings

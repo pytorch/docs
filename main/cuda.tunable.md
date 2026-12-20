@@ -196,11 +196,11 @@ Use the C++ or Python APIs instead.
 
 ## API Reference
 
-torch.cuda.tunable.enable(*val=True*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L251)
+torch.cuda.tunable.enable(*val=True*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L251)
 
 This is the big on/off switch for all TunableOp implementations.
 
-torch.cuda.tunable.is_enabled()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L256)
+torch.cuda.tunable.is_enabled()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L256)
 
 Returns whether the TunableOp feature is enabled.
 
@@ -208,7 +208,7 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-torch.cuda.tunable.is_managed()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L261)
+torch.cuda.tunable.is_managed()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L261)
 
 Returns whether this process uses managed TunableOp.
 
@@ -230,14 +230,14 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-torch.cuda.tunable.tuning_enable(*val=True*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L280)
+torch.cuda.tunable.tuning_enable(*val=True*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L280)
 
 Enable tuning of TunableOp implementations.
 
 When enabled, if a tuned entry isn't found, run the tuning step and record
 the entry.
 
-torch.cuda.tunable.tuning_is_enabled()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L289)
+torch.cuda.tunable.tuning_is_enabled()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L289)
 
 Returns whether TunableOp implementations can be tuned.
 
@@ -245,13 +245,13 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-torch.cuda.tunable.record_untuned_enable(*val=True*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L294)
+torch.cuda.tunable.record_untuned_enable(*val=True*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L294)
 
 Enable recording untuned TunableOp operations for offline tuning.
 
 When enabled, if a tuned entry isn't found, write it to the untuned file.
 
-torch.cuda.tunable.record_untuned_is_enabled()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L302)
+torch.cuda.tunable.record_untuned_is_enabled()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L302)
 
 Returns whether TunableOp operations are recorded for offline tuning.
 
@@ -259,14 +259,14 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-torch.cuda.tunable.set_max_tuning_duration(*duration*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L384)
+torch.cuda.tunable.set_max_tuning_duration(*duration*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L384)
 
 Set max time in milliseconds to spend tuning a given solution.
 
 If both max tuning duration and iterations are set, the smaller of the two
 will be honored. At minimum 1 tuning iteration will always be run.
 
-torch.cuda.tunable.get_max_tuning_duration()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L393)
+torch.cuda.tunable.get_max_tuning_duration()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L393)
 
 Get max time to spend tuning a given solution.
 
@@ -274,14 +274,14 @@ Return type:
 
 [int](https://docs.python.org/3/builtins/functions.html#int)
 
-torch.cuda.tunable.set_max_tuning_iterations(*iterations*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L398)
+torch.cuda.tunable.set_max_tuning_iterations(*iterations*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L398)
 
 Set max number of iterations to spend tuning a given solution.
 
 If both max tuning duration and iterations are set, the smaller of the two
 will be honored. At minimum 1 tuning iteration will always be run.
 
-torch.cuda.tunable.get_max_tuning_iterations()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L407)
+torch.cuda.tunable.get_max_tuning_iterations()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L407)
 
 Get max iterations to spend tuning a given solution.
 
@@ -289,13 +289,13 @@ Return type:
 
 [int](https://docs.python.org/3/builtins/functions.html#int)
 
-torch.cuda.tunable.set_cublaslt_requested_algo_count(*count*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L412)
+torch.cuda.tunable.set_cublaslt_requested_algo_count(*count*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L412)
 
 Set the number of cuBLASLt heuristic algorithms to request on CUDA.
 
 Values less than 1 are clamped to 1.
 
-torch.cuda.tunable.get_cublaslt_requested_algo_count()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L420)
+torch.cuda.tunable.get_cublaslt_requested_algo_count()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L420)
 
 Get the number of cuBLASLt heuristic algorithms requested on CUDA.
 
@@ -303,7 +303,7 @@ Return type:
 
 [int](https://docs.python.org/3/builtins/functions.html#int)
 
-torch.cuda.tunable.set_filename(*filename*, *insert_device_ordinal=False*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L497)
+torch.cuda.tunable.set_filename(*filename*, *insert_device_ordinal=False*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L497)
 
 Set the filename to use for input/output of tuning results.
 
@@ -311,7 +311,7 @@ If `insert_device_ordinal` is `True` then the current device ordinal
 will be added to the given filename automatically. This can be used in a
 1-process-per-gpu scenario to ensure all processes write to a separate file.
 
-torch.cuda.tunable.get_filename()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L507)
+torch.cuda.tunable.get_filename()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L507)
 
 Get the results filename.
 
@@ -319,7 +319,7 @@ Return type:
 
 [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-torch.cuda.tunable.get_results()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L512)
+torch.cuda.tunable.get_results()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L512)
 
 Return all TunableOp results.
 
@@ -327,7 +327,7 @@ Return type:
 
 [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str), [float](https://docs.python.org/3/builtins/functions.html#float)]
 
-torch.cuda.tunable.get_validators()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L517)
+torch.cuda.tunable.get_validators()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L517)
 
 Return the TunableOp validators.
 
@@ -335,7 +335,7 @@ Return type:
 
 [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-torch.cuda.tunable.read_file(*filename=None*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L522)
+torch.cuda.tunable.read_file(*filename=None*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L522)
 
 Read results from a TunableOp CSV file.
 
@@ -345,21 +345,21 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-torch.cuda.tunable.tune_gemm_in_file(*filename*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L563)
+torch.cuda.tunable.tune_gemm_in_file(*filename*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L563)
 
 tune GEMM in file.
 
-torch.cuda.tunable.mgpu_tune_gemm_in_file(*filename_pattern*, *num_gpus*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L1195)
+torch.cuda.tunable.mgpu_tune_gemm_in_file(*filename_pattern*, *num_gpus*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L1195)
 
 Process one or more files and distribute work over one or more GPUs.
 
-torch.cuda.tunable.set_rotating_buffer_size(*buffer_size*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L532)
+torch.cuda.tunable.set_rotating_buffer_size(*buffer_size*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L532)
 
 Set rotating buffer size to this value in MB, if the buffer size is greater than zero.
 
 If less than zero, query L2 cache size. If equal to zero, means deactivate rotating buffer.
 
-torch.cuda.tunable.get_rotating_buffer_size()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L540)
+torch.cuda.tunable.get_rotating_buffer_size()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L540)
 
 Get the rotating buffer size in bytes.
 
@@ -370,11 +370,11 @@ Return type:
 
 [int](https://docs.python.org/3/builtins/functions.html#int)
 
-torch.cuda.tunable.set_numerical_check_tolerances(*enable*, *atol=1e-05*, *rtol=1e-05*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L549)
+torch.cuda.tunable.set_numerical_check_tolerances(*enable*, *atol=1e-05*, *rtol=1e-05*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L549)
 
 Set the atol and rtol values in numeric check
 
-torch.cuda.tunable.dynamic_dims_mask(*M=False*, *N=False*, *K=False*, *BATCH=False*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L477)
+torch.cuda.tunable.dynamic_dims_mask(*M=False*, *N=False*, *K=False*, *BATCH=False*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L477)
 
 Context manager that wraps a scope with a per-call dynamic-dims mask.
 
@@ -386,7 +386,7 @@ Return type:
 
 [*Iterator*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[None]
 
-torch.cuda.tunable.wildcard_fallback_enable(*val=True*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L307)
+torch.cuda.tunable.wildcard_fallback_enable(*val=True*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L307)
 
 Enable wildcard fallback for TunableOp runtime dispatch.
 
@@ -396,7 +396,7 @@ only exact concrete lookups are performed, matching pre-wildcard behavior.
 
 Also settable via `PYTORCH_TUNABLEOP_WILDCARD_FALLBACK=1`.
 
-torch.cuda.tunable.wildcard_fallback_is_enabled()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/tunable.py#L319)
+torch.cuda.tunable.wildcard_fallback_is_enabled()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/tunable.py#L319)
 
 Returns whether wildcard fallback is enabled for TunableOp dispatch.
 

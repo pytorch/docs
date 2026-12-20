@@ -1,6 +1,6 @@
 # torch.Tensor.to_sparse_coo
 
-Tensor.to_sparse_coo()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/_tensor.py#L1406)
+Tensor.to_sparse_coo()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/_tensor.py#L1406)
 
 Convert a tensor to [coordinate format](../sparse.html#sparse-coo-docs).
 

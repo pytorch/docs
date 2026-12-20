@@ -1,6 +1,6 @@
 # torch.fx.experimental.migrate_gradual_types.constraint_generator.broadcasting_inference_rule
 
-torch.fx.experimental.migrate_gradual_types.constraint_generator.broadcasting_inference_rule(*n*, *symbols*, *constraints*, *counter*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/fx/experimental/migrate_gradual_types/constraint_generator.py#L1183)
+torch.fx.experimental.migrate_gradual_types.constraint_generator.broadcasting_inference_rule(*n*, *symbols*, *constraints*, *counter*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/fx/experimental/migrate_gradual_types/constraint_generator.py#L1183)
 
 Return type:
 

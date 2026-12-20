@@ -1,6 +1,6 @@
 # CUDAGraph
 
-*class*torch.cuda.CUDAGraph(*keep_graph=False*, *num_rng_states=8*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L879)
+*class*torch.cuda.CUDAGraph(*keep_graph=False*, *num_rng_states=8*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1159)
 
 Wrapper around a CUDA graph.
 
@@ -37,7 +37,7 @@ Warning
 
 This API is in beta and may change in future releases.
 
-capture_begin(*pool=None*, *capture_error_mode='global'*, *check_input_liveness=False*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1190)
+capture_begin(*pool=None*, *capture_error_mode='global'*, *check_input_liveness=False*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1470)
 
 Begin capturing CUDA work on the current stream.
 
@@ -67,7 +67,7 @@ Note
 Custom CUDA kernels added outside PyTorch (e.g., via cuLaunchKernel or DLPack) are not
 tracked by this mechanism.
 
-capture_end()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1260)
+capture_end()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1540)
 
 End CUDA graph capture on the current stream.
 
@@ -77,19 +77,19 @@ Typically, you shouldn't call `capture_end` yourself.
 Use [`graph`](torch.cuda.graph.html#torch.cuda.graph) or [`make_graphed_callables()`](torch.cuda.make_graphed_callables.html#torch.cuda.make_graphed_callables),
 which call `capture_end` internally.
 
-capture_end_post()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1252)
+capture_end_post()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1532)
 
 Finalize a capture started by `capture_end_pre()`: destroy the
 template when `keep_graph=False` (the graph must already be
 instantiated; `capture_end()` and the context manager do so).
 
-capture_end_pre()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1243)
+capture_end_pre()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1523)
 
 End capture but do not finalize: leaves the captured `cudaGraph_t`
 live (for both `keep_graph` modes) so it can be inspected before
 `capture_end_post()` instantiates and/or destroys it.
 
-debug_dump(*debug_path*, ***, *verbose=True*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1417)
+debug_dump(*debug_path*, ***, *verbose=True*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1697)
 
 Dump the captured graph to `debug_path` in Graphviz DOT format.
 
@@ -102,13 +102,13 @@ Parameters:
 - **debug_path** (*required*) - Path to dump the graph to.
 - **verbose** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) - If `True` (default), use the most verbose DOT output.
 
-enable_debug_mode()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1409)
+enable_debug_mode()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1689)
 
 Retain the captured graph (equivalent to `keep_graph=True`) so it
 can be inspected, e.g. via `debug_dump()`. Kept for backward
 compatibility.
 
-get_graph_data()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1452)
+get_graph_data()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1732)
 
 Return a dictionary describing the graph's topology and node metadata.
 
@@ -181,8 +181,11 @@ node indices into `nodes` (the same relation `dependencies` /
 annotation: `from_port` / `to_port` / `type` as ints. All zero
 is an ordinary full-serialization edge. A nonzero `from_port` or a
 `type` of 1 (`cudaGraphDependencyTypeProgrammatic`) marks a
-programmatic edge whose semantics reachability alone cannot express,
-so passes that rewrite the graph must leave such edges alone.
+non-default ordering edge (for example, the
+`CU_GRAPH_KERNEL_NODE_PORT_LAUNCH_ORDER` edges created by
+`rewrite_d2d_memcpys()`) whose semantics reachability alone cannot
+express, so graph rewrite passes must preserve or account for such edge
+data rather than replacing it with plain completion edges.
 
 This structure is useful for inspecting a profiler trace and
 establishing whether a particular dependency observed in the profile
@@ -200,7 +203,7 @@ Return type:
 
 [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-instantiate()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1285)
+instantiate()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1565)
 
 Instantiate the CUDA graph. Will be called by
 `capture_end` if `keep_graph=False`, or by `replay` if
@@ -208,7 +211,7 @@ Instantiate the CUDA graph. Will be called by
 explicitly called. Does not destroy the cudaGraph_t returned
 by `raw_cuda_graph`.
 
-pool()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1387)
+pool()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1667)
 
 Return an opaque token representing the id of this graph's memory pool.
 
@@ -219,7 +222,7 @@ Return type:
 
 _POOL_HANDLE
 
-pools()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1395)
+pools()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1675)
 
 Return opaque tokens for all memory pools retained by this graph.
 
@@ -227,7 +230,7 @@ Return type:
 
 [list](https://docs.python.org/3/builtins/stdtypes.html#list)[_POOL_HANDLE]
 
-raw_cuda_graph()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1430)
+raw_cuda_graph()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1710)
 
 Returns the underlying cudaGraph_t. The template must be live: this
 requires `keep_graph=True` (it persists after `capture_end`), or
@@ -240,7 +243,7 @@ Return type:
 
 [int](https://docs.python.org/3/builtins/functions.html#int)
 
-raw_cuda_graph_exec()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1440)
+raw_cuda_graph_exec()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1720)
 
 Return the currently installed cudaGraphExec_t.
 
@@ -255,7 +258,7 @@ Return type:
 
 [int](https://docs.python.org/3/builtins/functions.html#int)
 
-register_capture_end_hook(*hook*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1012)
+register_capture_end_hook(*hook*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1292)
 
 Register `hook(graph)` to run when capture ends, after capture
 completes but before the graph is finalized. The captured `cudaGraph_t`
@@ -274,7 +277,7 @@ Return type:
 
 RemovableHandle
 
-register_capture_start_hook(*hook*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L994)
+register_capture_start_hook(*hook*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1274)
 
 Register `hook(graph)` to run when capture begins on this graph, right
 after capture is under way on the current stream. Hooks fire in registration
@@ -290,7 +293,7 @@ Return type:
 
 RemovableHandle
 
-register_destroy_callback(*cb*, ***, *synchronize_before_release=False*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1088)
+register_destroy_callback(*cb*, ***, *synchronize_before_release=False*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1368)
 
 Register `cb()` to run when this graph is destroyed (finalized) or
 explicitly `reset()`, just before its CUDA resources are freed.
@@ -313,7 +316,7 @@ Return type:
 
 RemovableHandle
 
-register_post_instantiate_hook(*hook*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1034)
+register_post_instantiate_hook(*hook*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1314)
 
 Register `hook(graph)` to run after each instantiation (including
 re-instantiation, which produces a fresh exec graph). The instantiated
@@ -325,7 +328,7 @@ Return type:
 
 RemovableHandle
 
-register_replay_end_hook(*hook*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1068)
+register_replay_end_hook(*hook*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1348)
 
 Register `hook(graph)` to run at the end of every `replay()`,
 just after the graph is launched. The launch is asynchronous, so the hook
@@ -342,7 +345,7 @@ Return type:
 
 RemovableHandle
 
-register_replay_start_hook(*hook*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1049)
+register_replay_start_hook(*hook*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1329)
 
 Register `hook(graph)` to run at the start of every `replay()`,
 just before the graph is launched (after any on-demand instantiation, so
@@ -359,18 +362,18 @@ Return type:
 
 RemovableHandle
 
-replay()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1334)
+replay()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1614)
 
 Replay the CUDA work captured by this graph.
 
 When replaying on a different stream, first make that stream wait for
 any work queued on the capture stream before capture began.
 
-reset()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1365)
+reset()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1645)
 
 Delete the graph currently held by this instance.
 
-retain_object(*obj*, ***, *synchronize_before_release=False*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1119)
+retain_object(*obj*, ***, *synchronize_before_release=False*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1399)
 
 Keep `obj` alive for this graph's current capture cycle and release
 it when the graph is destroyed (finalized) or explicitly `reset()`.
@@ -389,7 +392,7 @@ Return type:
 
 RemovableHandle
 
-set_raw_cuda_graph_exec(*graph_exec*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/cuda/graphs.py#L1295)
+set_raw_cuda_graph_exec(*graph_exec*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/cuda/graphs.py#L1575)
 
 Adopt an externally instantiated executable for this CUDA graph.
 

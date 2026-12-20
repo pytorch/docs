@@ -51,7 +51,9 @@ This package introduces support for the current [accelerator](torch.html#acceler
 | [`empty_cache`](generated/torch.accelerator.memory.empty_cache.html#torch.accelerator.memory.empty_cache) | Release all unoccupied cached memory currently held by the caching allocator so that those can be used in other applications. |
 | --- | --- |
 | [`empty_host_cache`](generated/torch.accelerator.memory.empty_host_cache.html#torch.accelerator.memory.empty_host_cache) | Release all unoccupied cached host (pinned) memory currently held by the host caching allocator so that it can be used by other applications. |
+| [`get_allocator_settings`](generated/torch.accelerator.memory.get_allocator_settings.html#torch.accelerator.memory.get_allocator_settings) | Return the caching allocator options in effect, including defaults. |
 | [`get_memory_info`](generated/torch.accelerator.memory.get_memory_info.html#torch.accelerator.memory.get_memory_info) | Return the current device memory information for a given device index. |
+| [`ipc_collect`](generated/torch.accelerator.memory.ipc_collect.html#torch.accelerator.memory.ipc_collect) | Force collect [accelerator](torch.html#accelerators) device memory released by IPC (Inter Process Communication). |
 | [`max_memory_allocated`](generated/torch.accelerator.memory.max_memory_allocated.html#torch.accelerator.memory.max_memory_allocated) | Return the current [accelerator](torch.html#accelerators) maximum device memory occupied by tensors in bytes for a given device index. |
 | [`max_memory_reserved`](generated/torch.accelerator.memory.max_memory_reserved.html#torch.accelerator.memory.max_memory_reserved) | Return the current [accelerator](torch.html#accelerators) maximum device memory managed by the caching allocator in bytes for a given device index. |
 | [`memory_allocated`](generated/torch.accelerator.memory.memory_allocated.html#torch.accelerator.memory.memory_allocated) | Return the current [accelerator](torch.html#accelerators) device memory occupied by tensors in bytes for a given device index. |
@@ -59,6 +61,7 @@ This package introduces support for the current [accelerator](torch.html#acceler
 | [`memory_stats`](generated/torch.accelerator.memory.memory_stats.html#torch.accelerator.memory.memory_stats) | Return a dictionary of accelerator device memory allocator statistics for a given device index. |
 | [`reset_accumulated_memory_stats`](generated/torch.accelerator.memory.reset_accumulated_memory_stats.html#torch.accelerator.memory.reset_accumulated_memory_stats) | Reset the "accumulated" (historical) stats tracked by the current [accelerator](torch.html#accelerators) memory allocator for a given device index. |
 | [`reset_peak_memory_stats`](generated/torch.accelerator.memory.reset_peak_memory_stats.html#torch.accelerator.memory.reset_peak_memory_stats) | Reset the "peak" stats tracked by the current [accelerator](torch.html#accelerators) memory allocator for a given device index. |
+| [`set_allocator_settings`](generated/torch.accelerator.memory.set_allocator_settings.html#torch.accelerator.memory.set_allocator_settings) | Set the given caching allocator options and leave the others unchanged. |
 
 ## Random Number Generator
 

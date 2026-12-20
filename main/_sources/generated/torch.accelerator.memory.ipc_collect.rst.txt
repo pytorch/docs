@@ -1,0 +1,6 @@
+﻿torch.accelerator.memory.ipc\_collect
+=====================================
+
+.. currentmodule:: torch.accelerator.memory
+
+.. autofunction:: ipc_collect

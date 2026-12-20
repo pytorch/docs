@@ -1,6 +1,6 @@
 # torch.utils.flop_counter.conv_backward_flop
 
-torch.utils.flop_counter.conv_backward_flop(*grad_out_shape*, *x_shape*, *w_shape*, *_bias*, *_stride*, *_padding*, *_dilation*, *transposed*, *_output_padding*, *_groups*, *output_mask*, *out_shape*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/utils/flop_counter.py#L316)
+torch.utils.flop_counter.conv_backward_flop(*grad_out_shape*, *x_shape*, *w_shape*, *_bias*, *_stride*, *_padding*, *_dilation*, *transposed*, *_output_padding*, *_groups*, *output_mask*, *out_shape*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/utils/flop_counter.py#L316)
 
 Return type:
 

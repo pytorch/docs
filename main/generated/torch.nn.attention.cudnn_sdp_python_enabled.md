@@ -1,6 +1,6 @@
 # torch.nn.attention.cudnn_sdp_python_enabled
 
-torch.nn.attention.cudnn_sdp_python_enabled()[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/nn/attention/__init__.py#L216)
+torch.nn.attention.cudnn_sdp_python_enabled()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/nn/attention/__init__.py#L216)
 
 Warning
 

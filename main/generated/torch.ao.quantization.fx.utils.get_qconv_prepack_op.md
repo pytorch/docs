@@ -1,6 +1,6 @@
 # get_qconv_prepack_op
 
-*class*torch.ao.quantization.fx.utils.get_qconv_prepack_op(*conv_op*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/ao/quantization/fx/utils.py#L154)
+*class*torch.ao.quantization.fx.utils.get_qconv_prepack_op(*conv_op*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/ao/quantization/fx/utils.py#L154)
 
 Return type:
 

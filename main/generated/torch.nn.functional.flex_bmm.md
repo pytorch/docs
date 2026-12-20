@@ -1,6 +1,6 @@
 # torch.nn.functional.flex_bmm
 
-torch.nn.functional.flex_bmm(*mat_a*, *mat_b*, ***, *epilogue_fn*, *kernel_options=None*)[[source]](https://github.com/pytorch/pytorch/blob/de54147e8d585ae4345cb85a785d57d1a26f8380/torch/nn/functional.py#L8053)
+torch.nn.functional.flex_bmm(*mat_a*, *mat_b*, ***, *epilogue_fn*, *kernel_options=None*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/nn/functional.py#L8125)
 
 Batched matrix multiply with a custom fusible epilogue: `epilogue_fn(torch.bmm(mat_a, mat_b))`.
 
