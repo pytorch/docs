@@ -1,6 +1,6 @@
 # torch.mps.default_stream
 
-torch.mps.default_stream()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/mps/streams.py#L138)
+torch.mps.default_stream()[[source]](https://github.com/pytorch/pytorch/blob/2a659a6cec501cdbac221e14a8d551f2cd7b31b3/torch/mps/streams.py#L138)
 
 Return the default [`Stream`](torch.mps.Stream_class.html#torch.mps.Stream).
 

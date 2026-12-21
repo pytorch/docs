@@ -1,6 +1,6 @@
 # torch.nn.functional.flex_mm
 
-torch.nn.functional.flex_mm(*mat_a*, *mat_b*, ***, *epilogue_fn*, *kernel_options=None*)[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/nn/functional.py#L8062)
+torch.nn.functional.flex_mm(*mat_a*, *mat_b*, ***, *epilogue_fn*, *kernel_options=None*)[[source]](https://github.com/pytorch/pytorch/blob/2a659a6cec501cdbac221e14a8d551f2cd7b31b3/torch/nn/functional.py#L8062)
 
 Matrix multiply with a custom fusible epilogue: `epilogue_fn(torch.mm(mat_a, mat_b))`.
 

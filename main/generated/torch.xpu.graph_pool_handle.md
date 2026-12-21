@@ -1,6 +1,6 @@
 # torch.xpu.graph_pool_handle
 
-torch.xpu.graph_pool_handle()[[source]](https://github.com/pytorch/pytorch/blob/1069c6a803ceca957febd4008595fb3cd44ce6c3/torch/xpu/graphs.py#L48)
+torch.xpu.graph_pool_handle()[[source]](https://github.com/pytorch/pytorch/blob/2a659a6cec501cdbac221e14a8d551f2cd7b31b3/torch/xpu/graphs.py#L48)
 
 Return an opaque token representing the id of a graph memory pool.
 
