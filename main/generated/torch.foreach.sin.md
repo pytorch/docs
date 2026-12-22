@@ -1,6 +1,6 @@
 # torch.foreach.sin
 
-torch.foreach.sin(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...][[source]](https://github.com/pytorch/pytorch/blob/2a659a6cec501cdbac221e14a8d551f2cd7b31b3/torch/foreach/__init__.py#L614)
+torch.foreach.sin(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...][[source]](https://github.com/pytorch/pytorch/blob/87eb9a2f79bd270bd16e132396cb123da7d8a513/torch/foreach/__init__.py#L614)
 
 Applies [`torch.sin()`](torch.sin.html#torch.sin) to each tensor in `inputs`.
 

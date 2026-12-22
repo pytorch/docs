@@ -493,5 +493,6 @@ When porting code from CUDA to XPU, you can generally replace `torch.cuda.*` API
 | Device visibility | `CUDA_VISIBLE_DEVICES` | `ZE_AFFINITY_MASK` | N/A |
 | Default stream | [`torch.cuda.default_stream()`](../generated/torch.cuda.default_stream.html#torch.cuda.default_stream) | N/A | N/A |
 | External stream | [`torch.cuda.ExternalStream`](../generated/torch.cuda.ExternalStream.html#torch.cuda.ExternalStream) | [`torch.xpu.get_stream_from_external()`](../generated/torch.xpu.get_stream_from_external.html#torch.xpu.get_stream_from_external) | N/A |
+| IPC collect | [`torch.cuda.ipc_collect()`](../generated/torch.cuda.ipc_collect.html#torch.cuda.ipc_collect) | N/A | `torch.accelerator.ipc_collect()` |
 
 If you need an API that is not yet available on XPU and has no device-agnostic equivalent, please open an issue on the [PyTorch GitHub repository](https://github.com/pytorch/pytorch/issues) so we can prioritize it.
