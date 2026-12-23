@@ -1,6 +1,6 @@
 # torch.accelerator.memory.set_allocator_settings
 
-torch.accelerator.memory.set_allocator_settings(*settings*, */*)[[source]](https://github.com/pytorch/pytorch/blob/87eb9a2f79bd270bd16e132396cb123da7d8a513/torch/accelerator/memory.py#L51)
+torch.accelerator.memory.set_allocator_settings(*settings*, */*)[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/accelerator/memory.py#L51)
 
 Set the given caching allocator options and leave the others unchanged.
 

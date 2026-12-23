@@ -1,6 +1,6 @@
 # LazyLinear
 
-*class*torch.nn.LazyLinear(*out_features*, *bias=True*, *device=None*, *dtype=None*)[[source]](https://github.com/pytorch/pytorch/blob/87eb9a2f79bd270bd16e132396cb123da7d8a513/torch/nn/modules/linear.py#L259)
+*class*torch.nn.LazyLinear(*out_features*, *bias=True*, *device=None*, *dtype=None*)[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/nn/modules/linear.py#L259)
 
 A [`torch.nn.Linear`](torch.nn.Linear.html#torch.nn.Linear) module where in_features is inferred.
 
@@ -29,14 +29,14 @@ If `bias` is `True`, the values are initialized from
 U(−k,k)\mathcal{U}(-\sqrt{k}, \sqrt{k})U(−k​,k​) where
 k=1in_featuresk = \frac{1}{\text{in\_features}}k=in_features1​
 
-cls_to_become[[source]](https://github.com/pytorch/pytorch/blob/87eb9a2f79bd270bd16e132396cb123da7d8a513/torch/nn/modules/linear.py#L53)
+cls_to_become[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/nn/modules/linear.py#L53)
 
 alias of [`Linear`](torch.nn.modules.linear.Linear.html#torch.nn.modules.linear.Linear)
 
-initialize_parameters(*input*)[[source]](https://github.com/pytorch/pytorch/blob/87eb9a2f79bd270bd16e132396cb123da7d8a513/torch/nn/modules/linear.py#L316)
+initialize_parameters(*input*)[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/nn/modules/linear.py#L316)
 
 Infers `in_features` based on `input` and initializes parameters.
 
-reset_parameters()[[source]](https://github.com/pytorch/pytorch/blob/87eb9a2f79bd270bd16e132396cb123da7d8a513/torch/nn/modules/linear.py#L308)
+reset_parameters()[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/nn/modules/linear.py#L308)
 
 Resets parameters based on their initialization used in `__init__`.

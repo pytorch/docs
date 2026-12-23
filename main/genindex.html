@@ -85,7 +85,7 @@ window.addEventListener("load", () => mermaid.run());
 
 <meta name="llm:navigation-file" content="https://docs.pytorch.org/docs/stable/llms.txt">
 <meta name="llm:sitemap" content="https://docs.pytorch.org/docs/stable/sitemap.xml">
-<meta name="llm:version" content="main (2.17.0a0+git87eb9a2 )">
+<meta name="llm:version" content="main (2.17.0a0+gitbd81eba )">
 <meta name="llm:project" content="PyTorch">
 <meta name="llm:page-type" content="documentation">
 <link rel="alternate" type="text/plain" href="https://docs.pytorch.org/docs/stable/llms.txt" title="LLM Navigation Guide">
@@ -191,7 +191,7 @@ window.addEventListener("load", () => mermaid.run());
   fbq('track', 'PageView');
 </script>
 <script>
-  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git87eb9a2 )');
+  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+gitbd81eba )');
 </script>
 <noscript>
   <img height="1" width="1" src="https://www.facebook.com/tr?id=243028289693773&ev=PageView&noscript=1" />
@@ -3151,9 +3151,11 @@ document.write(`
 </li>
       <li><a href="distributed/ddp_comm_hooks.html#torch.distributed.algorithms.ddp_comm_hooks.powerSGD_hook.PowerSGDState.__getstate__">__getstate__() (torch.distributed.algorithms.ddp_comm_hooks.powerSGD_hook.PowerSGDState method)</a>
 </li>
-      <li><a href="distributed.html#torch.distributed.FileStore.__init__">__init__() (torch.distributed.FileStore method)</a>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QPInfo.__init__">__init__() (torch.distributed._ibverbs.QPInfo method)</a>
 
       <ul>
+        <li><a href="distributed.html#torch.distributed.FileStore.__init__">(torch.distributed.FileStore method)</a>
+</li>
         <li><a href="distributed.html#torch.distributed.HashStore.__init__">(torch.distributed.HashStore method)</a>
 </li>
         <li><a href="distributed.html#torch.distributed.PrefixStore.__init__">(torch.distributed.PrefixStore method)</a>
@@ -3187,10 +3189,10 @@ document.write(`
 </li>
       <li><a href="distributed/elastic/agent.html#torch.distributed.elastic.agent.server.SimpleElasticAgent._assign_worker_ranks">_assign_worker_ranks() (torch.distributed.elastic.agent.server.SimpleElasticAgent method)</a>
 </li>
-      <li><a href="generated/torch.cuda.jiterator._create_jit_fn.html#torch.cuda.jiterator._create_jit_fn">_create_jit_fn() (in module torch.cuda.jiterator)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="generated/torch.cuda.jiterator._create_jit_fn.html#torch.cuda.jiterator._create_jit_fn">_create_jit_fn() (in module torch.cuda.jiterator)</a>
+</li>
       <li><a href="generated/torch.cuda.jiterator._create_multi_output_jit_fn.html#torch.cuda.jiterator._create_multi_output_jit_fn">_create_multi_output_jit_fn() (in module torch.cuda.jiterator)</a>
 </li>
       <li><a href="torch_cuda_memory.html#torch.cuda.memory._dump_snapshot">_dump_snapshot() (in module torch.cuda.memory)</a>
@@ -3289,6 +3291,8 @@ document.write(`
 </li>
       <li><a href="generated/torch.cuda.AcceleratorError.html#torch.cuda.AcceleratorError">AcceleratorError</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.AccessFlags">AccessFlags (class in torch.distributed._ibverbs)</a>
+</li>
       <li><a href="user_guide/torch_compiler/torch.compiler.config.html#torch.compiler.config.accumulated_recompile_limit">accumulated_recompile_limit (in module torch.compiler.config)</a>
 </li>
       <li><a href="generated/torch.acos.html#torch.acos">acos() (in module torch)</a>
@@ -3346,6 +3350,16 @@ document.write(`
       <li><a href="generated/torch.ao.quantization.utils.activation_is_int8_quantized.html#torch.ao.quantization.utils.activation_is_int8_quantized">activation_is_int8_quantized (class in torch.ao.quantization.utils)</a>
 </li>
       <li><a href="generated/torch.ao.quantization.utils.activation_is_statically_quantized.html#torch.ao.quantization.utils.activation_is_statically_quantized">activation_is_statically_quantized (class in torch.ao.quantization.utils)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.PortState.ACTIVE">ACTIVE (torch.distributed._ibverbs.PortState attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.PortState.ACTIVE_DEFER">ACTIVE_DEFER (torch.distributed._ibverbs.PortState attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.PortAttr.active_mtu">active_mtu (torch.distributed._ibverbs.PortAttr property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.PortAttr.active_speed">active_speed (torch.distributed._ibverbs.PortAttr property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.PortAttr.active_width">active_width (torch.distributed._ibverbs.PortAttr property)</a>
 </li>
       <li><a href="generated/torch.optim.Adadelta.html#torch.optim.Adadelta">Adadelta (class in torch.optim)</a>
 
@@ -3757,6 +3771,8 @@ document.write(`
         <li><a href="generated/torch.Tensor.addmv_.html#torch.Tensor.addmv_">(torch.Tensor method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.MemoryRegion.addr">addr (torch.distributed._ibverbs.MemoryRegion property)</a>
+</li>
       <li><a href="generated/torch.addr.html#torch.addr">addr() (in module torch)</a>
 
       <ul>
@@ -3885,6 +3901,8 @@ document.write(`
       </ul></li>
       <li><a href="distributed/fsdp.fully_shard.html#torch.distributed.fsdp.experimental.AllGatherInput">AllGatherInput (class in torch.distributed.fsdp.experimental)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.Context.alloc_pd">alloc_pd() (torch.distributed._ibverbs.Context method)</a>
+</li>
       <li><a href="generated/torch.cuda.memory.MemPool.html#torch.cuda.memory.MemPool.allocator_device">allocator_device (torch.cuda.memory.MemPool property)</a>
 </li>
       <li><a href="backends.html#torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction">allow_bf16_reduced_precision_reduction (in module torch.backends.cuda.matmul)</a>
@@ -3965,10 +3983,10 @@ document.write(`
         <li><a href="generated/torch.Tensor.aminmax.html#torch.Tensor.aminmax">(torch.Tensor method)</a>
 </li>
       </ul></li>
-      <li><a href="distributed/pipelining.html#torch.distributed.pipelining.schedules.analyze_pipeline_activation_liveness">analyze_pipeline_activation_liveness() (in module torch.distributed.pipelining.schedules)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="distributed/pipelining.html#torch.distributed.pipelining.schedules.analyze_pipeline_activation_liveness">analyze_pipeline_activation_liveness() (in module torch.distributed.pipelining.schedules)</a>
+</li>
       <li><a href="nn.attention.flex_attention.html#torch.nn.attention.flex_attention.and_masks">and_masks() (in module torch.nn.attention.flex_attention)</a>
 </li>
       <li><a href="generated/torch.angle.html#torch.angle">angle() (in module torch)</a>
@@ -4377,6 +4395,8 @@ document.write(`
         <li><a href="generated/torch.Tensor.argwhere.html#torch.Tensor.argwhere">(torch.Tensor method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.PortState.ARMED">ARMED (torch.distributed._ibverbs.PortState attribute)</a>
+</li>
       <li><a href="generated/torch.nn.attention.bias.CausalVariant.html#torch.nn.attention.bias.CausalVariant.as_integer_ratio">as_integer_ratio() (torch.nn.attention.bias.CausalVariant method)</a>
 
       <ul>
@@ -4617,6 +4637,8 @@ document.write(`
         <li><a href="generated/torch.functional.atleast_3d.html#torch.functional.atleast_3d">(in module torch.functional)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.DeviceAttr.atomic_cap">atomic_cap (torch.distributed._ibverbs.DeviceAttr property)</a>
+</li>
       <li><a href="distributed.html#torch.distributed.distributed_c10d.FlightRecorderHook.attach">attach() (torch.distributed.distributed_c10d.FlightRecorderHook static method)</a>
 
       <ul>
@@ -4750,6 +4772,8 @@ document.write(`
       <li><a href="user_guide/torch_compiler/export/joint_with_descriptors.html#torch._functorch._aot_autograd.descriptors.BackwardTokenAOTInput">BackwardTokenAOTInput (class in torch._functorch._aot_autograd.descriptors)</a>
 </li>
       <li><a href="user_guide/torch_compiler/export/joint_with_descriptors.html#torch._functorch._aot_autograd.descriptors.BackwardTokenAOTOutput">BackwardTokenAOTOutput (class in torch._functorch._aot_autograd.descriptors)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.BAD_RESP_ERR">BAD_RESP_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
 </li>
       <li><a href="generated/torch.baddbmm.html#torch.baddbmm">baddbmm() (in module torch)</a>
 
@@ -4910,6 +4934,10 @@ document.write(`
       <li><a href="distributed/ddp_comm_hooks.html#torch.distributed.algorithms.ddp_comm_hooks.default_hooks.bf16_compress_hook">bf16_compress_hook() (in module torch.distributed.algorithms.ddp_comm_hooks.default_hooks)</a>
 </li>
       <li><a href="distributed/ddp_comm_hooks.html#torch.distributed.algorithms.ddp_comm_hooks.default_hooks.bf16_compress_wrapper">bf16_compress_wrapper() (in module torch.distributed.algorithms.ddp_comm_hooks.default_hooks)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.ExportedQueue.bf_reg">bf_reg (torch.distributed._ibverbs.mlx5.ExportedQueue property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.ExportedQueue.bf_size">bf_size (torch.distributed._ibverbs.mlx5.ExportedQueue property)</a>
 </li>
       <li><a href="generated/torch.nn.Module.html#torch.nn.Module.bfloat16">bfloat16() (torch.nn.Module method)</a>
 
@@ -5237,6 +5265,8 @@ document.write(`
 </li>
       <li><a href="generated/torch.bucketize.html#torch.bucketize">bucketize() (in module torch)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.CqInfo.buf">buf (torch.distributed._ibverbs.mlx5.CqInfo property)</a>
+</li>
       <li><a href="generated/torch.nn.parameter.Buffer.html#torch.nn.parameter.Buffer">Buffer (class in torch.nn.parameter)</a>
 </li>
       <li><a href="user_guide/torch_compiler/export/api_reference.html#torch.export.graph_signature.InputKind.BUFFER">BUFFER (torch.export.graph_signature.InputKind attribute)</a>
@@ -5277,6 +5307,8 @@ document.write(`
         <li><a href="storage.html#torch.UntypedStorage.byte">(torch.UntypedStorage method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WorkCompletion.byte_len">byte_len (torch.distributed._ibverbs.WorkCompletion property)</a>
+</li>
       <li><a href="distributed/checkpoint.html#torch.distributed.checkpoint.planner.BytesIOWriteData">BytesIOWriteData (class in torch.distributed.checkpoint.planner)</a>
 </li>
       <li><a href="distributed/checkpoint.html#torch.distributed.checkpoint.metadata.BytesStorageMetadata">BytesStorageMetadata (class in torch.distributed.checkpoint.metadata)</a>
@@ -5905,9 +5937,23 @@ document.write(`
 </li>
       <li><a href="distributed/elastic/rendezvous.html#torch.distributed.elastic.rendezvous.dynamic_rendezvous.RendezvousTimeout.close">close (torch.distributed.elastic.rendezvous.dynamic_rendezvous.RendezvousTimeout property)</a>
 </li>
-      <li><a href="distributed/transport.html#torch.distributed._transport.Transport.close">close() (torch.distributed._transport.Transport method)</a>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.CompletionQueue.close">close() (torch.distributed._ibverbs.CompletionQueue method)</a>
 
       <ul>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.Context.close">(torch.distributed._ibverbs.Context method)</a>
+</li>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.MemoryRegion.close">(torch.distributed._ibverbs.MemoryRegion method)</a>
+</li>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.ExportedQueue.close">(torch.distributed._ibverbs.mlx5.ExportedQueue method)</a>
+</li>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.GpuQueues.close">(torch.distributed._ibverbs.mlx5.GpuQueues method)</a>
+</li>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.ProtectionDomain.close">(torch.distributed._ibverbs.ProtectionDomain method)</a>
+</li>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QueuePair.close">(torch.distributed._ibverbs.QueuePair method)</a>
+</li>
+        <li><a href="distributed/transport.html#torch.distributed._transport.Transport.close">(torch.distributed._transport.Transport method)</a>
+</li>
         <li><a href="distributed/checkpoint.html#torch.distributed.checkpoint.staging.AsyncStager.close">(torch.distributed.checkpoint.staging.AsyncStager method)</a>
 </li>
         <li><a href="distributed/checkpoint.html#torch.distributed.checkpoint.staging.DefaultStager.close">(torch.distributed.checkpoint.staging.DefaultStager method)</a>
@@ -5927,6 +5973,22 @@ document.write(`
       </ul></li>
       <li><a href="generated/torch.utils.data.datapipes.utils.common.StreamWrapper.html#torch.utils.data.datapipes.utils.common.StreamWrapper.close_streams">close_streams() (torch.utils.data.datapipes.utils.common.StreamWrapper class method)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.CompletionQueue.closed">closed (torch.distributed._ibverbs.CompletionQueue property)</a>
+
+      <ul>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.Context.closed">(torch.distributed._ibverbs.Context property)</a>
+</li>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.MemoryRegion.closed">(torch.distributed._ibverbs.MemoryRegion property)</a>
+</li>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.ExportedQueue.closed">(torch.distributed._ibverbs.mlx5.ExportedQueue property)</a>
+</li>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.GpuQueues.closed">(torch.distributed._ibverbs.mlx5.GpuQueues property)</a>
+</li>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.ProtectionDomain.closed">(torch.distributed._ibverbs.ProtectionDomain property)</a>
+</li>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QueuePair.closed">(torch.distributed._ibverbs.QueuePair property)</a>
+</li>
+      </ul></li>
       <li><a href="generated/torch.nn.LazyBatchNorm1d.html#torch.nn.LazyBatchNorm1d.cls_to_become">cls_to_become (torch.nn.LazyBatchNorm1d attribute)</a>
 
       <ul>
@@ -6027,6 +6089,8 @@ document.write(`
 </li>
       <li><a href="distributed/checkpoint.html#torch.distributed.checkpoint.LoadPlanner.commit_tensor">commit_tensor() (torch.distributed.checkpoint.LoadPlanner method)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCOpcode.COMP_SWAP">COMP_SWAP (torch.distributed._ibverbs.WCOpcode attribute)</a>
+</li>
       <li><a href="utils/benchmark.html#torch.utils.benchmark.Compare">Compare (class in torch.utils.benchmark)</a>
 </li>
       <li><a href="generated/torch.fx.passes.utils.common.compare_graphs.html#torch.fx.passes.utils.common.compare_graphs">compare_graphs() (in module torch.fx.passes.utils.common)</a>
@@ -6050,6 +6114,8 @@ document.write(`
       <li><a href="generated/torch.compiled_with_cxx11_abi.html#torch.compiled_with_cxx11_abi">compiled_with_cxx11_abi() (in module torch)</a>
 </li>
       <li><a href="torch.compiler_api.html#torch.compiler.precompile.PrecompileSummary.complete">complete (torch.compiler.precompile.PrecompileSummary property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.CompletionQueue">CompletionQueue (class in torch.distributed._ibverbs)</a>
 </li>
       <li><a href="generated/torch.complex.html#torch.complex">complex() (in module torch)</a>
 </li>
@@ -6139,6 +6205,8 @@ document.write(`
         <li><a href="generated/torch.Tensor.conj.html#torch.Tensor.conj">(torch.Tensor method)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="generated/torch.conj_physical.html#torch.conj_physical">conj_physical() (in module torch)</a>
 
       <ul>
@@ -6149,8 +6217,6 @@ document.write(`
         <li><a href="generated/torch.Tensor.conj_physical.html#torch.Tensor.conj_physical">(torch.Tensor method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="generated/torch.conj_physical_.html#torch.conj_physical_">conj_physical_() (in module torch)</a>
 
       <ul>
@@ -6229,8 +6295,14 @@ document.write(`
 </li>
       <li><a href="nn.aliases.html#torch.nn.modules.utils.consume_prefix_in_state_dict_if_present">consume_prefix_in_state_dict_if_present() (in module torch.nn.modules.utils)</a>
 </li>
-      <li><a href="distributed/rpc.html#torch.distributed.autograd.context">context (class in torch.distributed.autograd)</a>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.Context">Context (class in torch.distributed._ibverbs)</a>
 </li>
+      <li><a href="distributed/rpc.html#torch.distributed.autograd.context">context (class in torch.distributed.autograd)</a>
+
+      <ul>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.ProtectionDomain.context">(torch.distributed._ibverbs.ProtectionDomain property)</a>
+</li>
+      </ul></li>
       <li><a href="distributed/tensor.html#torch.distributed.tensor.experimental.context_parallel">context_parallel() (in module torch.distributed.tensor.experimental)</a>
 </li>
       <li><a href="generated/torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT.html#torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT.contiguous">contiguous() (torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT method)</a>
@@ -6707,6 +6779,16 @@ document.write(`
 </li>
       <li><a href="distributed/fsdp.fully_shard.html#torch.distributed.fsdp.CPUOffloadPolicy">CPUOffloadPolicy (class in torch.distributed.fsdp)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.CompletionQueue.cqe">cqe (torch.distributed._ibverbs.CompletionQueue property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.CqInfo.cqe_cnt">cqe_cnt (torch.distributed._ibverbs.mlx5.CqInfo property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.CqInfo.cqe_size">cqe_size (torch.distributed._ibverbs.mlx5.CqInfo property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.CqInfo">CqInfo (class in torch.distributed._ibverbs.mlx5)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.CqInfo.cqn">cqn (torch.distributed._ibverbs.mlx5.CqInfo property)</a>
+</li>
       <li><a href="generated/torch.cuda.green_contexts.GreenContext.html#torch.cuda.green_contexts.GreenContext.create">create() (torch.cuda.green_contexts.GreenContext static method)</a>
 </li>
       <li><a href="generated/torch.fx.proxy.GraphAppendingTracer.html#torch.fx.proxy.GraphAppendingTracer.create_arg">create_arg() (torch.fx.proxy.GraphAppendingTracer method)</a>
@@ -6728,6 +6810,8 @@ document.write(`
       <li><a href="nn.attention.flex_attention.html#torch.nn.attention.flex_attention.create_block_mask">create_block_mask() (in module torch.nn.attention.flex_attention)</a>
 </li>
       <li><a href="generated/torch.fx.experimental.symbolic_shapes.create_contiguous.html#torch.fx.experimental.symbolic_shapes.create_contiguous">create_contiguous() (in module torch.fx.experimental.symbolic_shapes)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.Context.create_cq">create_cq() (torch.distributed._ibverbs.Context method)</a>
 </li>
       <li><a href="distributed/checkpoint.html#torch.distributed.checkpoint.default_planner.create_default_global_load_plan">create_default_global_load_plan() (in module torch.distributed.checkpoint.default_planner)</a>
 </li>
@@ -6777,6 +6861,8 @@ document.write(`
         <li><a href="fx.html#torch.fx.Tracer.create_proxy">(torch.fx.Tracer method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.ProtectionDomain.create_qp">create_qp() (torch.distributed._ibverbs.ProtectionDomain method)</a>
+</li>
       <li><a href="distributed/checkpoint.html#torch.distributed.checkpoint.planner_helpers.create_read_items_for_chunk_list">create_read_items_for_chunk_list() (in module torch.distributed.checkpoint.planner_helpers)</a>
 </li>
       <li><a href="utils/checkpoint.html#torch.utils.checkpoint.create_selective_checkpoint_contexts">create_selective_checkpoint_contexts() (in module torch.utils.checkpoint)</a>
@@ -7079,6 +7165,8 @@ document.write(`
 </li>
       <li><a href="utils/data.html#torch.utils.data.Dataset">Dataset (class in torch.utils.data)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.CqInfo.dbrec">dbrec (torch.distributed._ibverbs.mlx5.CqInfo property)</a>
+</li>
       <li><a href="distributed/checkpoint.html#torch.distributed.checkpoint.format_utils.dcp_to_torch_save">dcp_to_torch_save() (in module torch.distributed.checkpoint.format_utils)</a>
 </li>
       <li><a href="distributed/ddp_comm_hooks.html#torch.distributed.algorithms.ddp_comm_hooks.DDPCommHookType">DDPCommHookType (class in torch.distributed.algorithms.ddp_comm_hooks)</a>
@@ -7155,11 +7243,15 @@ document.write(`
 </li>
       <li><a href="torch.html#torch.torch.default_generator">default_generator (torch.torch attribute)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.default_gid_index">default_gid_index() (in module torch.distributed._ibverbs)</a>
+</li>
       <li><a href="generated/torch.ao.quantization.fake_quantize.default_histogram_fake_quant.html#torch.ao.quantization.fake_quantize.default_histogram_fake_quant">default_histogram_fake_quant (in module torch.ao.quantization.fake_quantize)</a>
 </li>
       <li><a href="generated/torch.ao.quantization.observer.default_histogram_observer.html#torch.ao.quantization.observer.default_histogram_observer">default_histogram_observer (in module torch.ao.quantization.observer)</a>
 </li>
       <li><a href="fx.html#torch.fx.passes.param_fetch.default_matching">default_matching() (in module torch.fx.passes.param_fetch)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.DEFAULT_MR_ACCESS">DEFAULT_MR_ACCESS (in module torch.distributed._ibverbs)</a>
 </li>
       <li><a href="generated/torch.ao.quantization.observer.default_observer.html#torch.ao.quantization.observer.default_observer">default_observer (in module torch.ao.quantization.observer)</a>
 </li>
@@ -7176,6 +7268,8 @@ document.write(`
       <li><a href="generated/torch.ao.quantization.qconfig.default_qat_qconfig_v2.html#torch.ao.quantization.qconfig.default_qat_qconfig_v2">default_qat_qconfig_v2 (in module torch.ao.quantization.qconfig)</a>
 </li>
       <li><a href="generated/torch.ao.quantization.qconfig.default_qconfig.html#torch.ao.quantization.qconfig.default_qconfig">default_qconfig (in module torch.ao.quantization.qconfig)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.DEFAULT_QP_ACCESS">DEFAULT_QP_ACCESS (in module torch.distributed._ibverbs)</a>
 </li>
       <li><a href="torch.html#torch.serialization.default_restore_location">default_restore_location() (in module torch.serialization)</a>
 </li>
@@ -7344,8 +7438,12 @@ document.write(`
       <ul>
         <li><a href="generated/torch.cuda.device.html#torch.cuda.device">(class in torch.cuda)</a>
 </li>
-        <li><a href="generated/torch.mtia.device.html#torch.mtia.device">(class in torch.mtia)</a>
+      </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.Device">Device (class in torch.distributed._ibverbs)</a>
 </li>
+      <li><a href="generated/torch.mtia.device.html#torch.mtia.device">device (class in torch.mtia)</a>
+
+      <ul>
         <li><a href="generated/torch.xpu.device.html#torch.xpu.device">(class in torch.xpu)</a>
 </li>
         <li><a href="generated/torch.autograd.profiler_util.Kernel.html#torch.autograd.profiler_util.Kernel.device">(torch.autograd.profiler_util.Kernel attribute)</a>
@@ -7406,6 +7504,8 @@ document.write(`
 </li>
       </ul></li>
       <li><a href="distributed.html#torch.distributed.device_mesh.DeviceMesh.device_type">device_type (torch.distributed.device_mesh.DeviceMesh property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.DeviceAttr">DeviceAttr (class in torch.distributed._ibverbs)</a>
 </li>
       <li><a href="distributed.html#torch.distributed.device_mesh.DeviceMesh">DeviceMesh (class in torch.distributed.device_mesh)</a>
 </li>
@@ -7660,6 +7760,8 @@ document.write(`
 </li>
       </ul></li>
       <li><a href="storage.html#torch.DoubleStorage">DoubleStorage (class in torch)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.PortState.DOWN">DOWN (torch.distributed._ibverbs.PortState attribute)</a>
 </li>
       <li><a href="hub.html#torch.hub.download_url_to_file">download_url_to_file() (in module torch.hub)</a>
 </li>
@@ -8218,6 +8320,8 @@ document.write(`
         <li><a href="generated/torch.Tensor.erfinv_.html#torch.Tensor.erfinv_">(torch.Tensor method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QPState.ERR">ERR (torch.distributed._ibverbs.QPState attribute)</a>
+</li>
       <li><a href="generated/torch.fx.experimental.symbolic_shapes.error.html#torch.fx.experimental.symbolic_shapes.error">error() (in module torch.fx.experimental.symbolic_shapes)</a>
 </li>
       <li><a href="generated/torch.fx.experimental.symbolic_shapes.ShapeEnv.html#torch.fx.experimental.symbolic_shapes.ShapeEnv.error_on_new_guards">error_on_new_guards() (torch.fx.experimental.symbolic_shapes.ShapeEnv method)</a>
@@ -8231,6 +8335,8 @@ document.write(`
       <li><a href="distributed/elastic/rendezvous.html#torch.distributed.elastic.rendezvous.etcd_server.EtcdServer">EtcdServer (class in torch.distributed.elastic.rendezvous.etcd_server)</a>
 </li>
       <li><a href="distributed/elastic/rendezvous.html#torch.distributed.elastic.rendezvous.etcd_store.EtcdStore">EtcdStore (class in torch.distributed.elastic.rendezvous.etcd_store)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.LinkLayer.ETHERNET">ETHERNET (torch.distributed._ibverbs.LinkLayer attribute)</a>
 </li>
       <li><a href="generated/torch.nn.Module.html#torch.nn.Module.eval">eval() (torch.nn.Module method)</a>
 
@@ -8520,6 +8626,8 @@ document.write(`
 </li>
       <li><a href="profiler.html#torch.profiler.profile.export_perfetto_trace">export_perfetto_trace() (torch.profiler.profile method)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.export_queue">export_queue() (in module torch.distributed._ibverbs.mlx5)</a>
+</li>
       <li><a href="profiler.html#torch.profiler.profile.export_stacks">export_stacks() (torch.profiler.profile method)</a>
 </li>
       <li><a href="onnx_export.html#torch.onnx.ExportableModule">ExportableModule (class in torch.onnx)</a>
@@ -8527,6 +8635,8 @@ document.write(`
       <li><a href="user_guide/torch_compiler/export/api_reference.html#torch.export.graph_signature.ExportBackwardSignature">ExportBackwardSignature (class in torch.export.graph_signature)</a>
 </li>
       <li><a href="user_guide/torch_compiler/export/api_reference.html#torch.export.ExportedProgram">ExportedProgram (class in torch.export)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.ExportedQueue">ExportedQueue (class in torch.distributed._ibverbs.mlx5)</a>
 </li>
       <li><a href="user_guide/torch_compiler/export/api_reference.html#torch.export.graph_signature.ExportGraphSignature">ExportGraphSignature (class in torch.export.graph_signature)</a>
 </li>
@@ -8754,6 +8864,8 @@ document.write(`
 </li>
       <li><a href="nn.functional.html#torch.nn.functional.FlexGemmKernelOptions.fast_math">fast_math (torch.nn.functional.FlexGemmKernelOptions attribute)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.FATAL_ERR">FATAL_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
       <li><a href="generated/torch.fbgemm_linear_fp16_weight.html#torch.fbgemm_linear_fp16_weight">fbgemm_linear_fp16_weight() (in module torch)</a>
 </li>
       <li><a href="generated/torch.fbgemm_linear_fp16_weight_fp32_activation.html#torch.fbgemm_linear_fp16_weight_fp32_activation">fbgemm_linear_fp16_weight_fp32_activation() (in module torch)</a>
@@ -8786,6 +8898,8 @@ document.write(`
         <li><a href="generated/torch.nn.modules.dropout.FeatureAlphaDropout.html#torch.nn.modules.dropout.FeatureAlphaDropout">(class in torch.nn.modules.dropout)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCOpcode.FETCH_ADD">FETCH_ADD (torch.distributed._ibverbs.WCOpcode attribute)</a>
+</li>
       <li><a href="generated/torch.fx.experimental.symbolic_shapes.PropagateUnbackedSymInts.html#torch.fx.experimental.symbolic_shapes.PropagateUnbackedSymInts.fetch_args_kwargs_from_env">fetch_args_kwargs_from_env() (torch.fx.experimental.symbolic_shapes.PropagateUnbackedSymInts method)</a>
 
       <ul>
@@ -9740,6 +9854,8 @@ document.write(`
         <li><a href="storage.html#torch.UntypedStorage.from_buffer">(torch.UntypedStorage static method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QPInfo.from_bytes">from_bytes() (torch.distributed._ibverbs.QPInfo static method)</a>
+</li>
       <li><a href="generated/torch.cuda.green_contexts.SMPartition.html#torch.cuda.green_contexts.SMPartition.from_device">from_device() (torch.cuda.green_contexts.SMPartition class method)</a>
 </li>
       <li><a href="generated/torch.ao.quantization.backend_config.BackendConfig.html#torch.ao.quantization.backend_config.BackendConfig.from_dict">from_dict() (torch.ao.quantization.backend_config.BackendConfig class method)</a>
@@ -10040,6 +10156,8 @@ document.write(`
 </li>
       <li><a href="futures.html#torch.futures.Future">Future (class in torch.futures)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.DeviceAttr.fw_ver">fw_ver (torch.distributed._ibverbs.DeviceAttr property)</a>
+</li>
       <li><a href="generated/torch.fx.experimental.symbolic_shapes.fx_placeholder_targets.html#torch.fx.experimental.symbolic_shapes.fx_placeholder_targets">fx_placeholder_targets() (in module torch.fx.experimental.symbolic_shapes)</a>
 </li>
       <li><a href="generated/torch.fx.experimental.symbolic_shapes.fx_placeholder_vals.html#torch.fx.experimental.symbolic_shapes.fx_placeholder_vals">fx_placeholder_vals() (in module torch.fx.experimental.symbolic_shapes)</a>
@@ -10169,6 +10287,8 @@ document.write(`
       <li><a href="generated/torch.fx.experimental.optimization.gen_mkl_autotuner.html#torch.fx.experimental.optimization.gen_mkl_autotuner">gen_mkl_autotuner() (in module torch.fx.experimental.optimization)</a>
 </li>
       <li><a href="generated/torch.signal.windows.windows.general_cosine.html#torch.signal.windows.windows.general_cosine">general_cosine() (in module torch.signal.windows.windows)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.GENERAL_ERR">GENERAL_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
 </li>
       <li><a href="generated/torch.signal.windows.windows.general_hamming.html#torch.signal.windows.windows.general_hamming">general_hamming() (in module torch.signal.windows.windows)</a>
 </li>
@@ -10448,6 +10568,8 @@ document.write(`
         <li><a href="generated/torch.xpu.get_device_capability.html#torch.xpu.get_device_capability">(in module torch.xpu)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.get_device_list">get_device_list() (in module torch.distributed._ibverbs)</a>
+</li>
       <li><a href="generated/torch.get_device_module.html#torch.get_device_module">get_device_module() (in module torch)</a>
 </li>
       <li><a href="generated/torch.cuda.get_device_name.html#torch.cuda.get_device_name">get_device_name() (in module torch.cuda)</a>
@@ -10610,12 +10732,12 @@ document.write(`
 </li>
       <li><a href="distributed/elastic/utils.html#torch.distributed.elastic.utils.log_level.get_log_level">get_log_level() (in module torch.distributed.elastic.utils.log_level)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="distributed/elastic/utils.html#torch.distributed.elastic.utils.logging.get_logger">get_logger() (in module torch.distributed.elastic.utils.logging)</a>
 </li>
       <li><a href="distributed/elastic/events.html#torch.distributed.elastic.events.get_logging_handler">get_logging_handler() (in module torch.distributed.elastic.events)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="generated/torch.optim.lr_scheduler.ChainedScheduler.html#torch.optim.lr_scheduler.ChainedScheduler.get_lr">get_lr() (torch.optim.lr_scheduler.ChainedScheduler method)</a>
 
       <ul>
@@ -10908,6 +11030,10 @@ document.write(`
 </li>
       <li><a href="generated/torch.fx.experimental.migrate_gradual_types.constraint_generator.getitem_inference_rule.html#torch.fx.experimental.migrate_gradual_types.constraint_generator.getitem_inference_rule">getitem_inference_rule() (in module torch.fx.experimental.migrate_gradual_types.constraint_generator)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QPInfo.gid">gid (torch.distributed._ibverbs.QPInfo property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.PortAttr.gid_tbl_len">gid_tbl_len (torch.distributed._ibverbs.PortAttr property)</a>
+</li>
       <li><a href="generated/torch.nn.utils.prune.global_unstructured.html#torch.nn.utils.prune.global_unstructured">global_unstructured() (in module torch.nn.utils.prune)</a>
 </li>
       <li><a href="generated/torch.nn.GLU.html#torch.nn.GLU">GLU (class in torch.nn)</a>
@@ -10917,6 +11043,12 @@ document.write(`
 </li>
       </ul></li>
       <li><a href="generated/torch.nn.functional.glu.html#torch.nn.functional.glu">glu() (in module torch.nn.functional)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.GpuCq">GpuCq (class in torch.distributed._ibverbs.mlx5)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.GpuQueue">GpuQueue (class in torch.distributed._ibverbs.mlx5)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.GpuQueues">GpuQueues (class in torch.distributed._ibverbs.mlx5)</a>
 </li>
       <li><a href="generated/torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT.html#torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT.grad">grad (torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT attribute)</a>
 
@@ -11174,6 +11306,8 @@ document.write(`
         <li><a href="generated/torch.fx.experimental.symbolic_shapes.ShapeEnv.html#torch.fx.experimental.symbolic_shapes.ShapeEnv.guarding_hint_or_throw">(torch.fx.experimental.symbolic_shapes.ShapeEnv method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.Device.guid">guid (torch.distributed._ibverbs.Device property)</a>
+</li>
       <li><a href="distributions.html#torch.distributions.gumbel.Gumbel">Gumbel (class in torch.distributions.gumbel)</a>
 </li>
       <li><a href="generated/torch.nn.functional.gumbel_softmax.html#torch.nn.functional.gumbel_softmax">gumbel_softmax() (in module torch.nn.functional)</a>
@@ -11281,6 +11415,8 @@ document.write(`
       <li><a href="generated/torch.nn.functional.hardtanh.html#torch.nn.functional.hardtanh">hardtanh() (in module torch.nn.functional)</a>
 </li>
       <li><a href="generated/torch.nn.functional.hardtanh_.html#torch.nn.functional.hardtanh_">hardtanh_() (in module torch.nn.functional)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.has_dmabuf">has_dmabuf() (in module torch.distributed._ibverbs)</a>
 </li>
       <li><a href="distributions.html#torch.distributions.bernoulli.Bernoulli.has_enumerate_support">has_enumerate_support (torch.distributions.bernoulli.Bernoulli attribute)</a>
 
@@ -11516,6 +11652,8 @@ document.write(`
 </li>
       <li><a href="generated/torch.autograd.functional.hvp.html#torch.autograd.functional.hvp">hvp() (in module torch.autograd.functional)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.DeviceAttr.hw_ver">hw_ver (torch.distributed._ibverbs.DeviceAttr property)</a>
+</li>
       <li><a href="generated/torch.hypot.html#torch.hypot">hypot() (in module torch)</a>
 
       <ul>
@@ -11567,6 +11705,8 @@ document.write(`
       <li><a href="special.html#torch.special.i1">i1() (in module torch.special)</a>
 </li>
       <li><a href="special.html#torch.special.i1e">i1e() (in module torch.special)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.IbVerbsError">IbVerbsError</a>
 </li>
       <li><a href="distributions.html#torch.distributions.cauchy.Cauchy.icdf">icdf() (torch.distributions.cauchy.Cauchy method)</a>
 
@@ -11681,6 +11821,8 @@ document.write(`
 </li>
       </ul></li>
       <li><a href="generated/torch.imag.html#torch.imag">imag() (in module torch)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WorkCompletion.imm_data">imm_data (torch.distributed._ibverbs.WorkCompletion property)</a>
 </li>
       <li><a href="backends.html#torch.backends.miopen.immediate">immediate (in module torch.backends.miopen)</a>
 </li>
@@ -11854,6 +11996,14 @@ document.write(`
 </li>
       <li><a href="generated/torch.autograd.grad_mode.inference_mode.html#torch.autograd.grad_mode.inference_mode">inference_mode (class in torch.autograd.grad_mode)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.LinkLayer.INFINIBAND">INFINIBAND (torch.distributed._ibverbs.LinkLayer attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.PortState.INIT">INIT (torch.distributed._ibverbs.PortState attribute)</a>
+
+      <ul>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QPState.INIT">(torch.distributed._ibverbs.QPState attribute)</a>
+</li>
+      </ul></li>
       <li><a href="generated/torch.cuda.init.html#torch.cuda.init">init() (in module torch.cuda)</a>
 
       <ul>
@@ -11875,6 +12025,8 @@ document.write(`
       <li><a href="generated/torch.init_num_threads.html#torch.init_num_threads">init_num_threads() (in module torch)</a>
 </li>
       <li><a href="distributed.html#torch.distributed.init_process_group">init_process_group() (in module torch.distributed)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.ExportedQueue.init_rings">init_rings() (torch.distributed._ibverbs.mlx5.ExportedQueue method)</a>
 </li>
       <li><a href="distributed/rpc.html#torch.distributed.rpc.init_rpc">init_rpc() (in module torch.distributed.rpc)</a>
 </li>
@@ -12078,6 +12230,10 @@ document.write(`
 </li>
       <li><a href="generated/torch.linalg.inv.html#torch.linalg.inv">inv() (in module torch.linalg)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.INV_EEC_STATE_ERR">INV_EEC_STATE_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.INV_EECN_ERR">INV_EECN_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
       <li><a href="generated/torch.linalg.inv_ex.html#torch.linalg.inv_ex">inv_ex() (in module torch.linalg)</a>
 </li>
       <li><a href="generated/torch.inverse.html#torch.inverse">inverse() (in module torch)</a>
@@ -12095,6 +12251,8 @@ document.write(`
       <li><a href="distributions.html#torch.distributions.inverse_gamma.InverseGamma">InverseGamma (class in torch.distributions.inverse_gamma)</a>
 </li>
       <li><a href="generated/torch.nn.utils.rnn.invert_permutation.html#torch.nn.utils.rnn.invert_permutation">invert_permutation() (in module torch.nn.utils.rnn)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.MemoryRegion.iova">iova (torch.distributed._ibverbs.MemoryRegion property)</a>
 </li>
       <li><a href="generated/torch.accelerator.memory.ipc_collect.html#torch.accelerator.memory.ipc_collect">ipc_collect() (in module torch.accelerator.memory)</a>
 
@@ -12154,6 +12312,8 @@ document.write(`
 </li>
       <li><a href="generated/torch.is_autocast_enabled.html#torch.is_autocast_enabled">is_autocast_enabled() (in module torch)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="generated/torch.is_autocast_ipu_enabled.html#torch.is_autocast_ipu_enabled">is_autocast_ipu_enabled() (in module torch)</a>
 </li>
       <li><a href="generated/torch.is_autocast_xla_enabled.html#torch.is_autocast_xla_enabled">is_autocast_xla_enabled() (in module torch)</a>
@@ -12191,6 +12351,10 @@ document.write(`
 </li>
         <li><a href="distributed.html#torch.distributed.is_available">(in module torch.distributed)</a>
 </li>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.is_available">(in module torch.distributed._ibverbs)</a>
+</li>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.is_available">(in module torch.distributed._ibverbs.mlx5)</a>
+</li>
         <li><a href="distributed/rpc.html#torch.distributed.autograd.is_available">(in module torch.distributed.autograd)</a>
 </li>
         <li><a href="distributed/rpc.html#torch.distributed.rpc.is_available">(in module torch.distributed.rpc)</a>
@@ -12204,8 +12368,6 @@ document.write(`
         <li><a href="generated/torch.xpu.is_available.html#torch.xpu.is_available">(in module torch.xpu)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="distributed.html#torch.distributed.distributed_c10d.is_backend_available">is_backend_available() (in module torch.distributed.distributed_c10d)</a>
 </li>
       <li><a href="generated/torch.cuda.is_bf16_supported.html#torch.cuda.is_bf16_supported">is_bf16_supported() (in module torch.cuda)</a>
@@ -12603,6 +12765,8 @@ document.write(`
       <li><a href="generated/torch.is_storage.html#torch.is_storage">is_storage() (in module torch)</a>
 </li>
       <li><a href="distributed.html#torch.distributed.Work.is_success">is_success() (torch.distributed.Work method)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.is_supported">is_supported() (in module torch.distributed._ibverbs.mlx5)</a>
 </li>
       <li><a href="generated/torch.fx.experimental.proxy_tensor.is_sym_node.html#torch.fx.experimental.proxy_tensor.is_sym_node">is_sym_node() (in module torch.fx.experimental.proxy_tensor)</a>
 </li>
@@ -13172,9 +13336,11 @@ document.write(`
       </ul></li>
       <li><a href="special.html#torch.special.legendre_polynomial_p">legendre_polynomial_p() (in module torch.special)</a>
 </li>
-      <li><a href="distributed/transport.html#torch.distributed._transport.Storage.length">length (torch.distributed._transport.Storage property)</a>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.MemoryRegion.length">length (torch.distributed._ibverbs.MemoryRegion property)</a>
 
       <ul>
+        <li><a href="distributed/transport.html#torch.distributed._transport.Storage.length">(torch.distributed._transport.Storage property)</a>
+</li>
         <li><a href="distributed/transport.html#torch.distributed._transport.StorageView.length">(torch.distributed._transport.StorageView property)</a>
 </li>
       </ul></li>
@@ -13264,6 +13430,12 @@ document.write(`
 </li>
       <li><a href="distributed.html#torch.distributed.TCPStore.libuvBackend">libuvBackend (torch.distributed.TCPStore property)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.PortAttr.lid">lid (torch.distributed._ibverbs.PortAttr property)</a>
+
+      <ul>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QPInfo.lid">(torch.distributed._ibverbs.QPInfo property)</a>
+</li>
+      </ul></li>
       <li><a href="fx.html#torch.fx.passes.param_fetch.lift_lowering_attrs_to_nodes">lift_lowering_attrs_to_nodes() (in module torch.fx.passes.param_fetch)</a>
 </li>
       <li><a href="fx.html#torch.fx.passes.utils.common.lift_subgraph_as_module">lift_subgraph_as_module() (in module torch.fx.passes.utils.common)</a>
@@ -13354,6 +13526,10 @@ document.write(`
         <li><a href="generated/torch.ao.nn.intrinsic.quantized.modules.linear_relu.LinearTanh.html#torch.ao.nn.intrinsic.quantized.modules.linear_relu.LinearTanh">(class in torch.ao.nn.intrinsic.quantized.modules.linear_relu)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.PortAttr.link_layer">link_layer (torch.distributed._ibverbs.PortAttr property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.LinkLayer">LinkLayer (class in torch.distributed._ibverbs)</a>
+</li>
       <li><a href="generated/torch.linspace.html#torch.linspace">linspace() (in module torch)</a>
 
       <ul>
@@ -13375,6 +13551,8 @@ document.write(`
 </li>
       </ul></li>
       <li><a href="distributed.html#torch.distributed.Store.list_keys">list_keys() (torch.distributed.Store method)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.MemoryRegion.lkey">lkey (torch.distributed._ibverbs.MemoryRegion property)</a>
 </li>
       <li><a href="distributions.html#torch.distributions.lkj_cholesky.LKJCholesky">LKJCholesky (class in torch.distributions.lkj_cholesky)</a>
 </li>
@@ -13544,6 +13722,22 @@ document.write(`
 </li>
       <li><a href="distributions.html#torch.distributions.log_normal.LogNormal.loc">loc (torch.distributions.log_normal.LogNormal property)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.LOC_ACCESS_ERR">LOC_ACCESS_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.LOC_EEC_OP_ERR">LOC_EEC_OP_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.LOC_LEN_ERR">LOC_LEN_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.LOC_PROT_ERR">LOC_PROT_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.LOC_QP_OP_ERR">LOC_QP_OP_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.LOC_RDD_VIOL_ERR">LOC_RDD_VIOL_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QueuePair.local_info">local_info() (torch.distributed._ibverbs.QueuePair method)</a>
+</li>
       <li><a href="distributed/tensor.html#torch.distributed.tensor.experimental.local_map">local_map() (in module torch.distributed.tensor.experimental)</a>
 </li>
       <li><a href="generated/torch.nn.functional.local_response_norm.html#torch.nn.functional.local_response_norm">local_response_norm() (in module torch.nn.functional)</a>
@@ -13554,11 +13748,11 @@ document.write(`
         <li><a href="distributed/tensor.html#torch.distributed.tensor.placement_types.Shard.local_shard_size_and_offset">(torch.distributed.tensor.placement_types.Shard static method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="notes/local_tensor_tutorial.html#torch.distributed._local_tensor.local_tensor_mode">local_tensor_mode() (in module torch.distributed._local_tensor)</a>
 </li>
       <li><a href="distributed/rpc.html#torch.distributed.rpc.PyRRef.local_value">local_value() (torch.distributed.rpc.PyRRef method)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.AccessFlags.LOCAL_WRITE">LOCAL_WRITE (torch.distributed._ibverbs.AccessFlags attribute)</a>
 </li>
       <li><a href="distributed/elastic/agent.html#torch.distributed.elastic.agent.server.local_elastic_agent.LocalElasticAgent">LocalElasticAgent (class in torch.distributed.elastic.agent.server.local_elastic_agent)</a>
 </li>
@@ -14230,6 +14424,8 @@ document.write(`
         <li><a href="fx.html#torch.fx.Interpreter.map_nodes_to_values">(torch.fx.Interpreter method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.map_queues">map_queues() (in module torch.distributed._ibverbs.mlx5)</a>
+</li>
       <li><a href="distributed.html#torch.distributed.distributed_c10d.Window.map_remote_tensor">map_remote_tensor() (torch.distributed.distributed_c10d.Window method)</a>
 </li>
       <li><a href="generated/torch.ao.quantization.observer.MappingType.html#torch.ao.quantization.observer.MappingType">MappingType (class in torch.ao.quantization.observer)</a>
@@ -14402,6 +14598,10 @@ document.write(`
         <li><a href="generated/torch.Tensor.max.html#torch.Tensor.max">(torch.Tensor method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.DeviceAttr.max_cq">max_cq (torch.distributed._ibverbs.DeviceAttr property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.DeviceAttr.max_cqe">max_cqe (torch.distributed._ibverbs.DeviceAttr property)</a>
+</li>
       <li><a href="generated/torch.accelerator.memory.max_memory_allocated.html#torch.accelerator.memory.max_memory_allocated">max_memory_allocated() (in module torch.accelerator.memory)</a>
 
       <ul>
@@ -14422,7 +14622,17 @@ document.write(`
         <li><a href="generated/torch.xpu.memory.max_memory_reserved.html#torch.xpu.memory.max_memory_reserved">(in module torch.xpu.memory)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.DeviceAttr.max_mr">max_mr (torch.distributed._ibverbs.DeviceAttr property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.DeviceAttr.max_mr_size">max_mr_size (torch.distributed._ibverbs.DeviceAttr property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.PortAttr.max_msg_sz">max_msg_sz (torch.distributed._ibverbs.PortAttr property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.PortAttr.max_mtu">max_mtu (torch.distributed._ibverbs.PortAttr property)</a>
+</li>
       <li><a href="distributed/transport.html#torch.distributed._transport.Transport.max_notification_size">max_notification_size() (torch.distributed._transport.Transport method)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.DeviceAttr.max_pd">max_pd (torch.distributed._ibverbs.DeviceAttr property)</a>
 </li>
       <li><a href="generated/torch.ao.nn.quantized.functional.max_pool1d.html#torch.ao.nn.quantized.functional.max_pool1d">max_pool1d (class in torch.ao.nn.quantized.functional)</a>
 </li>
@@ -14442,6 +14652,16 @@ document.write(`
         <li><a href="generated/torch.nn.functional.max_pool3d.html#torch.nn.functional.max_pool3d">(in module torch.nn.functional)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.DeviceAttr.max_qp">max_qp (torch.distributed._ibverbs.DeviceAttr property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.DeviceAttr.max_qp_init_rd_atom">max_qp_init_rd_atom (torch.distributed._ibverbs.DeviceAttr property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.DeviceAttr.max_qp_rd_atom">max_qp_rd_atom (torch.distributed._ibverbs.DeviceAttr property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.DeviceAttr.max_qp_wr">max_qp_wr (torch.distributed._ibverbs.DeviceAttr property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.DeviceAttr.max_sge">max_sge (torch.distributed._ibverbs.DeviceAttr property)</a>
+</li>
       <li><a href="backends.html#torch.backends.cuda.cufft_plan_cache.max_size">max_size (in module torch.backends.cuda.cufft_plan_cache)</a>
 </li>
       <li><a href="generated/torch.nn.functional.max_unpool1d.html#torch.nn.functional.max_unpool1d">max_unpool1d() (in module torch.nn.functional)</a>
@@ -14690,6 +14910,8 @@ document.write(`
         <li><a href="generated/torch.xpu.memory_usage.html#torch.xpu.memory_usage">(in module torch.xpu)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.MemoryRegion">MemoryRegion (class in torch.distributed._ibverbs)</a>
+</li>
       <li><a href="distributed/transport.html#torch.distributed._transport.MemoryView">MemoryView (class in torch.distributed._transport)</a>
 </li>
       <li><a href="generated/torch.cuda.memory.MemPool.html#torch.cuda.memory.MemPool">MemPool (class in torch.cuda.memory)</a>
@@ -16703,6 +16925,20 @@ document.write(`
       </ul></li>
       <li><a href="mtia/mtia_graph.html#torch.mtia.mtia_graph.MTIAGraph">MTIAGraph (class in torch.mtia.mtia_graph)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.MTU">MTU (class in torch.distributed._ibverbs)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QPInfo.mtu">mtu (torch.distributed._ibverbs.QPInfo property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.MTU.MTU_1024">MTU_1024 (torch.distributed._ibverbs.MTU attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.MTU.MTU_2048">MTU_2048 (torch.distributed._ibverbs.MTU attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.MTU.MTU_256">MTU_256 (torch.distributed._ibverbs.MTU attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.MTU.MTU_4096">MTU_4096 (torch.distributed._ibverbs.MTU attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.MTU.MTU_512">MTU_512 (torch.distributed._ibverbs.MTU attribute)</a>
+</li>
       <li><a href="generated/torch.mul.html#torch.mul">mul() (in module torch)</a>
 
       <ul>
@@ -16847,6 +17083,8 @@ document.write(`
         <li><a href="generated/torch.Tensor.mvlgamma_.html#torch.Tensor.mvlgamma_">(torch.Tensor method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.MW_BIND_ERR">MW_BIND_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
       <li><a href="generated/torch.nn.functional.ScalingAlgorithm.html#torch.nn.functional.ScalingAlgorithm.MXFP_E8M0_RU">MXFP_E8M0_RU (torch.nn.functional.ScalingAlgorithm attribute)</a>
 </li>
   </ul></td>
@@ -16870,6 +17108,10 @@ document.write(`
       <li><a href="generated/torch.autograd.profiler_util.Kernel.html#torch.autograd.profiler_util.Kernel.name">name (torch.autograd.profiler_util.Kernel attribute)</a>
 
       <ul>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.Context.name">(torch.distributed._ibverbs.Context property)</a>
+</li>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.Device.name">(torch.distributed._ibverbs.Device property)</a>
+</li>
         <li><a href="distributed.html#torch.distributed.distributed_c10d.HookOpName.name">(torch.distributed.distributed_c10d.HookOpName property)</a>
 </li>
         <li><a href="distributed.html#torch.distributed.distributed_c10d.PostHookArgs.name">(torch.distributed.distributed_c10d.PostHookArgs property)</a>
@@ -17091,6 +17333,8 @@ document.write(`
         <li><a href="generated/torch.Tensor.ne_.html#torch.Tensor.ne_">(torch.Tensor method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.nearest_devices">nearest_devices() (in module torch.distributed._ibverbs)</a>
+</li>
       <li><a href="generated/torch.neg.html#torch.neg">neg() (in module torch)</a>
 
       <ul>
@@ -17279,6 +17523,8 @@ document.write(`
 </li>
       <li><a href="autograd.html#torch.autograd.graph.node_creation_hook">node_creation_hook (class in torch.autograd.graph)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.DeviceAttr.node_guid">node_guid (torch.distributed._ibverbs.DeviceAttr property)</a>
+</li>
       <li><a href="generated/torch.fx.passes.splitter_base.NodeEvent.html#torch.fx.passes.splitter_base.NodeEvent">NodeEvent (class in torch.fx.passes.splitter_base)</a>
 </li>
       <li><a href="generated/torch.fx.passes.splitter_base.NodeEventTracker.html#torch.fx.passes.splitter_base.NodeEventTracker">NodeEventTracker (class in torch.fx.passes.splitter_base)</a>
@@ -17324,6 +17570,8 @@ document.write(`
       <li><a href="nn.attention.flex_attention.html#torch.nn.attention.flex_attention.noop_mask">noop_mask() (in module torch.nn.attention.flex_attention)</a>
 </li>
       <li><a href="generated/torch.ao.quantization.observer.NoopObserver.html#torch.ao.quantization.observer.NoopObserver">NoopObserver (class in torch.ao.quantization.observer)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.PortState.NOP">NOP (torch.distributed._ibverbs.PortState attribute)</a>
 </li>
       <li><a href="generated/torch.norm.html#torch.norm">norm() (in module torch)</a>
 
@@ -17523,6 +17771,12 @@ document.write(`
 </li>
       <li><a href="library.html#torch.library.opcheck">opcheck() (in module torch.library)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WorkCompletion.opcode">opcode (torch.distributed._ibverbs.WorkCompletion property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.Device.open">open() (torch.distributed._ibverbs.Device method)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.open_device">open_device() (in module torch.distributed._ibverbs)</a>
+</li>
       <li><a href="generated/torch.utils.hipify.hipify_python.openf.html#torch.utils.hipify.hipify_python.openf">openf() (in module torch.utils.hipify.hipify_python)</a>
 </li>
       <li><a href="backends.html#torch.backends.python_native.operations_disabled">operations_disabled() (in module torch.backends.python_native)</a>
@@ -17539,12 +17793,12 @@ document.write(`
       </ul></li>
       <li><a href="onnx_export.html#torch.onnx.ONNXProgram.optimize">optimize() (torch.onnx.ONNXProgram method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="generated/torch.fx.experimental.optimization.optimize_for_inference.html#torch.fx.experimental.optimization.optimize_for_inference">optimize_for_inference() (in module torch.fx.experimental.optimization)</a>
 </li>
       <li><a href="utils/mobile_optimizer.html#torch.utils.mobile_optimizer.optimize_for_mobile">optimize_for_mobile() (in module torch.utils.mobile_optimizer)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="optim.html#torch.optim.Optimizer">Optimizer (class in torch.optim)</a>
 </li>
       <li><a href="distributed/fsdp.html#torch.distributed.fsdp.OptimStateDictConfig">OptimStateDictConfig (class in torch.distributed.fsdp)</a>
@@ -17839,6 +18093,10 @@ document.write(`
 </li>
       <li><a href="user_guide/torch_compiler/export/joint_with_descriptors.html#torch._functorch._aot_autograd.descriptors.PhiloxUpdatedForwardOffsetAOTOutput">PhiloxUpdatedForwardOffsetAOTOutput (class in torch._functorch._aot_autograd.descriptors)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.DeviceAttr.phys_port_cnt">phys_port_cnt (torch.distributed._ibverbs.DeviceAttr property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.PortAttr.phys_state">phys_state (torch.distributed._ibverbs.PortAttr property)</a>
+</li>
       <li><a href="storage.html#torch.TypedStorage.pickle_storage_type">pickle_storage_type() (torch.TypedStorage method)</a>
 </li>
       <li><a href="generated/torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT.html#torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT.pin_memory">pin_memory() (torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT method)</a>
@@ -17943,6 +18201,8 @@ document.write(`
         <li><a href="generated/torch.linalg.polar.html#torch.linalg.polar">(in module torch.linalg)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.CompletionQueue.poll">poll() (torch.distributed._ibverbs.CompletionQueue method)</a>
+</li>
       <li><a href="generated/torch.polygamma.html#torch.polygamma">polygamma() (in module torch)</a>
 
       <ul>
@@ -18017,7 +18277,17 @@ document.write(`
         <li><a href="generated/torch.nn.ParameterDict.html#torch.nn.ParameterDict.popitem">(torch.nn.ParameterDict method)</a>
 </li>
       </ul></li>
-      <li><a href="distributed.html#torch.distributed.TCPStore.port">port (torch.distributed.TCPStore property)</a>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QPInfo.port">port (torch.distributed._ibverbs.QPInfo property)</a>
+
+      <ul>
+        <li><a href="distributed.html#torch.distributed.TCPStore.port">(torch.distributed.TCPStore property)</a>
+</li>
+      </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.PortAttr.port_cap_flags">port_cap_flags (torch.distributed._ibverbs.PortAttr property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.PortAttr">PortAttr (class in torch.distributed._ibverbs)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.PortState">PortState (class in torch.distributed._ibverbs)</a>
 </li>
       <li><a href="generated/torch.positive.html#torch.positive">positive() (in module torch)</a>
 
@@ -18031,9 +18301,17 @@ document.write(`
       </ul></li>
       <li><a href="distributions.html#torch.distributions.transforms.PositiveDefiniteTransform">PositiveDefiniteTransform (class in torch.distributions.transforms)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QueuePair.post_fetch_add">post_fetch_add() (torch.distributed._ibverbs.QueuePair method)</a>
+</li>
       <li><a href="distributed/algorithms.join.html#torch.distributed.algorithms.JoinHook.post_hook">post_hook() (torch.distributed.algorithms.JoinHook method)</a>
 </li>
       <li><a href="distributed/ddp_comm_hooks.html#torch.distributed.algorithms.ddp_comm_hooks.post_localSGD_hook.post_localSGD_hook">post_localSGD_hook() (in module torch.distributed.algorithms.ddp_comm_hooks.post_localSGD_hook)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QueuePair.post_read">post_read() (torch.distributed._ibverbs.QueuePair method)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QueuePair.post_recv">post_recv() (torch.distributed._ibverbs.QueuePair method)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QueuePair.post_write">post_write() (torch.distributed._ibverbs.QueuePair method)</a>
 </li>
       <li><a href="distributed.html#torch.distributed.distributed_c10d.PostHookArgs">PostHookArgs (class in torch.distributed.distributed_c10d)</a>
 </li>
@@ -18273,6 +18551,8 @@ document.write(`
 </li>
       <li><a href="generated/torch.fx.experimental.symbolic_shapes.PropagateUnbackedSymInts.html#torch.fx.experimental.symbolic_shapes.PropagateUnbackedSymInts">PropagateUnbackedSymInts (class in torch.fx.experimental.symbolic_shapes)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.ProtectionDomain">ProtectionDomain (class in torch.distributed._ibverbs)</a>
+</li>
       <li><a href="fx.html#torch.fx.Proxy">Proxy (class in torch.fx)</a>
 </li>
       <li><a href="generated/torch.fx.proxy.GraphAppendingTracer.html#torch.fx.proxy.GraphAppendingTracer.proxy">proxy() (torch.fx.proxy.GraphAppendingTracer method)</a>
@@ -18312,6 +18592,8 @@ document.write(`
       <li><a href="generated/torch.nn.utils.prune.PruningContainer.html#torch.nn.utils.prune.PruningContainer">PruningContainer (class in torch.nn.utils.prune)</a>
 </li>
       <li><a href="special.html#torch.special.psi">psi() (in module torch.special)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QPInfo.psn">psn (torch.distributed._ibverbs.QPInfo property)</a>
 </li>
       <li><a href="user_guide/torch_compiler/export/api_reference.html#torch.export.pt2_archive.PT2ArchiveReader">PT2ArchiveReader (class in torch.export.pt2_archive)</a>
 </li>
@@ -18421,7 +18703,21 @@ document.write(`
 </li>
       <li><a href="storage.html#torch.QInt8Storage">QInt8Storage (class in torch)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QPInfo.qp_num">qp_num (torch.distributed._ibverbs.QPInfo property)</a>
+
+      <ul>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QueuePair.qp_num">(torch.distributed._ibverbs.QueuePair property)</a>
+</li>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WorkCompletion.qp_num">(torch.distributed._ibverbs.WorkCompletion property)</a>
+</li>
+      </ul></li>
       <li><a href="generated/torch.fx.passes.shape_prop.TensorMetadata.html#torch.fx.passes.shape_prop.TensorMetadata.qparams">qparams (torch.fx.passes.shape_prop.TensorMetadata attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QPInfo">QPInfo (class in torch.distributed._ibverbs)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.ExportedQueue.qpn">qpn (torch.distributed._ibverbs.mlx5.ExportedQueue property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QPState">QPState (class in torch.distributed._ibverbs)</a>
 </li>
       <li><a href="generated/torch.linalg.qr.html#torch.linalg.qr">qr() (in module torch.linalg)</a>
 </li>
@@ -18447,10 +18743,10 @@ document.write(`
 </li>
       <li><a href="distributed/ddp_comm_hooks.html#torch.distributed.algorithms.ddp_comm_hooks.quantization_hooks.quantization_pertensor_hook">quantization_pertensor_hook() (in module torch.distributed.algorithms.ddp_comm_hooks.quantization_hooks)</a>
 </li>
-      <li><a href="generated/torch.ao.quantization.quantize.html#torch.ao.quantization.quantize">quantize (class in torch.ao.quantization)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="generated/torch.ao.quantization.quantize.html#torch.ao.quantization.quantize">quantize (class in torch.ao.quantization)</a>
+</li>
       <li><a href="generated/torch.ao.quantization.quantize_dynamic.html#torch.ao.quantization.quantize_dynamic">quantize_dynamic (class in torch.ao.quantization)</a>
 </li>
       <li><a href="generated/torch.quantize_per_channel.html#torch.quantize_per_channel">quantize_per_channel (class in torch)</a>
@@ -18523,6 +18819,12 @@ document.write(`
         <li><a href="generated/torch.xpu.streams.Stream.html#torch.xpu.streams.Stream.query">(torch.xpu.streams.Stream method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.Context.query_device">query_device() (torch.distributed._ibverbs.Context method)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.Context.query_gid">query_gid() (torch.distributed._ibverbs.Context method)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.Context.query_port">query_port() (torch.distributed._ibverbs.Context method)</a>
+</li>
       <li><a href="autograd.html#torch.autograd.graph.queue_callback">queue_callback() (in module torch.autograd.graph)</a>
 </li>
       <li><a href="distributed.html#torch.distributed.Store.queue_len">queue_len() (torch.distributed.Store method)</a>
@@ -18530,6 +18832,8 @@ document.write(`
       <li><a href="distributed.html#torch.distributed.Store.queue_pop">queue_pop() (torch.distributed.Store method)</a>
 </li>
       <li><a href="distributed.html#torch.distributed.Store.queue_push">queue_push() (torch.distributed.Store method)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QueuePair">QueuePair (class in torch.distributed._ibverbs)</a>
 </li>
       <li><a href="storage.html#torch.QUInt2x4Storage">QUInt2x4Storage (class in torch)</a>
 </li>
@@ -18693,6 +18997,10 @@ document.write(`
         <li><a href="generated/torch.xpu.XPUGraph.html#torch.xpu.XPUGraph.raw_xpu_graph_exec">(torch.xpu.XPUGraph method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCOpcode.RDMA_READ">RDMA_READ (torch.distributed._ibverbs.WCOpcode attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCOpcode.RDMA_WRITE">RDMA_WRITE (torch.distributed._ibverbs.WCOpcode attribute)</a>
+</li>
       <li><a href="distributed/elastic/events.html#torch.distributed.elastic.events.api.RdzvEvent">RdzvEvent (class in torch.distributed.elastic.events.api)</a>
 </li>
       <li><a href="distributed/transport.html#torch.distributed._transport.Transport.read">read() (torch.distributed._transport.Transport method)</a>
@@ -18843,9 +19151,15 @@ document.write(`
 </li>
       <li><a href="generated/torch.optim.lr_scheduler.SequentialLR.html#torch.optim.lr_scheduler.SequentialLR.recursive_undo">recursive_undo() (torch.optim.lr_scheduler.SequentialLR method)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCOpcode.RECV">RECV (torch.distributed._ibverbs.WCOpcode attribute)</a>
+</li>
       <li><a href="distributed.html#torch.distributed.recv">recv() (in module torch.distributed)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.ExportedQueue.recv_cq">recv_cq (torch.distributed._ibverbs.mlx5.ExportedQueue property)</a>
+</li>
       <li><a href="distributed.html#torch.distributed.recv_object_list">recv_object_list() (in module torch.distributed)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCOpcode.RECV_RDMA_WITH_IMM">RECV_RDMA_WITH_IMM (torch.distributed._ibverbs.WCOpcode attribute)</a>
 </li>
       <li><a href="torch.overrides.html#torch.overrides.redispatch_function">redispatch_function() (in module torch.overrides)</a>
 </li>
@@ -18907,6 +19221,10 @@ document.write(`
         <li><a href="generated/torch.nn.modules.padding.ReflectionPad3d.html#torch.nn.modules.padding.ReflectionPad3d">(class in torch.nn.modules.padding)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.ProtectionDomain.reg_dmabuf_mr">reg_dmabuf_mr() (torch.distributed._ibverbs.ProtectionDomain method)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.ProtectionDomain.reg_mr">reg_mr() (torch.distributed._ibverbs.ProtectionDomain method)</a>
+</li>
       <li><a href="autograd.html#torch.autograd.graph.region_activation_memory_budget">region_activation_memory_budget() (in module torch.autograd.graph)</a>
 </li>
       <li><a href="generated/torch.fx.passes.regional_inductor.regional_inductor.html#torch.fx.passes.regional_inductor.regional_inductor">regional_inductor() (in module torch.fx.passes.regional_inductor)</a>
@@ -19537,6 +19855,8 @@ document.write(`
 </li>
       <li><a href="distributed/fsdp.html#torch.distributed.fsdp.FullyShardedDataParallel.rekey_optim_state_dict">rekey_optim_state_dict() (torch.distributed.fsdp.FullyShardedDataParallel static method)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.AccessFlags.RELAXED_ORDERING">RELAXED_ORDERING (torch.distributed._ibverbs.AccessFlags attribute)</a>
+</li>
       <li><a href="distributions.html#torch.distributions.relaxed_bernoulli.RelaxedBernoulli">RelaxedBernoulli (class in torch.distributions.relaxed_bernoulli)</a>
 </li>
       <li><a href="distributions.html#torch.distributions.relaxed_categorical.RelaxedOneHotCategorical">RelaxedOneHotCategorical (class in torch.distributions.relaxed_categorical)</a>
@@ -19579,6 +19899,16 @@ document.write(`
         <li><a href="generated/torch.fx.experimental.migrate_gradual_types.constraint_generator.relu_inference_rule.html#torch.fx.experimental.migrate_gradual_types.constraint_generator.relu_inference_rule">(in module torch.fx.experimental.migrate_gradual_types.constraint_generator)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.REM_ABORT_ERR">REM_ABORT_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.REM_ACCESS_ERR">REM_ACCESS_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.REM_INV_RD_REQ_ERR">REM_INV_RD_REQ_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.REM_INV_REQ_ERR">REM_INV_REQ_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.REM_OP_ERR">REM_OP_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
       <li><a href="generated/torch.remainder.html#torch.remainder">remainder() (in module torch)</a>
 
       <ul>
@@ -19603,7 +19933,13 @@ document.write(`
         <li><a href="distributed/rpc.html#torch.distributed.rpc.PyRRef.remote">(torch.distributed.rpc.PyRRef method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.AccessFlags.REMOTE_ATOMIC">REMOTE_ATOMIC (torch.distributed._ibverbs.AccessFlags attribute)</a>
+</li>
       <li><a href="distributed/rpc.html#torch.distributed.nn.api.remote_module.RemoteModule.remote_parameters">remote_parameters() (torch.distributed.nn.api.remote_module.RemoteModule method)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.AccessFlags.REMOTE_READ">REMOTE_READ (torch.distributed._ibverbs.AccessFlags attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.AccessFlags.REMOTE_WRITE">REMOTE_WRITE (torch.distributed._ibverbs.AccessFlags attribute)</a>
 </li>
       <li><a href="distributed/transport.html#torch.distributed._transport.RemoteBuffer">RemoteBuffer (class in torch.distributed._transport)</a>
 </li>
@@ -19811,6 +20147,8 @@ document.write(`
         <li><a href="generated/torch.Tensor.requires_grad_.html#torch.Tensor.requires_grad_">(torch.Tensor method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QPState.RESET">RESET (torch.distributed._ibverbs.QPState attribute)</a>
+</li>
       <li><a href="generated/torch.compiler.reset.html#torch.compiler.reset">reset() (in module torch.compiler)</a>
 
       <ul>
@@ -19989,6 +20327,8 @@ document.write(`
 </li>
       <li><a href="generated/torch.fx.experimental.symbolic_shapes.resolve_unbacked_bindings.html#torch.fx.experimental.symbolic_shapes.resolve_unbacked_bindings">resolve_unbacked_bindings() (in module torch.fx.experimental.symbolic_shapes)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.RESP_TIMEOUT_ERR">RESP_TIMEOUT_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
       <li><a href="generated/torch.fx.experimental.unification.multipledispatch.dispatcher.restart_ordering.html#torch.fx.experimental.unification.multipledispatch.dispatcher.restart_ordering">restart_ordering() (in module torch.fx.experimental.unification.multipledispatch.dispatcher)</a>
 </li>
       <li><a href="generated/torch.nn.attention.restore_flash_attention_impl.html#torch.nn.attention.restore_flash_attention_impl">restore_flash_attention_impl() (in module torch.nn.attention)</a>
@@ -20019,6 +20359,8 @@ document.write(`
         <li><a href="generated/torch.Tensor.retains_grad.html#torch.Tensor.retains_grad">(torch.Tensor attribute)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.RETRY_EXC_ERR">RETRY_EXC_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
       <li><a href="generated/torch.ao.quantization.fx.utils.return_arg_list.html#torch.ao.quantization.fx.utils.return_arg_list">return_arg_list (class in torch.ao.quantization.fx.utils)</a>
 </li>
       <li><a href="generated/torch.autograd.profiler_util.EventList.html#torch.autograd.profiler_util.EventList.reverse">reverse() (torch.autograd.profiler_util.EventList method)</a>
@@ -20044,6 +20386,8 @@ document.write(`
       <li><a href="generated/torch.fft.rfftn.html#torch.fft.rfftn">rfftn() (in module torch.fft)</a>
 </li>
       <li><a href="generated/torch.nn.utils.parametrize.ParametrizationList.html#torch.nn.utils.parametrize.ParametrizationList.right_inverse">right_inverse() (torch.nn.utils.parametrize.ParametrizationList method)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.MemoryRegion.rkey">rkey (torch.distributed._ibverbs.MemoryRegion property)</a>
 </li>
       <li><a href="generated/torch.rms_norm.html#torch.rms_norm">rms_norm() (in module torch)</a>
 
@@ -20102,6 +20446,8 @@ document.write(`
 </li>
       </ul></li>
       <li><a href="generated/torch.ao.nn.quantized.dynamic.modules.rnn.RNNCellBase.html#torch.ao.nn.quantized.dynamic.modules.rnn.RNNCellBase">RNNCellBase (class in torch.ao.nn.quantized.dynamic.modules.rnn)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.RNR_RETRY_EXC_ERR">RNR_RETRY_EXC_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
 </li>
       <li><a href="generated/torch.roll.html#torch.roll">roll() (in module torch)</a>
 
@@ -20195,6 +20541,14 @@ document.write(`
         <li><a href="generated/torch.optim.rprop.rprop_function.html#torch.optim.rprop.rprop">(in module torch.optim.rprop)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.ExportedQueue.rq_buf">rq_buf (torch.distributed._ibverbs.mlx5.ExportedQueue property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.ExportedQueue.rq_dbrec">rq_dbrec (torch.distributed._ibverbs.mlx5.ExportedQueue property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.ExportedQueue.rq_stride">rq_stride (torch.distributed._ibverbs.mlx5.ExportedQueue property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.ExportedQueue.rq_wqe_cnt">rq_wqe_cnt (torch.distributed._ibverbs.mlx5.ExportedQueue property)</a>
+</li>
       <li><a href="generated/torch.nn.RReLU.html#torch.nn.RReLU">RReLU (class in torch.nn)</a>
 
       <ul>
@@ -20278,6 +20632,10 @@ document.write(`
 </li>
       </ul></li>
       <li><a href="generated/torch.rsub.html#torch.rsub">rsub() (in module torch)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QPState.RTR">RTR (torch.distributed._ibverbs.QPState attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QPState.RTS">RTS (torch.distributed._ibverbs.QPState attribute)</a>
 </li>
       <li><a href="generated/torch.distributed.run.run.html#torch.distributed.run.run">run() (in module torch.distributed.run)</a>
 
@@ -20659,7 +21017,11 @@ document.write(`
       </ul></li>
       <li><a href="generated/torch.selu_.html#torch.selu_">selu_() (in module torch)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCOpcode.SEND">SEND (torch.distributed._ibverbs.WCOpcode attribute)</a>
+</li>
       <li><a href="distributed.html#torch.distributed.send">send() (in module torch.distributed)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.ExportedQueue.send_cq">send_cq (torch.distributed._ibverbs.mlx5.ExportedQueue property)</a>
 </li>
       <li><a href="distributed/transport.html#torch.distributed._transport.Transport.send_notification">send_notification() (torch.distributed._transport.Transport method)</a>
 </li>
@@ -21495,8 +21857,6 @@ document.write(`
         <li><a href="generated/torch.Tensor.smm.html#torch.Tensor.smm">(torch.Tensor method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="generated/torch.nn.functional.smooth_l1_loss.html#torch.nn.functional.smooth_l1_loss">smooth_l1_loss() (in module torch.nn.functional)</a>
 </li>
       <li><a href="generated/torch.nn.SmoothL1Loss.html#torch.nn.SmoothL1Loss">SmoothL1Loss (class in torch.nn)</a>
@@ -21505,6 +21865,8 @@ document.write(`
         <li><a href="generated/torch.nn.modules.loss.SmoothL1Loss.html#torch.nn.modules.loss.SmoothL1Loss">(class in torch.nn.modules.loss)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="generated/torch.cuda.green_contexts.SMPartition.html#torch.cuda.green_contexts.SMPartition">SMPartition (class in torch.cuda.green_contexts)</a>
 </li>
       <li><a href="generated/torch.mtia.snapshot.html#torch.mtia.snapshot">snapshot() (in module torch.mtia)</a>
@@ -21737,6 +22099,18 @@ document.write(`
 </li>
       <li><a href="generated/torch.sparse.spsolve.html#torch.sparse.spsolve">spsolve() (in module torch.sparse)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.ExportedQueue.sq_buf">sq_buf (torch.distributed._ibverbs.mlx5.ExportedQueue property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.ExportedQueue.sq_dbrec">sq_dbrec (torch.distributed._ibverbs.mlx5.ExportedQueue property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.ExportedQueue.sq_stride">sq_stride (torch.distributed._ibverbs.mlx5.ExportedQueue property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.ExportedQueue.sq_wqe_cnt">sq_wqe_cnt (torch.distributed._ibverbs.mlx5.ExportedQueue property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QPState.SQD">SQD (torch.distributed._ibverbs.QPState attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QPState.SQE">SQE (torch.distributed._ibverbs.QPState attribute)</a>
+</li>
       <li><a href="generated/torch.sqrt.html#torch.sqrt">sqrt() (in module torch)</a>
 
       <ul>
@@ -21853,6 +22227,12 @@ document.write(`
 </li>
       <li><a href="monitor.html#torch.monitor.Stat">Stat (class in torch.monitor)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.PortAttr.state">state (torch.distributed._ibverbs.PortAttr property)</a>
+
+      <ul>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QueuePair.state">(torch.distributed._ibverbs.QueuePair property)</a>
+</li>
+      </ul></li>
       <li><a href="user_guide/torch_compiler/export/api_reference.html#torch.export.ExportedProgram.state_dict">state_dict (torch.export.ExportedProgram property)</a>
 </li>
       <li><a href="distributed/checkpoint.html#torch.distributed.checkpoint.stateful.Stateful.state_dict">state_dict() (torch.distributed.checkpoint.stateful.Stateful method)</a>
@@ -21980,6 +22360,10 @@ document.write(`
       <li><a href="generated/torch.fx.experimental.symbolic_shapes.statically_known_true.html#torch.fx.experimental.symbolic_shapes.statically_known_true">statically_known_true() (in module torch.fx.experimental.symbolic_shapes)</a>
 </li>
       <li><a href="utils/benchmark.html#torch.utils.benchmark.CallgrindStats.stats">stats() (torch.utils.benchmark.CallgrindStats method)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WorkCompletion.status">status (torch.distributed._ibverbs.WorkCompletion property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WorkCompletion.status_str">status_str (torch.distributed._ibverbs.WorkCompletion property)</a>
 </li>
       <li><a href="distributed/elastic/multiprocessing.html#torch.distributed.elastic.multiprocessing.api.Std">Std (class in torch.distributed.elastic.multiprocessing.api)</a>
 </li>
@@ -22323,6 +22707,8 @@ document.write(`
         <li><a href="generated/torch.Tensor.subtract_.html#torch.Tensor.subtract_">(torch.Tensor method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.SUCCESS">SUCCESS (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
       <li><a href="generated/torch.sum.html#torch.sum">sum() (in module torch)</a>
 
       <ul>
@@ -22911,6 +23297,10 @@ document.write(`
 </li>
       <li><a href="monitor.html#torch.monitor.Event.timestamp">timestamp (torch.monitor.Event property)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.TM_ERR">TM_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.TM_RNDV_INCOMPLETE">TM_RNDV_INCOMPLETE (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
       <li><a href="nn.attention.flex_attention.html#torch.nn.attention.flex_attention.BlockMask.to">to() (torch.nn.attention.flex_attention.BlockMask method)</a>
 
       <ul>
@@ -22937,6 +23327,8 @@ document.write(`
         <li><a href="fx.html#torch.fx.Tracer.to_bool">(torch.fx.Tracer method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QPInfo.to_bytes">to_bytes() (torch.distributed._ibverbs.QPInfo method)</a>
+</li>
       <li><a href="nn.attention.flex_attention.html#torch.nn.attention.flex_attention.BlockMask.to_dense">to_dense() (torch.nn.attention.flex_attention.BlockMask method)</a>
 
       <ul>
@@ -22973,6 +23365,8 @@ document.write(`
 </li>
       <li><a href="distributed/rpc.html#torch.distributed.rpc.PyRRef.to_here">to_here() (torch.distributed.rpc.PyRRef method)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QueuePair.to_init">to_init() (torch.distributed._ibverbs.QueuePair method)</a>
+</li>
       <li><a href="distributed/tensor.html#torch.distributed.tensor.DTensor.to_local">to_local() (torch.distributed.tensor.DTensor method)</a>
 </li>
       <li><a href="generated/torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT.html#torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT.to_mkldnn">to_mkldnn() (torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT method)</a>
@@ -22995,6 +23389,10 @@ document.write(`
         <li><a href="generated/torch.sparse.semi_structured.SparseSemiStructuredTensorCUTLASS.html#torch.sparse.semi_structured.SparseSemiStructuredTensorCUTLASS.to_padded_tensor">(torch.sparse.semi_structured.SparseSemiStructuredTensorCUTLASS method)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QueuePair.to_rtr">to_rtr() (torch.distributed._ibverbs.QueuePair method)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.QueuePair.to_rts">to_rts() (torch.distributed._ibverbs.QueuePair method)</a>
+</li>
       <li><a href="generated/torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT.html#torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT.to_sparse">to_sparse() (torch.sparse.semi_structured.SparseSemiStructuredTensorCUSPARSELT method)</a>
 
       <ul>
@@ -25900,6 +26298,8 @@ document.write(`
         <li><a href="user_guide/torch_compiler/export/api_reference.html#module-torch.export.passes">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     torch.export.pt2_archive
 
@@ -25907,8 +26307,6 @@ document.write(`
         <li><a href="user_guide/torch_compiler/export/api_reference.html#module-torch.export.pt2_archive">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     torch.export.pt2_archive.constants
 
@@ -29209,6 +29607,12 @@ document.write(`
 <h2 id="U">U</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.unavailable_reason">unavailable_reason() (in module torch.distributed._ibverbs)</a>
+
+      <ul>
+        <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.mlx5.unavailable_reason">(in module torch.distributed._ibverbs.mlx5)</a>
+</li>
+      </ul></li>
       <li><a href="generated/torch.unbind.html#torch.unbind">unbind() (in module torch)</a>
 
       <ul>
@@ -29364,6 +29768,8 @@ document.write(`
       <li><a href="distributed/fsdp.fully_shard.html#torch.distributed.fsdp.UnshardHandle">UnshardHandle (class in torch.distributed.fsdp)</a>
 </li>
       <li><a href="generated/torch.nn.utils.rnn.PackedSequence.html#torch.nn.utils.rnn.PackedSequence.unsorted_indices">unsorted_indices (torch.nn.utils.rnn.PackedSequence attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.LinkLayer.UNSPECIFIED">UNSPECIFIED (torch.distributed._ibverbs.LinkLayer attribute)</a>
 </li>
       <li><a href="generated/torch.unsqueeze.html#torch.unsqueeze">unsqueeze() (in module torch)</a>
 
@@ -29689,6 +30095,12 @@ document.write(`
         <li><a href="generated/torch.nn.utils.convert_parameters.vector_to_parameters.html#torch.nn.utils.convert_parameters.vector_to_parameters">(in module torch.nn.utils.convert_parameters)</a>
 </li>
       </ul></li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WorkCompletion.vendor_err">vendor_err (torch.distributed._ibverbs.WorkCompletion property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.DeviceAttr.vendor_id">vendor_id (torch.distributed._ibverbs.DeviceAttr property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.DeviceAttr.vendor_part_id">vendor_part_id (torch.distributed._ibverbs.DeviceAttr property)</a>
+</li>
       <li><a href="backends.html#torch.backends.mkl.verbose">verbose (class in torch.backends.mkl)</a>
 
       <ul>
@@ -29893,6 +30305,12 @@ document.write(`
 </li>
       <li><a href="nn.attention.flex_attention.html#torch.nn.attention.flex_attention.FlexKernelOptions.waves_per_eu">waves_per_eu (torch.nn.attention.flex_attention.FlexKernelOptions attribute)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WorkCompletion.wc_flags">wc_flags (torch.distributed._ibverbs.WorkCompletion property)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCOpcode">WCOpcode (class in torch.distributed._ibverbs)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus">WCStatus (class in torch.distributed._ibverbs)</a>
+</li>
       <li><a href="distributions.html#torch.distributions.weibull.Weibull">Weibull (class in torch.distributions.weibull)</a>
 </li>
       <li><a href="generated/torch.nn.utils.weight_norm.html#torch.nn.utils.weight_norm">weight_norm() (in module torch.nn.utils)</a>
@@ -29947,6 +30365,8 @@ document.write(`
 </li>
       <li><a href="distributed.html#torch.distributed.distributed_c10d.PostHookArgs.work">work (torch.distributed.distributed_c10d.PostHookArgs property)</a>
 </li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WorkCompletion">WorkCompletion (class in torch.distributed._ibverbs)</a>
+</li>
       <li><a href="distributed/elastic/agent.html#torch.distributed.elastic.agent.server.Worker">Worker (class in torch.distributed.elastic.agent.server)</a>
 </li>
       <li><a href="distributed/elastic/control_plane.html#torch.distributed.elastic.control_plane.worker_main">worker_main() (in module torch.distributed.elastic.control_plane)</a>
@@ -29958,6 +30378,10 @@ document.write(`
       <li><a href="distributed/elastic/agent.html#torch.distributed.elastic.agent.server.WorkerSpec">WorkerSpec (class in torch.distributed.elastic.agent.server)</a>
 </li>
       <li><a href="distributed/elastic/agent.html#torch.distributed.elastic.agent.server.WorkerState">WorkerState (class in torch.distributed.elastic.agent.server)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WCStatus.WR_FLUSH_ERR">WR_FLUSH_ERR (torch.distributed._ibverbs.WCStatus attribute)</a>
+</li>
+      <li><a href="distributed/ibverbs.html#torch.distributed._ibverbs.WorkCompletion.wr_id">wr_id (torch.distributed._ibverbs.WorkCompletion property)</a>
 </li>
       <li><a href="distributed/fsdp.html#torch.distributed.fsdp.wrap.wrap">wrap() (in module torch.distributed.fsdp.wrap)</a>
 

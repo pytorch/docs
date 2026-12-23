@@ -35,7 +35,7 @@ It is lazily initialized, so you can always import it and use
 | [`stream`](generated/torch.xpu.stream_function.html#torch.xpu.stream) | Wrap around the Context-manager StreamContext that selects a given stream. |
 | [`synchronize`](generated/torch.xpu.synchronize.html#torch.xpu.synchronize) | Wait for all kernels in all streams on a XPU device to complete. |
 | [`temperature`](generated/torch.xpu.temperature.html#torch.xpu.temperature) | Return the GPU temperature in degrees Celsius. |
-| [`utilization`](generated/torch.xpu.utilization.html#torch.xpu.utilization) | Return the GPU engine utilization as a percentage. |
+| [`utilization`](generated/torch.xpu.utilization.html#torch.xpu.utilization) | Return the GPU compute engine utilization as a percentage. |
 
 ## Random Number Generator
 
@@ -88,7 +88,7 @@ It is lazily initialized, so you can always import it and use
 | [`set_per_process_memory_fraction`](generated/torch.xpu.memory.set_per_process_memory_fraction.html#torch.xpu.memory.set_per_process_memory_fraction) | Set the memory fraction for a single process on XPU device. |
 | [`MemPool`](generated/torch.xpu.memory.MemPool.html#torch.xpu.memory.MemPool) | MemPool represents a pool of memory in a caching allocator. |
 
-*class*torch.xpu.use_mem_pool(*pool*, *device=None*)[[source]](https://github.com/pytorch/pytorch/blob/87eb9a2f79bd270bd16e132396cb123da7d8a513/torch/xpu/memory.py#L657)
+*class*torch.xpu.use_mem_pool(*pool*, *device=None*)[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/xpu/memory.py#L657)
 
 A context manager that routes allocations to a given pool.
 

@@ -38,7 +38,7 @@ The [`torch.xpu`](../xpu.html#module-torch.xpu) module provides telemetry APIs t
 - [`torch.xpu.temperature()`](../generated/torch.xpu.temperature.html#torch.xpu.temperature): GPU core temperature
 - [`torch.xpu.clock_rate()`](../generated/torch.xpu.clock_rate.html#torch.xpu.clock_rate): GPU clock frequency
 - [`torch.xpu.power_draw()`](../generated/torch.xpu.power_draw.html#torch.xpu.power_draw): Power consumption
-- [`torch.xpu.utilization()`](../generated/torch.xpu.utilization.html#torch.xpu.utilization): Engine utilization
+- [`torch.xpu.utilization()`](../generated/torch.xpu.utilization.html#torch.xpu.utilization): Compute engine utilization
 - [`torch.xpu.memory_usage()`](../generated/torch.xpu.memory_usage.html#torch.xpu.memory_usage): Memory bandwidth utilization
 - [`torch.xpu.device_memory_used()`](../generated/torch.xpu.device_memory_used.html#torch.xpu.device_memory_used): Global memory usage
 - [`torch.xpu.memory.list_gpu_processes()`](../generated/torch.xpu.memory.list_gpu_processes.html#torch.xpu.memory.list_gpu_processes): Memory usage per process

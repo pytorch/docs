@@ -1,5 +1,5 @@
 # torch.mtia.is_bf16_supported
 
-torch.mtia.is_bf16_supported(*including_emulation=True*)[[source]](https://github.com/pytorch/pytorch/blob/87eb9a2f79bd270bd16e132396cb123da7d8a513/torch/mtia/__init__.py#L237)
+torch.mtia.is_bf16_supported(*including_emulation=True*)[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/mtia/__init__.py#L237)
 
 Return a bool indicating if the current MTIA device supports dtype bfloat16.

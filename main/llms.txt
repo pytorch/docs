@@ -65,6 +65,7 @@
 - [FullyShardedDataParallel](https://docs.pytorch.org/docs/stable/distributed/fsdp.md)
 - [torch.distributed.fsdp.fully_shard](https://docs.pytorch.org/docs/stable/distributed/fsdp.fully_shard.md)
 - [Functional Collectives](https://docs.pytorch.org/docs/stable/distributed/functional_collectives.md)
+- [torch.distributed._ibverbs](https://docs.pytorch.org/docs/stable/distributed/ibverbs.md)
 - [Distributed Optimizers](https://docs.pytorch.org/docs/stable/distributed/optim.md)
 - [Pipeline Parallelism](https://docs.pytorch.org/docs/stable/distributed/pipelining.md)
 - [Distributed RPC Framework](https://docs.pytorch.org/docs/stable/distributed/rpc.md)

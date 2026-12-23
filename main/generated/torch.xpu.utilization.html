@@ -80,7 +80,7 @@
 
 <meta name="llm:navigation-file" content="https://docs.pytorch.org/docs/stable/llms.txt">
 <meta name="llm:sitemap" content="https://docs.pytorch.org/docs/stable/sitemap.xml">
-<meta name="llm:version" content="main (2.17.0a0+git87eb9a2 )">
+<meta name="llm:version" content="main (2.17.0a0+gitbd81eba )">
 <meta name="llm:project" content="PyTorch">
 <meta name="llm:page-type" content="api">
 <link rel="alternate" type="text/plain" href="https://docs.pytorch.org/docs/stable/llms.txt" title="LLM Navigation Guide">
@@ -186,7 +186,7 @@
   fbq('track', 'PageView');
 </script>
 <script>
-  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git87eb9a2 )');
+  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+gitbd81eba )');
 </script>
 <noscript>
   <img height="1" width="1" src="https://www.facebook.com/tr?id=243028289693773&ev=PageView&noscript=1" />
@@ -3324,8 +3324,8 @@ document.write(`
 <h1>torch.xpu.utilization<a class="headerlink" href="#torch-xpu-utilization" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="torch.xpu.utilization">
-<span class="sig-prename descclassname"><span class="pre">torch.xpu.</span></span><span class="sig-name descname"><span class="pre">utilization</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/87eb9a2f79bd270bd16e132396cb123da7d8a513/torch/xpu/__init__.py#L1260"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.xpu.utilization" title="Link to this definition">#</a></dt>
-<dd><p>Return the GPU engine utilization as a percentage.</p>
+<span class="sig-prename descclassname"><span class="pre">torch.xpu.</span></span><span class="sig-name descname"><span class="pre">utilization</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/xpu/__init__.py#L1258"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.xpu.utilization" title="Link to this definition">#</a></dt>
+<dd><p>Return the GPU compute engine utilization as a percentage.</p>
 <p>The value is computed by dividing the active-time delta by the time delta
 between two engine-activity reads separated by a 100ms sampling interval.</p>
 <dl class="field-list simple">
@@ -3705,7 +3705,7 @@ sampling interval required to compute an accurate utilization reading.</p>
        "headline": "torch.xpu.utilization",
        "description": "PyTorch Documentation. Explore PyTorch, an open-source machine learning library that accelerates the path from research prototyping to production deployment.",
        "url": "/generated/torch.xpu.utilization.html",
-       "articleBody": "torch.xpu.utilization# torch.xpu.utilization(device=None)[source]# Return the GPU engine utilization as a percentage. The value is computed by dividing the active-time delta by the time delta between two engine-activity reads separated by a 100ms sampling interval. Parameters: device (torch.device, str or int, optional) \u2013 selected device. Uses the current device, given by current_device(), if None (default). Return type: float Note This function blocks for approximately 100ms per call due to the sampling interval required to compute an accurate utilization reading. Note This API may require elevated privileges (e.g. sudo) to access GPU utilization information.",
+       "articleBody": "torch.xpu.utilization# torch.xpu.utilization(device=None)[source]# Return the GPU compute engine utilization as a percentage. The value is computed by dividing the active-time delta by the time delta between two engine-activity reads separated by a 100ms sampling interval. Parameters: device (torch.device, str or int, optional) \u2013 selected device. Uses the current device, given by current_device(), if None (default). Return type: float Note This function blocks for approximately 100ms per call due to the sampling interval required to compute an accurate utilization reading. Note This API may require elevated privileges (e.g. sudo) to access GPU utilization information.",
        "author": {
          "@type": "Organization",
          "name": "PyTorch Contributors",
