@@ -1,6 +1,6 @@
 # torch.cuda.graphs.register_graph_destroy_hook
 
-torch.cuda.graphs.register_graph_destroy_hook(*fn*)[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/cuda/graphs.py#L1138)
+torch.cuda.graphs.register_graph_destroy_hook(*fn*)[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/cuda/graphs.py#L1138)
 
 Register `fn(graph_ids)` to run when a CUDA graph is destroyed. Returns a handle whose
 `remove()` unregisters it.

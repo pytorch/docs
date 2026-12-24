@@ -1,27 +1,37 @@
 # Event
 
-*class*torch.mps.event.Event(*enable_timing=False*)[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/mps/event.py#L17)
+*class*torch.mps.event.Event(*enable_timing=False*)[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/mps/event.py#L17)
 
 Wrapper around an MPS event.
 
-MPS events are synchronization markers that can be used to monitor the
-device's progress, to accurately measure timing, and to synchronize MPS streams.
+MPS events can monitor device progress, measure elapsed time, and synchronize
+MPS streams. With `enable_timing=True`, each `record()` inserts a small
+GPU memory fill and synchronization barriers into the stream.
 
 Parameters:
 
 **enable_timing** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)*,**optional*) - indicates if the event should measure time
 (default: `False`)
 
-elapsed_time(*end_event*)[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/mps/event.py#L70)
+elapsed_time(*end_event*)[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/mps/event.py#L71)
 
-Returns the time elapsed in milliseconds after the event was
-recorded and before the end_event was recorded.
+Returns the elapsed time in milliseconds between this event and `end_event`.
+
+If MPS cannot encode a timing marker, the event still supports
+synchronization, but this method raises [`RuntimeError`](https://docs.python.org/3/builtins/exceptions.html#RuntimeError).
+
+Note
+
+Recording timing events adds GPU work that can dominate short intervals.
+After warming up, run the workload several times between two events and
+divide the elapsed time by the iteration count. This estimates average
+time per iteration, not isolated kernel latency.
 
 Return type:
 
 [float](https://docs.python.org/3/builtins/functions.html#float)
 
-query()[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/mps/event.py#L60)
+query()[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/mps/event.py#L61)
 
 Returns True if all work currently captured by event has completed.
 
@@ -29,7 +39,7 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-record(*stream=None*)[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/mps/event.py#L36)
+record(*stream=None*)[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/mps/event.py#L37)
 
 Records the event in a given stream.
 
@@ -37,12 +47,12 @@ Parameters:
 
 **stream** ([*torch.mps.Stream*](torch.mps.Stream_class.html#torch.mps.Stream)*,*[*torch.Stream*](torch.Stream.html#torch.Stream)*,**optional*) - Uses `torch.mps.current_stream()` if no stream is specified.
 
-synchronize()[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/mps/event.py#L64)
+synchronize()[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/mps/event.py#L65)
 
 Waits until the completion of all work currently captured in this event.
 This prevents the CPU thread from proceeding until the event completes.
 
-wait(*stream=None*)[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/mps/event.py#L48)
+wait(*stream=None*)[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/mps/event.py#L49)
 
 Makes all future work submitted to the given stream wait for this event.
 

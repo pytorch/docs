@@ -1,6 +1,6 @@
 # torch.cpu.is_available
 
-torch.cpu.is_available()[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/cpu/__init__.py#L117)
+torch.cpu.is_available()[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/cpu/__init__.py#L117)
 
 Returns a bool indicating if CPU is currently available.
 

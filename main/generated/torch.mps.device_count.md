@@ -1,6 +1,6 @@
 # torch.mps.device_count
 
-torch.mps.device_count()[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/mps/__init__.py#L25)
+torch.mps.device_count()[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/mps/__init__.py#L25)
 
 Returns the number of available MPS devices.
 

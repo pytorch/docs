@@ -79,7 +79,8 @@ miss runs eagerly, as that frame did during capture.
 - `load(..., allow_serve_time_compiles=True)` compiles a miss with the capture's backend
 and options, as `torch.compile` would. Only an *installed* artifact
 (`PrecompiledRunnable.installed`) has a compiler behind it; passing the flag for a
-standalone artifact raises.
+standalone artifact raises, as it does for a capture whose backend was given as a
+callable or is not registered in the loading process.
 - The `"force_eager"` and `"eager_on_recompile"` stances of
 [`torch.compiler.set_stance()`](generated/torch.compiler.set_stance.html#torch.compiler.set_stance) also change serving; see
 `torch.compiler.precompile.load()`.
@@ -99,7 +100,7 @@ one off, read the capture's `summary()`: `capture_errors`, `uncovered_frames` an
 `bypassed` explain a `require_complete` refusal, and `risky_dropped_guards` a
 `require_no_risky_drops` one.
 
-torch.compiler.precompile.capture(*fn*, */*, ***, *artifact_path*, *cache_path*, *tracer=DynamoTracer(guard_filter_fn=None, recompile_limit=256, dynamic=None, require_complete=True, require_no_risky_drops=True)*, *backend='inductor'*, *mode=None*, *options=None*)[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/_precompile.py#L3960)
+torch.compiler.precompile.capture(*fn*, */*, ***, *artifact_path*, *cache_path*, *tracer=DynamoTracer(guard_filter_fn=None, recompile_limit=256, dynamic=None, require_complete=True, require_no_risky_drops=True)*, *backend='inductor'*, *mode=None*, *options=None*)[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/_precompile.py#L3978)
 
 Capture `fn` across the calls YOUR loop makes, writing the artifact on exit.
 
@@ -201,6 +202,26 @@ re-runs at serve time through the live autograd engine, accumulating
 `.grad` like eager); serve the artifact under the grad mode it was
 captured in.
 
+A `DynamoTracer` capture also takes the other backends
+[`torch.compile()`](generated/torch.compile.html#torch.compile) does: a registered name such as `"aot_eager"`, or a
+backend callable. The artifact carries what the backend compiled, so the
+backend has to compile through AOTAutograd, with compilers that return an
+`OutputCode` (`aot_autograd(fw_compiler=...)`): its graphs are saved
+through the AOTAutograd cache.
+A backend that returns any other callable (a wrapper around the AOTAutograd
+one included), or whose compilers return Inductor's compiled graph without
+the backend being `"inductor"`, raises
+`PrecompileError` when the capture saves; an
+AOTAutograd compiler that returns something other than an `OutputCode`
+fails its compile, with Dynamo's `BackendCompilerFailed`. Whatever the
+saved graph unpickles has to be importable where the artifact is loaded.
+The Inductor lowering and compile-time kernel tuning described below apply
+to `"inductor"` only.
+A backend given by name is recorded under that name and a callable under
+its qualified name, or its type's when it has none, so
+`load(..., allow_serve_time_compiles=True)` takes only a capture given a
+registered name, registered in the loading process too.
+
 An `"inductor"` capture tunes every kernel while its graph lowers, since
 the artifact replays each kernel with one frozen config: Inductor's
 kernels, forward included, are tuned on synthetic inputs at the size
@@ -284,7 +305,7 @@ Return type:
 
 *Capture*[~_P, *_R*]
 
-torch.compiler.precompile.load(*artifact_path*, *cache_path*, ***, *allow_serve_time_compiles=False*)[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/_precompile.py#L4234)
+torch.compiler.precompile.load(*artifact_path*, *cache_path*, ***, *allow_serve_time_compiles=False*)[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/_precompile.py#L4281)
 
 Reconstruct a runnable from the two files a precompile capture wrote.
 
@@ -405,9 +426,11 @@ process's Dynamo config: with `torch._dynamo.config.caching_precompile` on
 they drop identity guards (`ID_MATCH`, `CLOSURE_MATCH`, ...) exactly as
 any other compile in that process does.
 The flag does not lift the `compiled_autograd` refusal above. A standalone
-artifact has no compiler behind it, and an installed artifact captured
-before the flag existed cannot honor it, so passing the flag for either
-raises `PrecompileError`.
+artifact has no compiler behind it, an installed artifact captured before
+the flag existed cannot honor it, and neither can one whose backend is not
+registered in this process (any capture given a backend callable rather
+than a registered name), so passing the flag for any of them raises
+`PrecompileError`.
 
 Before its graphs load, the artifact imports the modules in its
 `CUSTOM_OP_MODULES` (the ones registering the custom ops its graphs call)
@@ -441,7 +464,7 @@ Return type:
 
 *PrecompiledRunnable*
 
-torch.compiler.precompile.no_compilation()[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/_precompile.py#L3820)
+torch.compiler.precompile.no_compilation()[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/_precompile.py#L3827)
 
 Forbid graph/kernel compilation and autotuning on every thread of this process.
 
@@ -554,7 +577,7 @@ exits it cannot be entered again, so call `capture()` again to retry.
 That includes a failed write at exit: the spent capture does not keep its
 pair, so fix the path and capture again.
 
-save()[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/_precompile.py#L539)
+save()[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/_precompile.py#L539)
 
 Write everything captured so far to the artifact files without ending the capture.
 
@@ -583,7 +606,7 @@ Variables:
 code objects (`SERVING_MODE = "installed"`); `False` for a
 standalone artifact.
 
-unload()[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/_precompile.py#L481)
+unload()[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/_precompile.py#L481)
 
 Remove whatever this loaded artifact installed; currently a no-op in every mode.
 

@@ -137,7 +137,7 @@ Raises:
 - [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) - If no ibverbs device matches `name`.
 - **IbVerbsError** - If `ibv_open_device` fails.
 
-torch.distributed._ibverbs.default_gid_index(*ctx*, *port=1*)[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/distributed/_ibverbs/__init__.py#L209)
+torch.distributed._ibverbs.default_gid_index(*ctx*, *port=1*)[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/distributed/_ibverbs/__init__.py#L209)
 
 Return the index of the GID to use on `port` of `ctx`. A RoCE v2 GID
 comes before a RoCE v1 GID, and a global GID before a link-local GID.
@@ -146,7 +146,7 @@ Return type:
 
 [int](https://docs.python.org/3/builtins/functions.html#int)
 
-torch.distributed._ibverbs.nearest_devices(*device=None*, *port=1*)[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/distributed/_ibverbs/__init__.py#L235)
+torch.distributed._ibverbs.nearest_devices(*device=None*, *port=1*)[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/distributed/_ibverbs/__init__.py#L235)
 
 Return the names of the RDMA devices nearest to the CUDA `device`. Of
 the devices with an active `port`, these are the ones on the NUMA node of
@@ -1078,7 +1078,7 @@ Return type:
 
 ExportedQueue
 
-torch.distributed._ibverbs.mlx5.map_queues(*qps*, *device=None*)[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/distributed/_ibverbs/mlx5.py#L272)
+torch.distributed._ibverbs.mlx5.map_queues(*qps*, *device=None*)[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/distributed/_ibverbs/mlx5.py#L272)
 
 Export the queues of `qps` (see `export_queue()`) and give them to
 kernels on the CUDA `device` (`None` uses the current CUDA device).
@@ -1211,7 +1211,7 @@ Send queue WQEBB stride in bytes (typically 64).
 
 Number of WQEBB slots in the send queue ring.
 
-*class*torch.distributed._ibverbs.mlx5.GpuCq(*buf*, *dbrec*, *cqe_cnt*, *cqe_size*, *cqn*)[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/distributed/_ibverbs/mlx5.py#L78)
+*class*torch.distributed._ibverbs.mlx5.GpuCq(*buf*, *dbrec*, *cqe_cnt*, *cqe_size*, *cqn*)[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/distributed/_ibverbs/mlx5.py#L78)
 
 Device-accessible addresses and geometry of a mapped mlx5 completion queue.
 
@@ -1223,7 +1223,7 @@ Variables:
 - **cqe_size** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) - Size of each CQE slot in bytes.
 - **cqn** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) - Hardware completion queue number.
 
-*class*torch.distributed._ibverbs.mlx5.GpuQueue(*qpn*, *sq_buf*, *sq_wqe_cnt*, *sq_stride*, *rq_buf*, *rq_wqe_cnt*, *rq_stride*, *sq_dbrec*, *rq_dbrec*, *bf_reg*, *bf_size*, *send_cq*, *recv_cq*)[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/distributed/_ibverbs/mlx5.py#L97)
+*class*torch.distributed._ibverbs.mlx5.GpuQueue(*qpn*, *sq_buf*, *sq_wqe_cnt*, *sq_stride*, *rq_buf*, *rq_wqe_cnt*, *rq_stride*, *sq_dbrec*, *rq_dbrec*, *bf_reg*, *bf_size*, *send_cq*, *recv_cq*)[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/distributed/_ibverbs/mlx5.py#L97)
 
 The fields of `ExportedQueue`, mapped to CUDA device addresses.
 
@@ -1246,7 +1246,7 @@ Variables:
 - **send_cq** (*torch.distributed._ibverbs.mlx5.GpuCq*) - Mapped `GpuCq` for the send completion queue.
 - **recv_cq** (*torch.distributed._ibverbs.mlx5.GpuCq*) - Mapped `GpuCq` for the receive completion queue.
 
-*class*torch.distributed._ibverbs.mlx5.GpuQueues[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/distributed/_ibverbs/mlx5.py#L135)
+*class*torch.distributed._ibverbs.mlx5.GpuQueues[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/distributed/_ibverbs/mlx5.py#L135)
 
 The exported queues and their CUDA registrations that let kernels use
 them. Make one with `map_queues()`. Close it after the kernels that use
@@ -1261,7 +1261,7 @@ Variables:
 **queues** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list)*[**GpuQueue**]*) - Mapped `GpuQueue` descriptors in the
 same order as `qps` passed to `map_queues()`.
 
-close()[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/distributed/_ibverbs/mlx5.py#L188)
+close()[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/distributed/_ibverbs/mlx5.py#L188)
 
 Unregister CUDA mappings and close the exported queues.
 

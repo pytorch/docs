@@ -1,6 +1,6 @@
 # torch.cuda.is_tf32_supported
 
-torch.cuda.is_tf32_supported()[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/cuda/__init__.py#L276)
+torch.cuda.is_tf32_supported()[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/cuda/__init__.py#L276)
 
 Return a bool indicating if the current CUDA/ROCm device supports dtype tf32.
 

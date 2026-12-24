@@ -1,6 +1,6 @@
 # torch.fx.experimental.unify_refinements.substitute_all_types
 
-torch.fx.experimental.unify_refinements.substitute_all_types(*graph*, *mapping*)[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/fx/experimental/unify_refinements.py#L109)
+torch.fx.experimental.unify_refinements.substitute_all_types(*graph*, *mapping*)[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/fx/experimental/unify_refinements.py#L109)
 
 Apply the most general unifier to all types in a graph
 till reaching a fixed point. If the input and output graph

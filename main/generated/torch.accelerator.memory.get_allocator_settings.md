@@ -1,6 +1,6 @@
 # torch.accelerator.memory.get_allocator_settings
 
-torch.accelerator.memory.get_allocator_settings()[[source]](https://github.com/pytorch/pytorch/blob/bd81eba9f6b90faa8cb87936237022e029ec2588/torch/accelerator/memory.py#L27)
+torch.accelerator.memory.get_allocator_settings()[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/accelerator/memory.py#L27)
 
 Return the caching allocator options in effect, including defaults.
 
