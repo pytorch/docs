@@ -1,6 +1,6 @@
 # torch.utils.jit.log_extract.run_nnc
 
-torch.utils.jit.log_extract.run_nnc(*ir*, *inputs*, *dynamic*)[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/utils/jit/log_extract.py#L107)
+torch.utils.jit.log_extract.run_nnc(*ir*, *inputs*, *dynamic*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/utils/jit/log_extract.py#L107)
 
 Return type:
 

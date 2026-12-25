@@ -100,7 +100,7 @@ one off, read the capture's `summary()`: `capture_errors`, `uncovered_frames` an
 `bypassed` explain a `require_complete` refusal, and `risky_dropped_guards` a
 `require_no_risky_drops` one.
 
-torch.compiler.precompile.capture(*fn*, */*, ***, *artifact_path*, *cache_path*, *tracer=DynamoTracer(guard_filter_fn=None, recompile_limit=256, dynamic=None, require_complete=True, require_no_risky_drops=True)*, *backend='inductor'*, *mode=None*, *options=None*)[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/_precompile.py#L3978)
+torch.compiler.precompile.capture(*fn*, */*, ***, *artifact_path*, *cache_path*, *tracer=DynamoTracer(guard_filter_fn=None, recompile_limit=256, dynamic=None, require_complete=True, require_no_risky_drops=True)*, *backend='inductor'*, *mode=None*, *options=None*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/_precompile.py#L3981)
 
 Capture `fn` across the calls YOUR loop makes, writing the artifact on exit.
 
@@ -207,7 +207,10 @@ A `DynamoTracer` capture also takes the other backends
 backend callable. The artifact carries what the backend compiled, so the
 backend has to compile through AOTAutograd, with compilers that return an
 `OutputCode` (`aot_autograd(fw_compiler=...)`): its graphs are saved
-through the AOTAutograd cache.
+through the AOTAutograd cache. A backend that returns a
+`torch._dynamo.aot_compile_types.SerializableCallable` instead is saved
+through its own `serialize_compile_artifacts`, and its class has to be
+importable where the artifact is loaded.
 A backend that returns any other callable (a wrapper around the AOTAutograd
 one included), or whose compilers return Inductor's compiled graph without
 the backend being `"inductor"`, raises
@@ -305,7 +308,7 @@ Return type:
 
 *Capture*[~_P, *_R*]
 
-torch.compiler.precompile.load(*artifact_path*, *cache_path*, ***, *allow_serve_time_compiles=False*)[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/_precompile.py#L4281)
+torch.compiler.precompile.load(*artifact_path*, *cache_path*, ***, *allow_serve_time_compiles=False*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/_precompile.py#L4287)
 
 Reconstruct a runnable from the two files a precompile capture wrote.
 
@@ -464,7 +467,7 @@ Return type:
 
 *PrecompiledRunnable*
 
-torch.compiler.precompile.no_compilation()[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/_precompile.py#L3827)
+torch.compiler.precompile.no_compilation()[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/_precompile.py#L3830)
 
 Forbid graph/kernel compilation and autotuning on every thread of this process.
 
@@ -577,7 +580,7 @@ exits it cannot be entered again, so call `capture()` again to retry.
 That includes a failed write at exit: the spent capture does not keep its
 pair, so fix the path and capture again.
 
-save()[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/_precompile.py#L539)
+save()[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/_precompile.py#L539)
 
 Write everything captured so far to the artifact files without ending the capture.
 
@@ -606,7 +609,7 @@ Variables:
 code objects (`SERVING_MODE = "installed"`); `False` for a
 standalone artifact.
 
-unload()[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/_precompile.py#L481)
+unload()[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/_precompile.py#L481)
 
 Remove whatever this loaded artifact installed; currently a no-op in every mode.
 

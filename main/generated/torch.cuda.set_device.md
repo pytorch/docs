@@ -1,6 +1,6 @@
 # torch.cuda.set_device
 
-torch.cuda.set_device(*device*)[[source]](https://github.com/pytorch/pytorch/blob/0418afa80d06ba2a9fe67f405a833bb584701958/torch/cuda/__init__.py#L768)
+torch.cuda.set_device(*device*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/cuda/__init__.py#L768)
 
 Set the current device.
 
