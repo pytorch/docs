@@ -1,6 +1,6 @@
 # torch.foreach.erfc
 
-torch.foreach.erfc(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...][[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/foreach/__init__.py#L426)
+torch.foreach.erfc(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...][[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/foreach/__init__.py#L426)
 
 Applies [`torch.erfc()`](torch.erfc.html#torch.erfc) to each tensor in `inputs`.
 

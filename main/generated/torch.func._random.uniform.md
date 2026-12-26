@@ -1,6 +1,6 @@
 # torch.func._random.uniform
 
-torch.func._random.uniform(*key*, **shape*, *low=0.0*, *high=1.0*, *dtype=None*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/func/_random.py#L315)
+torch.func._random.uniform(*key*, **shape*, *low=0.0*, *high=1.0*, *dtype=None*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/func/_random.py#L315)
 
 Generate uniformly distributed random values from a PRNG key.
 

@@ -1,6 +1,6 @@
 # Linear
 
-*class*torch.ao.nn.quantized.Linear(*in_features*, *out_features*, *bias_=True*, *dtype=torch.qint8*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/ao/nn/quantized/modules/linear.py#L117)
+*class*torch.ao.nn.quantized.Linear(*in_features*, *out_features*, *bias_=True*, *dtype=torch.qint8*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/ao/nn/quantized/modules/linear.py#L117)
 
 A quantized linear module with quantized tensor as inputs and outputs.
 We adopt the same interface as torch.nn.Linear, please see
@@ -29,7 +29,7 @@ Examples:
 torch.Size([128, 30])
 ```
 
-*classmethod*from_float(*mod*, *use_precomputed_fake_quant=False*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/ao/nn/quantized/modules/linear.py#L282)
+*classmethod*from_float(*mod*, *use_precomputed_fake_quant=False*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/ao/nn/quantized/modules/linear.py#L282)
 
 Create a quantized module from an observed float module
 
@@ -40,7 +40,7 @@ utilities or provided by the user
 - **use_precomputed_fake_quant** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) - if True, the module will reuse min/max
 values from the precomputed fake quant module.
 
-*classmethod*from_reference(*ref_qlinear*, *output_scale*, *output_zero_point*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/ao/nn/quantized/modules/linear.py#L346)
+*classmethod*from_reference(*ref_qlinear*, *output_scale*, *output_zero_point*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/ao/nn/quantized/modules/linear.py#L346)
 
 Create a (fbgemm/qnnpack) quantized module from a reference quantized module
 

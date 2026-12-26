@@ -1,16 +1,16 @@
 # ShapeEnv
 
-*class*torch.fx.experimental.symbolic_shapes.ShapeEnv(***, *should_record_events=None*, *tracked_fakes=None*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L4019)
+*class*torch.fx.experimental.symbolic_shapes.ShapeEnv(***, *should_record_events=None*, *tracked_fakes=None*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L4021)
 
-add_backed_var_to_val(*expr*, *val*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L6165)
+add_backed_var_to_val(*expr*, *val*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L6167)
 
 Adds a new symbol to the symbolic environment.
 
-add_var_to_val(*expr*, *val*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L6182)
+add_var_to_val(*expr*, *val*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L6184)
 
 Deprecated: use add_backed_var_to_val instead.
 
-bind_symbols(*placeholders*, *args*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L7241)
+bind_symbols(*placeholders*, *args*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L7243)
 
 Given a paired list of placeholders (fake tensors with
 symbolic sizes) and concrete arguments (regular tensors
@@ -31,7 +31,7 @@ Return type:
 
 [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[sympy.Symbol, [int](https://docs.python.org/3/builtins/functions.html#int)]
 
-bound_sympy(*expr*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L7313)
+bound_sympy(*expr*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L7315)
 
 Given a sympy expression, computes a ValueRanges bound for what values it can be
 
@@ -39,18 +39,18 @@ Return type:
 
 *ValueRanges*[*Expr*]
 
-check_equal(*other*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L4486)
+check_equal(*other*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L4488)
 
 Compare another ShapeEnv for equivalence
 
-cleanup()[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L9184)
+cleanup()[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L9186)
 
 Break reference cycles.
 
 This destroys the stacks. If you really want to keep them, we
 just need some way to break references on code objects.
 
-create_symbol(*val*, *source*, *dynamic_dim=DimDynamic.DUCK*, *constraint_dim=None*, *positive=True*, *do_not_specialize_zero_one=False*, *symbolic_context=None*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L5849)
+create_symbol(*val*, *source*, *dynamic_dim=DimDynamic.DUCK*, *constraint_dim=None*, *positive=True*, *do_not_specialize_zero_one=False*, *symbolic_context=None*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L5851)
 
 Create a new symbol which is tracked by this ShapeEnv
 
@@ -58,7 +58,7 @@ Return type:
 
 sympy.Expr
 
-create_symbolic_sizes_strides_storage_offset(*ex*, *source*, ***, *symbolic_context=None*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L5022)
+create_symbolic_sizes_strides_storage_offset(*ex*, *source*, ***, *symbolic_context=None*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L5024)
 
 Create symbolic sizes/strides/offset for a tensor.
 
@@ -69,7 +69,7 @@ Return type:
 
 [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[IntLikeType, ...], [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[IntLikeType, ...], IntLikeType]
 
-create_symboolnode(*sym*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L5635)
+create_symboolnode(*sym*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L5637)
 
 Create a SymBool object from a sympy boolean expression
 
@@ -77,7 +77,7 @@ Return type:
 
 [*SymBool*](../torch.html#torch.SymBool)
 
-create_symfloatnode(*sym*, ***, *hint*, *source=None*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L5567)
+create_symfloatnode(*sym*, ***, *hint*, *source=None*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L5569)
 
 Create a SymFloat value from a symbolic expression
 
@@ -85,7 +85,7 @@ Return type:
 
 FloatLikeType
 
-create_symintnode(*sym*, ***, *hint*, *source=None*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L5521)
+create_symintnode(*sym*, ***, *hint*, *source=None*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L5523)
 
 Create a SymInt value from a symbolic expression
 
@@ -97,7 +97,7 @@ Return type:
 
 IntLikeType
 
-create_unbacked_symbool()[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L5791)
+create_unbacked_symbool()[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L5793)
 
 Create a symbolic boolean without a hint value
 
@@ -105,7 +105,7 @@ Return type:
 
 [*SymBool*](../torch.html#torch.SymBool)
 
-create_unbacked_symfloat()[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L5678)
+create_unbacked_symfloat()[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L5680)
 
 Create a symbolic float without a hint value
 
@@ -113,7 +113,7 @@ Return type:
 
 [*SymFloat*](../torch.html#torch.SymFloat)
 
-create_unbacked_symint(*source=None*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L5706)
+create_unbacked_symint(*source=None*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L5708)
 
 Create a symbolic integer without a hint value
 
@@ -121,7 +121,7 @@ Return type:
 
 [*SymInt*](../torch.html#torch.SymInt)
 
-create_unspecified_symbol(*val*, *source*, *dynamic_dim=DimDynamic.DUCK*, *constraint_dim=None*, *symbolic_context=None*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L5819)
+create_unspecified_symbol(*val*, *source*, *dynamic_dim=DimDynamic.DUCK*, *constraint_dim=None*, *symbolic_context=None*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L5821)
 
 Create a symbol with an unspecified value
 
@@ -132,7 +132,7 @@ Return type:
 
 *Expr*
 
-create_unspecified_symint_and_symbol(*value*, *source*, *dynamic_dim*, *excluded_value=None*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L5613)
+create_unspecified_symint_and_symbol(*value*, *source*, *dynamic_dim*, *excluded_value=None*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L5615)
 
 Create a SymInt wrapping a new unspecified symbol
 
@@ -140,7 +140,7 @@ Return type:
 
 IntLikeType
 
-deserialize_symexpr(*code*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L7199)
+deserialize_symexpr(*code*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L7201)
 
 To be used by compile_fx to deserialize symexprs
 
@@ -148,7 +148,7 @@ Return type:
 
 [*SymInt*](../torch.html#torch.SymInt) | [*SymFloat*](../torch.html#torch.SymFloat) | [*SymBool*](../torch.html#torch.SymBool)
 
-error_on_new_guards()[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L4883)
+error_on_new_guards()[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L4885)
 
 Context manager that raises _ShapeEnvGuardError if a guard is attempted.
 
@@ -160,7 +160,7 @@ Return type:
 
 [*Generator*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Generator)[None, None, None]
 
-evaluate_expr(*orig_expr*, *hint=None*, *fx_node=None*, *fallback_value=None*, ***, *forcing_spec=False*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L8760)
+evaluate_expr(*orig_expr*, *hint=None*, *fx_node=None*, *fallback_value=None*, ***, *forcing_spec=False*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L8762)
 
 Given an expression, evaluates it, adding guards if necessary
 When fallback_value is not None the function return fallback_value instead of failing with data dependent error.
@@ -169,7 +169,7 @@ Return type:
 
 *Basic*
 
-evaluate_guards_expression(*code*, *args*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L7206)
+evaluate_guards_expression(*code*, *args*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L7208)
 
 Expected to be used with produce_guards_expression(). Evaluates an expression
 generated by produce_guards_expression for the given concrete args.
@@ -178,7 +178,7 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-evaluate_guards_for_args(*placeholders*, *args*, ***, *ignore_static=True*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L7214)
+evaluate_guards_for_args(*placeholders*, *args*, ***, *ignore_static=True*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L7216)
 
 Generate guards for a graph's placeholder values and evaluate the guards with args
 
@@ -186,7 +186,7 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-evaluate_sym_node(*sym_node*, *fallback_value=None*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L8677)
+evaluate_sym_node(*sym_node*, *fallback_value=None*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L8679)
 
 Given a SymNode, evaluates sym_node.expr, adding guards if necessary.
 
@@ -194,7 +194,7 @@ Return type:
 
 *Basic*
 
-format_guards(*verbose=False*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L7305)
+format_guards(*verbose=False*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L7307)
 
 Format this shape env's guard expressions with optional traceback info if verbose
 
@@ -202,14 +202,14 @@ Return type:
 
 [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-freeze()[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L4740)
+freeze()[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L4742)
 
 Freeze this ShapeEnv to stop accumulating guards
 
 A frozen ShapeEnv will ignore any further guards generated on it and
 only emit a warning which may lead to accuracy problems.
 
-freeze_runtime_asserts()[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L4749)
+freeze_runtime_asserts()[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L4751)
 
 Freeze this ShapeEnv to stop adding deferred runtime asserts.
 
@@ -218,7 +218,7 @@ frozen. This would indicate a lowering violation, or perhaps something
 we know statically is already True but we are checking it again in a way
 that is not clearly dischargeable.
 
-get_axioms(*symbols=None*, *compute_hint=False*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L7319)
+get_axioms(*symbols=None*, *compute_hint=False*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L7321)
 
 Given the symbols in an expression, it returns all the runtime asserts that have those symbols
 concatenated with all the guards.
@@ -228,7 +228,7 @@ Return type:
 
 [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[*Boolean*, ...]
 
-get_implications(*e*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L7350)
+get_implications(*e*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L7352)
 
 Given a expression, it returns a list of predicates that follow from it
 
@@ -236,7 +236,7 @@ Return type:
 
 [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[*Boolean*, *BooleanAtom*], ...]
 
-get_nontrivial_guards()[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L7297)
+get_nontrivial_guards()[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L7299)
 
 Returns a list of guard expressions that aren't statically known (i.e. not trivial)
 
@@ -244,7 +244,7 @@ Return type:
 
 [list](https://docs.python.org/3/builtins/stdtypes.html#list)[*Boolean*]
 
-get_pruned_guards(*symints*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L7227)
+get_pruned_guards(*symints*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L7229)
 
 Get a list of guards, but pruned so it only provides guards that
 reference symints from the passed in input
@@ -253,7 +253,7 @@ Return type:
 
 [list](https://docs.python.org/3/builtins/stdtypes.html#list)[*ShapeGuard*]
 
-guard_or_defer_runtime_assert(*orig_expr*, *msg*, *fx_node=None*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L9220)
+guard_or_defer_runtime_assert(*orig_expr*, *msg*, *fx_node=None*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L9222)
 
 Adds a guard that orig_expr is True if we can or fall back to adding an assert
 that is checked at runtime.
@@ -269,7 +269,7 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-guarding_hint_or_throw(*expr*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L7925)
+guarding_hint_or_throw(*expr*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L7927)
 
 Return a concrete hint for an expression.
 
@@ -280,7 +280,7 @@ Return type:
 
 [int](https://docs.python.org/3/builtins/functions.html#int) | [bool](https://docs.python.org/3/builtins/functions.html#bool) | [float](https://docs.python.org/3/builtins/functions.html#float)
 
-ignore_fresh_unbacked_symbols()[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L4731)
+ignore_fresh_unbacked_symbols()[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L4733)
 
 Indicates that the newly allocated unbacked SymInts are being
 discarded
@@ -289,7 +289,7 @@ Return type:
 
 [*Generator*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Generator)[None, None, None]
 
-is_unbacked_symint(*symbol*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L5769)
+is_unbacked_symint(*symbol*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L5771)
 
 Check if a sympy symbol matches the naming convention for unbacked symbols
 
@@ -297,7 +297,7 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-optimization_hint(*expr*, *fallback=None*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L7943)
+optimization_hint(*expr*, *fallback=None*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L7945)
 
 Return a concrete integer hint for an expression.
 
@@ -319,7 +319,7 @@ Return type:
 
 [int](https://docs.python.org/3/builtins/functions.html#int)
 
-patch_source_specialization(*source*, *check_fn*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L4438)
+patch_source_specialization(*source*, *check_fn*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L4440)
 
 Temporarily add symbol-level axioms to the ShapeEnv. This is useful when you want to "fork"
 and have parallel universes of ShapeEnvs. For example, we use this when doing multi-graph
@@ -338,7 +338,7 @@ Return type:
 
 [*Generator*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Generator)[None, None, None]
 
-produce_guards(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L6216)
+produce_guards(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L6218)
 
 Like produce_guards_verbose, but only returns the non-verbose python guard expressions
 (no verbose guards produced.)
@@ -347,7 +347,7 @@ Return type:
 
 [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-produce_guards_expression(*placeholders*, ***, *guards=None*, *ignore_static=True*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L7170)
+produce_guards_expression(*placeholders*, ***, *guards=None*, *ignore_static=True*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L7172)
 
 Expected to be used with evaluate_guards_expression(). Produces the guards
 for the given placeholders and returns a string expression to be evaluated
@@ -357,7 +357,7 @@ Return type:
 
 [str](https://docs.python.org/3/builtins/stdtypes.html#str) | None
 
-produce_guards_verbose(*placeholders*, *sources*, *source_ref=<function ShapeEnv.<lambda>>*, ***, *guards=None*, *input_contexts=None*, *equalities_inputs=None*, *_simplified=False*, *ignore_static=True*, *langs=('python'*, *'verbose_python')*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L6223)
+produce_guards_verbose(*placeholders*, *sources*, *source_ref=<function ShapeEnv.<lambda>>*, ***, *guards=None*, *input_contexts=None*, *equalities_inputs=None*, *_simplified=False*, *ignore_static=True*, *langs=('python'*, *'verbose_python')*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L6225)
 
 Generates a list of guards strings which, when evaluated in a context that
 defines tensors for all the sources, returns True or False depending
@@ -382,7 +382,7 @@ Return type:
 
 [list](https://docs.python.org/3/builtins/stdtypes.html#list)[_ShapeGuardsHelper]
 
-replace(*expr*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L7582)
+replace(*expr*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L7584)
 
 Apply symbol replacements to any symbols in the given expression.
 
@@ -396,12 +396,12 @@ Return type:
 
 *_SympyT*
 
-set_real_tensor_prop_unbacked_vals(*k*, *v*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L4592)
+set_real_tensor_prop_unbacked_vals(*k*, *v*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L4594)
 
 Used only when propagate_real_tensors; registers a value for an
 unbacked symbol, which can be used last resort to resolve hints.
 
-simplify(*expr*, ***, *axioms=None*, *var_to_range=None*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L7620)
+simplify(*expr*, ***, *axioms=None*, *var_to_range=None*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L7622)
 
 Use known constraints and replacements to simplify the given expr
 
@@ -409,7 +409,7 @@ Return type:
 
 *_SympyT*
 
-size_hint(*expr*, ***, *allow_none=False*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L7875)
+size_hint(*expr*, ***, *allow_none=False*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L7877)
 
 Gets a size hint for a given expression from the underlying shapes we had.
 Does not introduce a guard, so only use this when you can guarantee that
@@ -419,7 +419,7 @@ Return type:
 
 *Basic* | None
 
-suppress_guards()[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L4879)
+suppress_guards()[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L4881)
 
 Context manager to ignore all guards generated inside.
 
@@ -427,7 +427,7 @@ Return type:
 
 *_GeneratorContextManager*[None]
 
-transfer_symbols_from_foreign_shape_env(*sizes*, *strides*, *storage_offset*, *source*, ***, *symbolic_context=None*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/fx/experimental/symbolic_shapes.py#L5157)
+transfer_symbols_from_foreign_shape_env(*sizes*, *strides*, *storage_offset*, *source*, ***, *symbolic_context=None*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/symbolic_shapes.py#L5159)
 
 Transfer symbolic sizes/strides/offset from a foreign ShapeEnv
 into this one.

@@ -100,7 +100,7 @@ one off, read the capture's `summary()`: `capture_errors`, `uncovered_frames` an
 `bypassed` explain a `require_complete` refusal, and `risky_dropped_guards` a
 `require_no_risky_drops` one.
 
-torch.compiler.precompile.capture(*fn*, */*, ***, *artifact_path*, *cache_path*, *tracer=DynamoTracer(guard_filter_fn=None, recompile_limit=256, dynamic=None, require_complete=True, require_no_risky_drops=True)*, *backend='inductor'*, *mode=None*, *options=None*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/_precompile.py#L3981)
+torch.compiler.precompile.capture(*fn*, */*, ***, *artifact_path*, *cache_path*, *tracer=DynamoTracer(guard_filter_fn=None, recompile_limit=256, dynamic=None, require_complete=True, require_no_risky_drops=True)*, *backend='inductor'*, *mode=None*, *options=None*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/_precompile.py#L3981)
 
 Capture `fn` across the calls YOUR loop makes, writing the artifact on exit.
 
@@ -240,8 +240,12 @@ each backward while the forward's tensors are still live, so peak device
 memory during the capture grows by roughly the backward's working set.
 
 `mode` and `options` configure Inductor as they do for
-[`torch.compile()`](generated/torch.compile.html#torch.compile): at most one of them may be given, and only with
-`backend="inductor"`. They apply to every graph the capture compiles. A
+[`torch.compile()`](generated/torch.compile.html#torch.compile): at most one of them may be given, and they apply to
+every graph the capture compiles. With another backend, a
+`DynamoTracer` capture takes `options` alone and gives them to the
+backend unchecked, as [`torch.compile()`](generated/torch.compile.html#torch.compile) does: as the `options`
+keyword of each call to the backend. The rest of this paragraph is about
+Inductor's options. A
 `MakeFxTracer` capture refuses a `mode` or `options` that turns
 on `triton.cudagraphs` (such as `mode="reduce-overhead"`) and serves
 no CUDA graphs whatever `torch._inductor.config` says: its module runs
@@ -308,7 +312,7 @@ Return type:
 
 *Capture*[~_P, *_R*]
 
-torch.compiler.precompile.load(*artifact_path*, *cache_path*, ***, *allow_serve_time_compiles=False*)[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/_precompile.py#L4287)
+torch.compiler.precompile.load(*artifact_path*, *cache_path*, ***, *allow_serve_time_compiles=False*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/_precompile.py#L4295)
 
 Reconstruct a runnable from the two files a precompile capture wrote.
 
@@ -407,8 +411,8 @@ does not gate C++ builds.
 `allow_serve_time_compiles=True` opts an installed artifact out of the
 refusal: a call no captured variant covers compiles with the artifact's
 backend and the capture's `mode` or `options` (recorded in the
-artifact's `INDUCTOR_OPTIONS`), as `torch.compile` would, under the
-process-wide stance like any other compile. `INDUCTOR_OPTIONS` also
+artifact's `BACKEND_OPTIONS`), as `torch.compile` would, under the
+process-wide stance like any other compile. Inductor's `BACKEND_OPTIONS` also
 holds `triton.cudagraphs` and `triton.cudagraph_trees` as the capture
 resolved them when `capture()` was called (its options over
 `torch._inductor.config`), so a miss is lowered under the capture's two
@@ -467,7 +471,7 @@ Return type:
 
 *PrecompiledRunnable*
 
-torch.compiler.precompile.no_compilation()[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/_precompile.py#L3830)
+torch.compiler.precompile.no_compilation()[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/_precompile.py#L3830)
 
 Forbid graph/kernel compilation and autotuning on every thread of this process.
 
@@ -580,7 +584,7 @@ exits it cannot be entered again, so call `capture()` again to retry.
 That includes a failed write at exit: the spent capture does not keep its
 pair, so fix the path and capture again.
 
-save()[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/_precompile.py#L539)
+save()[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/_precompile.py#L539)
 
 Write everything captured so far to the artifact files without ending the capture.
 
@@ -609,7 +613,7 @@ Variables:
 code objects (`SERVING_MODE = "installed"`); `False` for a
 standalone artifact.
 
-unload()[[source]](https://github.com/pytorch/pytorch/blob/ae3ed2f96d0b17840bcdc0be9809220d4a22e8f8/torch/_precompile.py#L481)
+unload()[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/_precompile.py#L481)
 
 Remove whatever this loaded artifact installed; currently a no-op in every mode.
 
