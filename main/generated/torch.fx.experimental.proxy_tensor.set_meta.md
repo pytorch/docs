@@ -1,6 +1,6 @@
 # torch.fx.experimental.proxy_tensor.set_meta
 
-torch.fx.experimental.proxy_tensor.set_meta(*proxy*, *val*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/proxy_tensor.py#L904)
+torch.fx.experimental.proxy_tensor.set_meta(*proxy*, *val*)[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/fx/experimental/proxy_tensor.py#L904)
 
 Return type:
 

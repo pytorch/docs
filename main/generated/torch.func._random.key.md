@@ -1,6 +1,6 @@
 # torch.func._random.key
 
-torch.func._random.key(*seed*, ***, *device=None*, *impl='philox4x32-10'*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/func/_random.py#L41)
+torch.func._random.key(*seed*, ***, *device=None*, *impl='philox4x32-10'*)[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/func/_random.py#L41)
 
 Create a PRNG key from a seed.
 

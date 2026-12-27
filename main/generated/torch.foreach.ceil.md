@@ -1,6 +1,6 @@
 # torch.foreach.ceil
 
-torch.foreach.ceil(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...][[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/foreach/__init__.py#L382)
+torch.foreach.ceil(*inputs: TensorList*, */*) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Tensor](../tensors.html#torch.Tensor), ...][[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/foreach/__init__.py#L382)
 
 Applies [`torch.ceil()`](torch.ceil.html#torch.ceil) to each tensor in `inputs`.
 

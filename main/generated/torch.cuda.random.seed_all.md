@@ -1,6 +1,6 @@
 # torch.cuda.random.seed_all
 
-torch.cuda.random.seed_all()[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/cuda/random.py#L150)
+torch.cuda.random.seed_all()[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/cuda/random.py#L150)
 
 Set the seed for generating random numbers to a random number on all GPUs.
 

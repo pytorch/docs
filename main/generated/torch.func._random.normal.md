@@ -1,6 +1,6 @@
 # torch.func._random.normal
 
-torch.func._random.normal(*key*, **shape*, *mean=0.0*, *std=1.0*, *dtype=None*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/func/_random.py#L216)
+torch.func._random.normal(*key*, **shape*, *mean=0.0*, *std=1.0*, *dtype=None*)[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/func/_random.py#L216)
 
 Generate normally distributed random values from a PRNG key.
 

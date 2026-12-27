@@ -1,6 +1,6 @@
 # torch.fx.experimental.migrate_gradual_types.constraint.is_dim
 
-torch.fx.experimental.migrate_gradual_types.constraint.is_dim(*d*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/migrate_gradual_types/constraint.py#L732)
+torch.fx.experimental.migrate_gradual_types.constraint.is_dim(*d*)[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/fx/experimental/migrate_gradual_types/constraint.py#L732)
 
 Return type:
 

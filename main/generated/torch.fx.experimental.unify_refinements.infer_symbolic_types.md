@@ -1,6 +1,6 @@
 # torch.fx.experimental.unify_refinements.infer_symbolic_types
 
-torch.fx.experimental.unify_refinements.infer_symbolic_types(*traced*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/fx/experimental/unify_refinements.py#L32)
+torch.fx.experimental.unify_refinements.infer_symbolic_types(*traced*)[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/fx/experimental/unify_refinements.py#L32)
 
 Calls our symbolic inferencer twice.
 This is useful when one pass is not enough

@@ -1,3 +1,3 @@
 # torch.utils.flop_counter.shape_wrapper
 
-torch.utils.flop_counter.shape_wrapper(*f*)[[source]](https://github.com/pytorch/pytorch/blob/ef1c5cc950ebeda883953c82ec768be5518db009/torch/utils/flop_counter.py#L127)
+torch.utils.flop_counter.shape_wrapper(*f*)[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/utils/flop_counter.py#L127)
