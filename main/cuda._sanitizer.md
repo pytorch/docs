@@ -104,7 +104,7 @@ When the script is run again, there are no errors reported.
 
 ## API Reference
 
-torch.cuda._sanitizer.enable_cuda_sanitizer()[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/cuda/_sanitizer.py#L659)
+torch.cuda._sanitizer.enable_cuda_sanitizer()[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/cuda/_sanitizer.py#L659)
 
 Enable CUDA Sanitizer.
 
@@ -113,13 +113,13 @@ for synchronization errors. All data races found will be printed to the standard
 error output along with stack traces of suspected causes. For best results, the
 sanitizer should be enabled at the very beginning of the program.
 
-torch.cuda._sanitizer.zip_arguments(*schema*, *args*, *kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/cuda/_sanitizer.py#L474)
+torch.cuda._sanitizer.zip_arguments(*schema*, *args*, *kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/cuda/_sanitizer.py#L474)
 
 Return type:
 
 [*Iterator*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[*Argument*, [*Any*](https://docs.python.org/3/library/typing.html#typing.Any)]]
 
-torch.cuda._sanitizer.zip_by_key(*a*, *b*)[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/cuda/_sanitizer.py#L468)
+torch.cuda._sanitizer.zip_by_key(*a*, *b*)[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/cuda/_sanitizer.py#L468)
 
 Return type:
 

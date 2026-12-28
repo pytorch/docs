@@ -1,6 +1,6 @@
 # torch.fx.experimental.graph_gradual_typechecker.expand_to_tensor_dim
 
-torch.fx.experimental.graph_gradual_typechecker.expand_to_tensor_dim(*t*, *n*)[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/fx/experimental/graph_gradual_typechecker.py#L63)
+torch.fx.experimental.graph_gradual_typechecker.expand_to_tensor_dim(*t*, *n*)[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/fx/experimental/graph_gradual_typechecker.py#L63)
 
 Expand a type to the desired tensor dimension if possible
 Raise an error otherwise.

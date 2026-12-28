@@ -80,7 +80,7 @@
 
 <meta name="llm:navigation-file" content="https://docs.pytorch.org/docs/stable/llms.txt">
 <meta name="llm:sitemap" content="https://docs.pytorch.org/docs/stable/sitemap.xml">
-<meta name="llm:version" content="main (2.17.0a0+gitc792f82 )">
+<meta name="llm:version" content="main (2.17.0a0+git71e4e4f )">
 <meta name="llm:project" content="PyTorch">
 <meta name="llm:page-type" content="documentation">
 <link rel="alternate" type="text/plain" href="https://docs.pytorch.org/docs/stable/llms.txt" title="LLM Navigation Guide">
@@ -186,7 +186,7 @@
   fbq('track', 'PageView');
 </script>
 <script>
-  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+gitc792f82 )');
+  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git71e4e4f )');
 </script>
 <noscript>
   <img height="1" width="1" src="https://www.facebook.com/tr?id=243028289693773&ev=PageView&noscript=1" />
@@ -5147,6 +5147,8 @@ document.write(`
 <li class="toctree-l1"><a class="reference internal" href="torch_cuda_memory.html">torch.cuda.memory</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="mps.html">torch.mps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="generated/torch.mps.is_available.html">torch.mps.is_available</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/torch.mps.is_initialized.html">torch.mps.is_initialized</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/torch.mps.device.html">device</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/torch.mps.device_count.html">torch.mps.device_count</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/torch.mps.synchronize.html">torch.mps.synchronize</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/torch.mps.get_rng_state.html">torch.mps.get_rng_state</a></li>
@@ -5323,8 +5325,8 @@ document.write(`
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="generated/exportdb/index.html">ExportDB</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="generated/exportdb/torch.escape-hatch.html">torch.escape-hatch</a></li>
-<li class="toctree-l3"><a class="reference internal" href="generated/exportdb/torch.cond.html">torch.cond</a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/exportdb/torch.dynamic-shape.html">torch.dynamic-shape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/exportdb/torch.cond.html">torch.cond</a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/exportdb/python.closure.html">python.closure</a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/exportdb/torch.dynamic-value.html">torch.dynamic-value</a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/exportdb/python.data-structure.html">python.data-structure</a></li>
@@ -6767,7 +6769,6 @@ document.write(`
 <li class="toctree-l2"><a class="reference internal" href="utils/jit.html">JIT Utils - torch.utils.jit</a></li>
 
 <li class="toctree-l2"><a class="reference internal" href="utils/dlpack.html">torch.utils.dlpack</a></li>
-<li class="toctree-l2"><a class="reference internal" href="utils/mobile_optimizer.html">torch.utils.mobile_optimizer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="utils/model_zoo.html">torch.utils.model_zoo</a></li>
 <li class="toctree-l2"><a class="reference internal" href="utils/tensorboard.html">torch.utils.tensorboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="utils/module_tracker.html">torch.utils.module_tracker</a></li>
@@ -7191,7 +7192,7 @@ True
 </div>
 <dl class="py function">
 <dt class="sig sig-object py" id="torch.sparse.semi_structured.to_sparse_semi_structured">
-<span class="sig-prename descclassname"><span class="pre">torch.sparse.semi_structured.</span></span><span class="sig-name descname"><span class="pre">to_sparse_semi_structured</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">original_tensor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transposed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alg_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/sparse/semi_structured.py#L310"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.sparse.semi_structured.to_sparse_semi_structured" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">torch.sparse.semi_structured.</span></span><span class="sig-name descname"><span class="pre">to_sparse_semi_structured</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">original_tensor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transposed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alg_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/sparse/semi_structured.py#L310"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch.sparse.semi_structured.to_sparse_semi_structured" title="Link to this definition">#</a></dt>
 <dd><p>This function converts a dense tensor into a sparse semi-structured tensor.
 It will return a SparseSemiStructuredTensor, a subclass of torch.Tensor.</p>
 <p>This function will check to ensure the dense tensor has the right dtype, size, dims, and device.

@@ -1,0 +1,6 @@
+﻿torch.mps.is\_initialized
+=========================
+
+.. currentmodule:: torch.mps
+
+.. autofunction:: is_initialized

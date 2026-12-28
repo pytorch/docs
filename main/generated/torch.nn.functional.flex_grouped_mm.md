@@ -1,6 +1,6 @@
 # torch.nn.functional.flex_grouped_mm
 
-torch.nn.functional.flex_grouped_mm(*mat_a*, *mat_b*, ***, *offs*, *epilogue_fn*, *kernel_options=None*)[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/nn/functional.py#L8246)
+torch.nn.functional.flex_grouped_mm(*mat_a*, *mat_b*, ***, *offs*, *epilogue_fn*, *kernel_options=None*)[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/nn/functional.py#L8246)
 
 Grouped matrix multiply with a custom fusible epilogue.
 

@@ -1,6 +1,6 @@
 # torch.mtia.seed_all
 
-torch.mtia.seed_all()[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/mtia/__init__.py#L512)
+torch.mtia.seed_all()[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/mtia/__init__.py#L512)
 
 Sets the seed for generating random numbers to a random number on all MTIA devices.
 

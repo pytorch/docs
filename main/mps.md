@@ -7,6 +7,8 @@ See [https://developer.apple.com/documentation/metalperformanceshaders](https://
 
 | [`is_available`](generated/torch.mps.is_available.html#torch.mps.is_available) | |
 | --- | --- |
+| [`is_initialized`](generated/torch.mps.is_initialized.html#torch.mps.is_initialized) | Return whether the MPS backend is initialized in this process. |
+| [`device`](generated/torch.mps.device.html#torch.mps.device) | Context manager that selects the MPS device. |
 | [`device_count`](generated/torch.mps.device_count.html#torch.mps.device_count) | Returns the number of available MPS devices. |
 | [`synchronize`](generated/torch.mps.synchronize.html#torch.mps.synchronize) | Waits for all kernels in all streams on a MPS device to complete. |
 | [`get_rng_state`](generated/torch.mps.get_rng_state.html#torch.mps.get_rng_state) | Returns the random number generator state as a ByteTensor. |

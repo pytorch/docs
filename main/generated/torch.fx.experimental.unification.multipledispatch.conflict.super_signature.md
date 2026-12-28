@@ -1,6 +1,6 @@
 # torch.fx.experimental.unification.multipledispatch.conflict.super_signature
 
-torch.fx.experimental.unification.multipledispatch.conflict.super_signature(*signatures*)[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/fx/experimental/unification/multipledispatch/conflict.py#L123)
+torch.fx.experimental.unification.multipledispatch.conflict.super_signature(*signatures*)[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/fx/experimental/unification/multipledispatch/conflict.py#L123)
 
 A signature that would break ambiguities
 

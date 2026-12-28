@@ -11,10 +11,10 @@ run on the corresponding stream.
 Parameters:
 
 **device** ([*torch.device*](../tensor_attributes.html#torch.device)*or*[*int*](https://docs.python.org/3/builtins/functions.html#int)*,**optional*) - a device on which to allocate
-the stream. If `device` is `None` (default) or a negative
+the stream. If [`device`](torch.mps.device.html#torch.mps.device) is `None` (default) or a negative
 integer, this will use the current device.
 
-query()[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/mps/streams.py#L94)
+query()[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/mps/streams.py#L84)
 
 Check if all the work submitted has been completed.
 
@@ -26,7 +26,7 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-record_event(*event=None*)[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/mps/streams.py#L75)
+record_event(*event=None*)[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/mps/streams.py#L65)
 
 Record an event.
 
@@ -39,11 +39,11 @@ Returns:
 
 Recorded event.
 
-synchronize()[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/mps/streams.py#L90)
+synchronize()[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/mps/streams.py#L80)
 
 Wait for all the kernels in this stream to complete.
 
-wait_event(*event*)[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/mps/streams.py#L50)
+wait_event(*event*)[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/mps/streams.py#L40)
 
 Make all future work submitted to the stream wait for an event.
 
@@ -56,7 +56,7 @@ Note
 This function returns without waiting for [`event`](../mps.html#module-torch.mps.event):. Only
 future operations are affected.
 
-wait_stream(*stream*)[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/mps/streams.py#L61)
+wait_stream(*stream*)[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/mps/streams.py#L51)
 
 Synchronize with another stream.
 

@@ -1,6 +1,6 @@
 # torch.fx.experimental.symbolic_shapes.guard_or_false
 
-torch.fx.experimental.symbolic_shapes.guard_or_false(*a*)[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/fx/experimental/symbolic_shapes.py#L1634)
+torch.fx.experimental.symbolic_shapes.guard_or_false(*a*)[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/fx/experimental/symbolic_shapes.py#L1634)
 
 Try to guard a, if data dependent error encountered just return false.
 

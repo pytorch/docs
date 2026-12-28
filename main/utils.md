@@ -19,7 +19,6 @@ torch.utils submodules
 - [JIT Utils - torch.utils.jit](utils/jit.html)
 - [torch.utils.jit.log_extract](utils/jit.html#module-torch.utils.jit.log_extract)
 - [torch.utils.dlpack](utils/dlpack.html)
-- [torch.utils.mobile_optimizer](utils/mobile_optimizer.html)
 - [torch.utils.model_zoo](utils/model_zoo.html)
 - [torch.utils.tensorboard](utils/tensorboard.html)
 - [torch.utils.module_tracker](utils/module_tracker.html)
@@ -32,7 +31,7 @@ torch.utils submodules
 
 # torch.utils.hooks
 
-torch.utils.hooks.unserializable_hook(*f*)[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/utils/hooks.py#L72)
+torch.utils.hooks.unserializable_hook(*f*)[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/utils/hooks.py#L72)
 
 Mark a function as an unserializable hook with this decorator.
 
@@ -41,7 +40,7 @@ to serialize a tensor that has a hook.
 
 # torch.utils.throughput_benchmark
 
-torch.utils.throughput_benchmark.format_time(*time_us=None*, *time_ms=None*, *time_s=None*)[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/utils/throughput_benchmark.py#L6)
+torch.utils.throughput_benchmark.format_time(*time_us=None*, *time_ms=None*, *time_s=None*)[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/utils/throughput_benchmark.py#L6)
 
 Define time formatting.
 

@@ -1,5 +1,5 @@
 # torch.utils.hipify.hipify_python.processKernelLaunches
 
-torch.utils.hipify.hipify_python.processKernelLaunches(*string*, *stats*)[[source]](https://github.com/pytorch/pytorch/blob/c792f82ce5588d9711eff7a29e785bdeec23976e/torch/utils/hipify/hipify_python.py#L281)
+torch.utils.hipify.hipify_python.processKernelLaunches(*string*, *stats*)[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/utils/hipify/hipify_python.py#L281)
 
 Replace the CUDA style Kernel launches with the HIP style kernel launches.
