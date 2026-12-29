@@ -187,7 +187,7 @@ scaled_dot_product_attention.
 | [`flex_scaled_mm`](generated/torch.nn.functional.flex_scaled_mm.html#torch.nn.functional.flex_scaled_mm) | Scaled matrix multiply with a custom fusible epilogue. |
 | [`flex_grouped_mm`](generated/torch.nn.functional.flex_grouped_mm.html#torch.nn.functional.flex_grouped_mm) | Grouped matrix multiply with a custom fusible epilogue. |
 
-*class*torch.nn.functional.FlexGemmKernelOptions[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/nn/functional.py#L7978)
+*class*torch.nn.functional.FlexGemmKernelOptions[[source]](https://github.com/pytorch/pytorch/blob/2773c1ff5d45c5ea651ea9a439f900f8d928e4aa/torch/nn/functional.py#L7978)
 
 Options controlling FlexGEMM backend selection and code generation.
 

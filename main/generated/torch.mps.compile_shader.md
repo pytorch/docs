@@ -1,6 +1,6 @@
 # torch.mps.compile_shader
 
-torch.mps.compile_shader(*source*)[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/mps/__init__.py#L178)
+torch.mps.compile_shader(*source*)[[source]](https://github.com/pytorch/pytorch/blob/2773c1ff5d45c5ea651ea9a439f900f8d928e4aa/torch/mps/__init__.py#L178)
 
 Compiles compute shader from source and allows one to invoke kernels
 defined there from the comfort of Python runtime

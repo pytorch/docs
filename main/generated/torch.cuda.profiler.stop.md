@@ -1,6 +1,6 @@
 # torch.cuda.profiler.stop
 
-torch.cuda.profiler.stop()[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/cuda/profiler.py#L29)
+torch.cuda.profiler.stop()[[source]](https://github.com/pytorch/pytorch/blob/2773c1ff5d45c5ea651ea9a439f900f8d928e4aa/torch/cuda/profiler.py#L29)
 
 Stops cuda profiler data collection.
 

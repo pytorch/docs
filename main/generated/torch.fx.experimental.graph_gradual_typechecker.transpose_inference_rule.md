@@ -1,6 +1,6 @@
 # torch.fx.experimental.graph_gradual_typechecker.transpose_inference_rule
 
-torch.fx.experimental.graph_gradual_typechecker.transpose_inference_rule(*n*)[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/fx/experimental/graph_gradual_typechecker.py#L249)
+torch.fx.experimental.graph_gradual_typechecker.transpose_inference_rule(*n*)[[source]](https://github.com/pytorch/pytorch/blob/2773c1ff5d45c5ea651ea9a439f900f8d928e4aa/torch/fx/experimental/graph_gradual_typechecker.py#L249)
 
 We check that dimensions for the transpose operations
 are within range of the tensor type of the node

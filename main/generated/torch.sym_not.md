@@ -1,6 +1,6 @@
 # torch.sym_not
 
-torch.sym_not(*a: BoolLikeType*) → BoolLikeType[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/__init__.py#L1217)
+torch.sym_not(*a: BoolLikeType*) → BoolLikeType[[source]](https://github.com/pytorch/pytorch/blob/2773c1ff5d45c5ea651ea9a439f900f8d928e4aa/torch/__init__.py#L1217)
 
 torch.sym_not(*a: [object](https://docs.python.org/3/builtins/functions.html#object)*) → [object](https://docs.python.org/3/builtins/functions.html#object)
 

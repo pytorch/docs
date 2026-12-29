@@ -1,11 +1,23 @@
 # graph
 
-*class*torch.cuda.graphs.graph(*cuda_graph*, *pool=None*, *stream=None*, *capture_error_mode='global'*, *enable_annotations=False*, *annotation_config=None*, *check_input_liveness=False*)[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/cuda/graphs.py#L2120)
+*class*torch.cuda.graphs.graph(*cuda_graph*, *pool=None*, *stream=None*, *capture_error_mode='global'*, *enable_annotations=False*, *annotation_config=None*, *check_input_liveness=False*)[[source]](https://github.com/pytorch/pytorch/blob/2773c1ff5d45c5ea651ea9a439f900f8d928e4aa/torch/cuda/graphs.py#L2125)
 
 Context-manager that captures CUDA work into a [`torch.cuda.CUDAGraph`](torch.cuda.CUDAGraph.html#torch.cuda.CUDAGraph) object for later replay.
 
 See [CUDA Graphs](../notes/cuda.html#cuda-graph-semantics) for a general introduction,
 detailed use, and constraints.
+
+If an exception is raised inside the `with` block and `capture_end()`
+fails during cleanup, `capture_end_pre()` is retried on the capture stream
+(`stream` if given, otherwise the internal side stream) followed by
+`reset()` if the block switched streams and the capture stream is still
+capturing. Any secondary `Exception` from `capture_end()` (or from the
+`capture_end_pre()` retry) is logged on the `torch.cuda.graphs` logger
+(at `WARNING` if the capture stream is still capturing - in which case
+the capture remains active and the graph and capture stream are unusable -
+or if its state cannot be queried - in which case the graph and capture
+stream may be unusable - otherwise `DEBUG`) and the block's exception
+propagates.
 
 Parameters:
 

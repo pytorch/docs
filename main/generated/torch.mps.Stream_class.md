@@ -14,7 +14,7 @@ Parameters:
 the stream. If [`device`](torch.mps.device.html#torch.mps.device) is `None` (default) or a negative
 integer, this will use the current device.
 
-query()[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/mps/streams.py#L84)
+query()[[source]](https://github.com/pytorch/pytorch/blob/2773c1ff5d45c5ea651ea9a439f900f8d928e4aa/torch/mps/streams.py#L84)
 
 Check if all the work submitted has been completed.
 
@@ -26,7 +26,7 @@ Return type:
 
 [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
-record_event(*event=None*)[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/mps/streams.py#L65)
+record_event(*event=None*)[[source]](https://github.com/pytorch/pytorch/blob/2773c1ff5d45c5ea651ea9a439f900f8d928e4aa/torch/mps/streams.py#L65)
 
 Record an event.
 
@@ -39,11 +39,11 @@ Returns:
 
 Recorded event.
 
-synchronize()[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/mps/streams.py#L80)
+synchronize()[[source]](https://github.com/pytorch/pytorch/blob/2773c1ff5d45c5ea651ea9a439f900f8d928e4aa/torch/mps/streams.py#L80)
 
 Wait for all the kernels in this stream to complete.
 
-wait_event(*event*)[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/mps/streams.py#L40)
+wait_event(*event*)[[source]](https://github.com/pytorch/pytorch/blob/2773c1ff5d45c5ea651ea9a439f900f8d928e4aa/torch/mps/streams.py#L40)
 
 Make all future work submitted to the stream wait for an event.
 
@@ -56,7 +56,7 @@ Note
 This function returns without waiting for [`event`](../mps.html#module-torch.mps.event):. Only
 future operations are affected.
 
-wait_stream(*stream*)[[source]](https://github.com/pytorch/pytorch/blob/71e4e4f51f19858ece5de4e5046aff6c0fb35efe/torch/mps/streams.py#L51)
+wait_stream(*stream*)[[source]](https://github.com/pytorch/pytorch/blob/2773c1ff5d45c5ea651ea9a439f900f8d928e4aa/torch/mps/streams.py#L51)
 
 Synchronize with another stream.
 
