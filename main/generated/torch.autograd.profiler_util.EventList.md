@@ -1,6 +1,6 @@
 # EventList
 
-*class*torch.autograd.profiler_util.EventList(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/2773c1ff5d45c5ea651ea9a439f900f8d928e4aa/torch/autograd/profiler_util.py#L37)
+*class*torch.autograd.profiler_util.EventList(**args*, ***kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/6a177fbd8995f9fe88ed2eafefd56fd8e444e8ea/torch/autograd/profiler_util.py#L37)
 
 A list of profiling events with helper methods for analysis and visualization.
 
@@ -92,7 +92,7 @@ count(*value*, */*)
 
 Return number of occurrences of value.
 
-export_chrome_trace(*path*)[[source]](https://github.com/pytorch/pytorch/blob/2773c1ff5d45c5ea651ea9a439f900f8d928e4aa/torch/autograd/profiler_util.py#L296)
+export_chrome_trace(*path*)[[source]](https://github.com/pytorch/pytorch/blob/6a177fbd8995f9fe88ed2eafefd56fd8e444e8ea/torch/autograd/profiler_util.py#L296)
 
 Export an EventList as a Chrome tracing tools file.
 
@@ -116,7 +116,7 @@ insert(*index*, *object*, */*)
 
 Insert object before index.
 
-key_averages(*group_by_input_shapes=False*, *group_by_stack_n=0*, *group_by_overload_name=False*, *include_python_functions=False*)[[source]](https://github.com/pytorch/pytorch/blob/2773c1ff5d45c5ea651ea9a439f900f8d928e4aa/torch/autograd/profiler_util.py#L385)
+key_averages(*group_by_input_shapes=False*, *group_by_stack_n=0*, *group_by_overload_name=False*, *include_python_functions=False*)[[source]](https://github.com/pytorch/pytorch/blob/6a177fbd8995f9fe88ed2eafefd56fd8e444e8ea/torch/autograd/profiler_util.py#L385)
 
 Averages all function events over their keys.
 
@@ -169,7 +169,7 @@ ascending or descending, according to their function values.
 
 The reverse flag can be set to sort in descending order.
 
-table(*sort_by=None*, *row_limit=100*, *max_src_column_width=75*, *max_name_column_width=55*, *max_shapes_column_width=80*, *header=None*, *top_level_events_only=False*, *time_unit=None*)[[source]](https://github.com/pytorch/pytorch/blob/2773c1ff5d45c5ea651ea9a439f900f8d928e4aa/torch/autograd/profiler_util.py#L250)
+table(*sort_by=None*, *row_limit=100*, *max_src_column_width=75*, *max_name_column_width=55*, *max_shapes_column_width=80*, *header=None*, *top_level_events_only=False*, *time_unit=None*)[[source]](https://github.com/pytorch/pytorch/blob/6a177fbd8995f9fe88ed2eafefd56fd8e444e8ea/torch/autograd/profiler_util.py#L250)
 
 Print an EventList as a nicely formatted table.
 
@@ -194,7 +194,7 @@ Returns:
 
 A string containing the table.
 
-total_average()[[source]](https://github.com/pytorch/pytorch/blob/2773c1ff5d45c5ea651ea9a439f900f8d928e4aa/torch/autograd/profiler_util.py#L463)
+total_average()[[source]](https://github.com/pytorch/pytorch/blob/6a177fbd8995f9fe88ed2eafefd56fd8e444e8ea/torch/autograd/profiler_util.py#L463)
 
 Compute aggregate statistics across all events.
 
