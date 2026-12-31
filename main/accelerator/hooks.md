@@ -124,53 +124,39 @@ This function unpacks the device index from Python, creates a `PrivateUse1` devi
 
 ### Layer 4: PyTorch Core Context
 
-PyTorch's `Context` class dispatches to the appropriate accelerator hooks ([`aten/src/ATen/Context.h`](https://github.com/pytorch/pytorch/tree/main/aten/src/ATen/Context.h#L61-L102)):
+PyTorch's `Context` class dispatches to the appropriate accelerator hooks ([`aten/src/ATen/Context.cpp`](https://github.com/pytorch/pytorch/tree/main/aten/src/ATen/Context.cpp)):
 
 ```
-1 bool enabled;
- 2 bool warn_only;
- 3};
- 4
- 5// An absent override contributes no constraint; if both are absent, the
- 6// merged policy must still fall back to the caller's setting.
- 7inline std::optional<DeterministicAlgorithmsSetting>
- 8stricterDeterministicOverride(
- 9 std::optional<DeterministicAlgorithmsSetting> a,
-10 std::optional<DeterministicAlgorithmsSetting> b) {
-11 if (!b) {
-12 return a;
-13 }
-14 if (!a || !a->enabled) {
-15 return b;
-16 }
-17 if (!b->enabled) {
-18 return a;
-19 }
-20 return DeterministicAlgorithmsSetting{true, a->warn_only && b->warn_only};
-21}
-22
-23TORCH_API std::optional<DeterministicAlgorithmsSetting>
-24getDeterministicAlgorithmsOverride();
-25TORCH_API void setDeterministicAlgorithmsOverride(
-26 std::optional<DeterministicAlgorithmsSetting> setting);
-27
-28enum class TORCH_API Float32MatmulPrecision { HIGHEST, HIGH, MEDIUM };
-29
-30enum class CuBLASReductionOption : uint8_t {
-31 AllowReducedPrecisionWithSplitK = 0,
-32 DisallowReducedPrecisionAllowSplitK = 1,
-33 DisallowReducedPrecisionDisallowSplitK = 2,
-34};
-35enum class TORCH_API Float32Backend { GENERIC, CUDA, MKLDNN };
-36enum class TORCH_API Float32Op { ALL, CONV, RNN, MATMUL };
-37// DEFAULT is an internal-only sentinel meaning "use legacy backend default
-38// unless a parent setting overrides it". NONE means "explicitly set to
-39// inherit/no-op". Append new values because Dynamo guards serialize this enum.
-40enum class TORCH_API Float32Precision {
-41 NONE,
-42 IEEE,
-43 TF32,
-44 BF16,
+1const AcceleratorHooksInterface& Context::getAcceleratorHooksInterface(
+ 2 std::optional<c10::DeviceType> opt_device_type) {
+ 3 if (!opt_device_type.has_value()) {
+ 4 opt_device_type = at::getAccelerator(true);
+ 5 }
+ 6 if (opt_device_type == at::kCUDA) {
+ 7 return at::detail::getCUDAHooks();
+ 8 } else if (opt_device_type == at::kXPU) {
+ 9 return at::detail::getXPUHooks();
+10 } else if (opt_device_type == at::kMPS) {
+11 return at::detail::getMPSHooks();
+12 } else if (opt_device_type == at::kPrivateUse1) {
+13 return at::detail::getPrivateUse1Hooks();
+14 } else if (opt_device_type == at::kMTIA) {
+15 return at::detail::getMTIAHooks();
+16 } else if (opt_device_type == at::kHIP) {
+17 return at::detail::getHIPHooks();
+18 } else if (opt_device_type == at::kHPU) {
+19 return at::detail::getHPUHooks();
+20 } else if (opt_device_type == at::kXLA) {
+21 return at::detail::getXLAHooks();
+22 } else {
+23 TORCH_CHECK(
+24 false,
+25 opt_device_type.has_value()
+26 ? c10::DeviceTypeName(opt_device_type.value())
+27 : "None",
+28 " device type not an accelerator.");
+29 }
+30}
 ```
 
 This layered architecture keeps PyTorch device‑agnostic while delegating hardware‑specific operations to accelerator implementations. Hooks are registered once at module load time:

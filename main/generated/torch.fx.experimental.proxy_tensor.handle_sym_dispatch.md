@@ -1,6 +1,6 @@
 # torch.fx.experimental.proxy_tensor.handle_sym_dispatch
 
-torch.fx.experimental.proxy_tensor.handle_sym_dispatch(*func*, *args*, *kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/6a177fbd8995f9fe88ed2eafefd56fd8e444e8ea/torch/fx/experimental/proxy_tensor.py#L3784)
+torch.fx.experimental.proxy_tensor.handle_sym_dispatch(*func*, *args*, *kwargs*)[[source]](https://github.com/pytorch/pytorch/blob/c2b6bb22339054e3f457a7480c667c33056614cc/torch/fx/experimental/proxy_tensor.py#L3784)
 
 Call into the currently active proxy tracing mode to do a
 SymInt/SymFloat/SymBool dispatch trace on a function that operates on

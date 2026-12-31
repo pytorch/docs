@@ -1,6 +1,6 @@
 # device
 
-*class*torch.xpu.device(*device*)[[source]](https://github.com/pytorch/pytorch/blob/6a177fbd8995f9fe88ed2eafefd56fd8e444e8ea/torch/xpu/__init__.py#L436)
+*class*torch.xpu.device(*device*)[[source]](https://github.com/pytorch/pytorch/blob/c2b6bb22339054e3f457a7480c667c33056614cc/torch/xpu/__init__.py#L436)
 
 Context-manager that changes the selected device.
 
