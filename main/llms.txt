@@ -3537,6 +3537,7 @@
 - [IRs](https://docs.pytorch.org/docs/stable/user_guide/torch_compiler/torch.compiler_ir.md)
 - [PyTorch 2.0 NNModule Support](https://docs.pytorch.org/docs/stable/user_guide/torch_compiler/torch.compiler_nn_module.md)
 - [PyTorch 2.0 Performance Dashboard](https://docs.pytorch.org/docs/stable/user_guide/torch_compiler/torch.compiler_performance_dashboard.md)
+- [Ahead-of-Time Compilation with torch.precompile](https://docs.pytorch.org/docs/stable/user_guide/torch_compiler/torch.compiler_precompile.md)
 - [Profiling to understand torch.compile performance](https://docs.pytorch.org/docs/stable/user_guide/torch_compiler/torch.compiler_profiling_torch_compile.md)
 - [Writing Graph Transformations on ATen IR](https://docs.pytorch.org/docs/stable/user_guide/torch_compiler/torch.compiler_transformations.md)
 - [torch.compile Troubleshooting](https://docs.pytorch.org/docs/stable/user_guide/torch_compiler/torch.compiler_troubleshooting.md)

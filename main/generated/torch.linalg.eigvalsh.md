@@ -1,6 +1,6 @@
 # torch.linalg.eigvalsh
 
-torch.linalg.eigvalsh(*A*, *UPLO='L'*, ***, *out=None*) → [Tensor](../tensors.html#torch.Tensor)[[source]](https://github.com/pytorch/pytorch/blob/c2b6bb22339054e3f457a7480c667c33056614cc/torch/linalg/__init__.py#L765)
+torch.linalg.eigvalsh(*A*, *UPLO='L'*, ***, *out=None*) → [Tensor](../tensors.html#torch.Tensor)[[source]](https://github.com/pytorch/pytorch/blob/3dc0b476454026dd52220ae691c48ecb2557bd96/torch/linalg/__init__.py#L765)
 
 Computes the eigenvalues of a complex Hermitian or real symmetric matrix.
 
