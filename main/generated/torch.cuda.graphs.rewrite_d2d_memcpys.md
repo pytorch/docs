@@ -1,6 +1,6 @@
 # torch.cuda.graphs.rewrite_d2d_memcpys
 
-torch.cuda.graphs.rewrite_d2d_memcpys()[[source]](https://github.com/pytorch/pytorch/blob/3dc0b476454026dd52220ae691c48ecb2557bd96/torch/cuda/graphs.py#L930)
+torch.cuda.graphs.rewrite_d2d_memcpys()[[source]](https://github.com/pytorch/pytorch/blob/2732945ca229279061674d34b6baaa94db5c34c2/torch/cuda/graphs.py#L930)
 
 Return a capture-end hook that replaces intra-device 1-D device-to-device
 memcpy nodes in the captured graph with single-kernel copy nodes, keeping their

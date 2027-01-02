@@ -34,12 +34,6 @@ For a quick overview of `torch.compiler`, see [torch.compiler](user_guide/torch_
 
 ## torch.compiler.precompile
 
-Warning
-
-`torch.compiler.precompile` and everything reached through it is a prototype API.
-Signatures, error types and the artifact format may change between releases without a
-deprecation cycle.
-
 `torch.compiler.precompile` captures a whole computation - `fn(model, x)`, with the
 model(s) passed as arguments - ahead of time from the caller's own calls, and lowers it to
 a self-contained Python source artifact plus an acceleration cache that a fresh process
@@ -106,14 +100,9 @@ one off, read the capture's `summary()`: `capture_errors`, `uncovered_frames` an
 `bypassed` explain a `require_complete` refusal, and `risky_dropped_guards` a
 `require_no_risky_drops` one.
 
-torch.compiler.precompile.capture(*fn*, */*, ***, *artifact_path*, *cache_path*, *tracer=DynamoTracer(guard_filter_fn=None, recompile_limit=256, dynamic=None, require_complete=True, require_no_risky_drops=True)*, *backend='inductor'*, *mode=None*, *options=None*)[[source]](https://github.com/pytorch/pytorch/blob/3dc0b476454026dd52220ae691c48ecb2557bd96/torch/_precompile.py#L3981)
+torch.compiler.precompile.capture(*fn*, */*, ***, *artifact_path*, *cache_path*, *tracer=DynamoTracer(guard_filter_fn=None, recompile_limit=256, dynamic=None, require_complete=True, require_no_risky_drops=True)*, *backend='inductor'*, *mode=None*, *options=None*)[[source]](https://github.com/pytorch/pytorch/blob/2732945ca229279061674d34b6baaa94db5c34c2/torch/_precompile.py#L3989)
 
 Capture `fn` across the calls YOUR loop makes, writing the artifact on exit.
-
-Warning
-
-This is a prototype API. Its signature, error types and artifact
-format may change between releases without a deprecation cycle.
 
 Capture is caller-driven: this returns a capture object rather than running
 anything. Enter it as a context manager, call it exactly as you would `fn`
@@ -318,14 +307,9 @@ Return type:
 
 *Capture*[~_P, *_R*]
 
-torch.compiler.precompile.load(*artifact_path*, *cache_path*, ***, *allow_serve_time_compiles=False*)[[source]](https://github.com/pytorch/pytorch/blob/3dc0b476454026dd52220ae691c48ecb2557bd96/torch/_precompile.py#L4295)
+torch.compiler.precompile.load(*artifact_path*, *cache_path*, ***, *allow_serve_time_compiles=False*)[[source]](https://github.com/pytorch/pytorch/blob/2732945ca229279061674d34b6baaa94db5c34c2/torch/_precompile.py#L4298)
 
 Reconstruct a runnable from the two files a precompile capture wrote.
-
-Warning
-
-This is a prototype API. Its signature, error types and artifact
-format may change between releases without a deprecation cycle.
 
 Name the two files `capture()` wrote - the `python_code` artifact and
 its `cache`. A readable, current-format cache loads only
@@ -477,7 +461,7 @@ Return type:
 
 *PrecompiledRunnable*
 
-torch.compiler.precompile.no_compilation()[[source]](https://github.com/pytorch/pytorch/blob/3dc0b476454026dd52220ae691c48ecb2557bd96/torch/_precompile.py#L3830)
+torch.compiler.precompile.no_compilation()[[source]](https://github.com/pytorch/pytorch/blob/2732945ca229279061674d34b6baaa94db5c34c2/torch/_precompile.py#L3838)
 
 Forbid graph/kernel compilation and autotuning on every thread of this process.
 
@@ -494,10 +478,10 @@ with torch.compiler.precompile.no_compilation():
 
 Only kernels already in the in-process kernel cache may run.
 
-Unlike `precompile.serving()`, which is thread-local, the policy is
-process-wide. Nested and overlapping uses are depth-counted, so it stays
-active until the last owner exits; callers must drain work they dispatched
-(e.g. to compile workers) before that exit. While active,
+The policy is process-wide, not thread-local. Nested and overlapping uses
+are depth-counted, so it stays active until the last owner exits; callers
+must drain work they dispatched (e.g. to compile workers) before that exit.
+While active,
 `TORCH_PRECOMPILE_NO_COMPILATION=1` is exported so child processes
 inherit it, and setting exactly `"1"` before startup enables the policy
 for the whole process.
@@ -526,8 +510,7 @@ The `dynamo` capture front-end (the default), passed as `tracer=` to
 An execution-driven multi-graph capture that analyzes the Python (bytecode)
 rather than tracing one path: it records graph-break continuations and every
 guarded recompilation the calls exercise, so a capture with this tracer takes
-as many calls as you make, keyword arguments included. Part of the prototype
-`torch.compiler.precompile` API, so it may change without a deprecation cycle.
+as many calls as you make, keyword arguments included.
 
 `guard_filter_fn` takes the `GuardFilterEntry` records (`guard_type`,
 `name`, ...) and returns one keep flag per entry. It filters the runtime
@@ -550,8 +533,7 @@ The `make_fx` capture front-end, passed as `tracer=` to a precompile capture.
 A NON-STRICT single make_fx trace: it records the ATen ops of ONE execution of
 `fn`, so a `capture` with this tracer takes exactly one call and refuses a
 second, and control flow and shapes are specialized to that call (the source of
-the programming-model contract). Part of the prototype `torch.compiler.precompile`
-API, so it may change without a deprecation cycle.
+the programming-model contract).
 
 The contract in brief (Note [precompile programming model] in
 `torch/_precompile.py` has the full list): every tensor `fn` reads is an
@@ -575,12 +557,11 @@ backend instead).
 
 The caller-driven capture `torch.compiler.precompile.capture` returns.
 
-Part of the prototype `torch.compiler.precompile` API, so it may change
-without a deprecation cycle. Enter it as a context manager to arm the
-capture, call it exactly as you would `fn` inside the block - each call
-runs for real, is folded into the capture, and returns that run's result
-- and the artifact is written to the `artifact_path` / `cache_path`
-files when the block exits. How many calls a capture takes is the tracer's:
+Enter it as a context manager to arm the capture, call it exactly as you
+would `fn` inside the block - each call runs for real, is folded into
+the capture, and returns that run's result - and the artifact is written
+to the `artifact_path` / `cache_path` files when the block exits.
+How many calls a capture takes is the tracer's:
 `MakeFxTracer` takes exactly one. Call `save()` inside the block
 to write what has been captured so far to those same files without ending
 the capture. A block that raises writes nothing it has not already saved,
@@ -590,7 +571,7 @@ exits it cannot be entered again, so call `capture()` again to retry.
 That includes a failed write at exit: the spent capture does not keep its
 pair, so fix the path and capture again.
 
-save()[[source]](https://github.com/pytorch/pytorch/blob/3dc0b476454026dd52220ae691c48ecb2557bd96/torch/_precompile.py#L539)
+save()[[source]](https://github.com/pytorch/pytorch/blob/2732945ca229279061674d34b6baaa94db5c34c2/torch/_precompile.py#L534)
 
 Write everything captured so far to the artifact files without ending the capture.
 
@@ -599,6 +580,16 @@ saves leaves the last checkpoint loadable. A refusal (such as a
 `DynamoTracer` `require_*` gate) or a failed write raises but
 writes nothing partial, and the capture stays open. Raises
 `PrecompileError` outside the capture's `with` block.
+
+summary()[[source]](https://github.com/pytorch/pytorch/blob/2732945ca229279061674d34b6baaa94db5c34c2/torch/_precompile.py#L547)
+
+Coverage, recompilation, failure and guard information for everything
+captured so far. Only a `DynamoTracer` capture keeps one; any
+other capture raises `PrecompileError`.
+
+Return type:
+
+PrecompileSummary
 
 *class*torch.compiler.precompile.PrecompiledRunnable
 
@@ -610,8 +601,6 @@ nothing, so for it `__enter__`/`__exit__`/`unload()` are no-ops.
 Removing an installed artifact's entries is not implemented yet either, so
 they stay installed until the process exits: serve an installed artifact
 from a process you can throw away.
-Part of the prototype `torch.compiler.precompile` API, so it may change
-without a deprecation cycle.
 
 Variables:
 
@@ -619,7 +608,7 @@ Variables:
 code objects (`SERVING_MODE = "installed"`); `False` for a
 standalone artifact.
 
-unload()[[source]](https://github.com/pytorch/pytorch/blob/3dc0b476454026dd52220ae691c48ecb2557bd96/torch/_precompile.py#L481)
+unload()[[source]](https://github.com/pytorch/pytorch/blob/2732945ca229279061674d34b6baaa94db5c34c2/torch/_precompile.py#L477)
 
 Remove whatever this loaded artifact installed; currently a no-op in every mode.
 

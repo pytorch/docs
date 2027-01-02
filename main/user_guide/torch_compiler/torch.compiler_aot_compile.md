@@ -1,8 +1,13 @@
-# Ahead-of-Time Compilation with torch.compile
+# Ahead-of-Time Compilation with torch.compile (deprecated)
 
 Warning
 
-This feature is experimental and subject to change.
+`torch.compile(...).aot_compile()` and `torch.compiler.load_compiled_function()`
+are deprecated since PyTorch 2.17 and will be removed in 2.19. Calling either one
+emits a `FutureWarning`. Use [torch.precompile](torch.compiler_precompile.html#torch-compiler-precompile)
+instead; [Migrating from aot_compile](torch.compiler_precompile.html#torch-compiler-precompile-migrating)
+maps each call on this page to its replacement. The removal is tracked in
+[#212076](https://github.com/pytorch/pytorch/issues/212076).
 
 `torch.compile().aot_compile()` performs ahead-of-time (AOT) compilation on a
 `torch.compile`-d function or module. Unlike the standard `torch.compile` flow

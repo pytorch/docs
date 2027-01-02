@@ -1,6 +1,6 @@
 # torch.fx.experimental.graph_gradual_typechecker.linear_check
 
-torch.fx.experimental.graph_gradual_typechecker.linear_check(*tensor_type*, *module_instance*)[[source]](https://github.com/pytorch/pytorch/blob/3dc0b476454026dd52220ae691c48ecb2557bd96/torch/fx/experimental/graph_gradual_typechecker.py#L520)
+torch.fx.experimental.graph_gradual_typechecker.linear_check(*tensor_type*, *module_instance*)[[source]](https://github.com/pytorch/pytorch/blob/2732945ca229279061674d34b6baaa94db5c34c2/torch/fx/experimental/graph_gradual_typechecker.py#L520)
 
 Checks that an input tensor type satisfies the conditions for linear operation
 and returns the output type based on in and out features given by module_instance

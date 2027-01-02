@@ -80,7 +80,7 @@
 
 <meta name="llm:navigation-file" content="https://docs.pytorch.org/docs/stable/llms.txt">
 <meta name="llm:sitemap" content="https://docs.pytorch.org/docs/stable/sitemap.xml">
-<meta name="llm:version" content="main (2.17.0a0+git3dc0b47 )">
+<meta name="llm:version" content="main (2.17.0a0+git2732945 )">
 <meta name="llm:project" content="PyTorch">
 <meta name="llm:page-type" content="documentation">
 <link rel="alternate" type="text/plain" href="https://docs.pytorch.org/docs/stable/llms.txt" title="LLM Navigation Guide">
@@ -186,7 +186,7 @@
   fbq('track', 'PageView');
 </script>
 <script>
-  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git3dc0b47 )');
+  document.documentElement.setAttribute('data-version', 'main (2.17.0a0+git2732945 )');
 </script>
 <noscript>
   <img height="1" width="1" src="https://www.facebook.com/tr?id=243028289693773&ev=PageView&noscript=1" />
@@ -3127,7 +3127,7 @@ document.write(`
 <li class="toctree-l4"><a class="reference internal" href="compile/dynamic_shapes_beyond_the_basics.html">Beyond the Basics</a></li>
 </ul>
 </details></li>
-<li class="toctree-l3"><a class="reference internal" href="torch.compiler_aot_compile.html">Ahead-of-Time Compilation with torch.compile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch.compiler_aot_compile.html">Ahead-of-Time Compilation with torch.compile (deprecated)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch.compiler_complex_number_support.html">Complex Number Support in <code class="docutils literal notranslate"><span class="pre">torch.compile</span></code></a></li>
 </ul>
 </details></li>
@@ -3195,8 +3195,8 @@ document.write(`
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../generated/exportdb/index.html">ExportDB</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/exportdb/torch.escape-hatch.html">torch.escape-hatch</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../generated/exportdb/torch.dynamic-shape.html">torch.dynamic-shape</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/exportdb/torch.cond.html">torch.cond</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/exportdb/torch.dynamic-shape.html">torch.dynamic-shape</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/exportdb/python.closure.html">python.closure</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/exportdb/torch.dynamic-value.html">torch.dynamic-value</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/exportdb/python.data-structure.html">python.data-structure</a></li>
@@ -3412,7 +3412,7 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="pytorch-2-0-performance-dashboard">
 <h1>PyTorch 2.0 Performance Dashboard<a class="headerlink" href="#pytorch-2-0-performance-dashboard" title="Link to this heading">#</a></h1>
-<p class="date-info-last-verified" style="color: #6c6c6d; font-size: small;">Created On: May 04, 2023 | Last Updated On: Jul 13, 2026</p>
+<p class="date-info-last-verified" style="color: #6c6c6d; font-size: small;">Created On: May 04, 2023 | Last Updated On: Dec 30, 2026</p>
 <p><strong>Author:</strong> <a class="reference external" href="https://github.com/desertfire">Bin Bao</a> and <a class="reference external" href="https://github.com/huydhn">Huy Do</a></p>
 <p>PyTorch 2.0’s performance is tracked nightly on this <a class="reference external" href="https://hud.pytorch.org/benchmark/compilers">dashboard</a>. <!-- @lint-ignore hud.pytorch.org is live but its WAF blocks the URL linter -->
 The performance collection runs on 12 GCP A100 nodes every night. Each node contains a 40GB A100 Nvidia GPU and
@@ -3427,16 +3427,22 @@ selected to view tables and graphs with different options. In addition to the pa
 performance metrics reported there: <code class="docutils literal notranslate"><span class="pre">Geometric</span> <span class="pre">mean</span> <span class="pre">speedup</span></code>, <code class="docutils literal notranslate"><span class="pre">Mean</span> <span class="pre">compilation</span> <span class="pre">time</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">Peak</span> <span class="pre">memory</span> <span class="pre">footprint</span> <span class="pre">compression</span> <span class="pre">ratio</span></code>.
 Both <code class="docutils literal notranslate"><span class="pre">Geometric</span> <span class="pre">mean</span> <span class="pre">speedup</span></code> and <code class="docutils literal notranslate"><span class="pre">Peak</span> <span class="pre">memory</span> <span class="pre">footprint</span> <span class="pre">compression</span> <span class="pre">ratio</span></code> are compared against
-the PyTorch eager performance, and the larger the better. Each individual performance number on those tables can be clicked,
-which will bring you to a view with detailed numbers for all the tests in that specific benchmark suite.</p>
+the PyTorch eager performance, and the larger the better. On CUDA and ROCm, the <code class="docutils literal notranslate"><span class="pre">default</span></code>, <code class="docutils literal notranslate"><span class="pre">cpp_wrapper</span></code> and
+<code class="docutils literal notranslate"><span class="pre">deterministic_perf</span></code> settings measure peak memory over one call after warmup, so it leaves out compilation.
+On those devices the <code class="docutils literal notranslate"><span class="pre">aot_inductor</span></code> number is the peak of compiling and loading the model and includes no
+inference call, and the remaining settings, <code class="docutils literal notranslate"><span class="pre">dynamic</span></code> among them, measure peak memory over compilation and warmup.
+Each individual performance number on those tables can be clicked, which will bring you to a view with detailed
+numbers for all the tests in that specific benchmark suite.</p>
 </section>
 <section id="what-is-measured-on-the-dashboard">
 <h2>What is measured on the dashboard?<a class="headerlink" href="#what-is-measured-on-the-dashboard" title="Link to this heading">#</a></h2>
 <p>All the dashboard tests are defined in this
 <a class="reference external" href="https://github.com/pytorch/pytorch/blob/3e18d3958be3dfcc36d3ef3c481f064f98ebeaf6/.ci/pytorch/test.sh#L305">function</a>.
-The exact test configurations are subject to change, but at the moment, we measure both inference and training
-performance with AMP precision on the three benchmark suites. We also measure different settings of TorchInductor,
-including <code class="docutils literal notranslate"><span class="pre">default</span></code>, <code class="docutils literal notranslate"><span class="pre">with_cudagraphs</span> <span class="pre">(default</span> <span class="pre">+</span> <span class="pre">cudagraphs)</span></code>, and <code class="docutils literal notranslate"><span class="pre">dynamic</span> <span class="pre">(default</span> <span class="pre">+</span> <span class="pre">dynamic_shapes)</span></code>.</p>
+The exact test configurations are subject to change, but at the moment, we measure training performance with AMP
+precision and inference performance with bfloat16 precision (AMP on some CPU runners) on the three benchmark suites.
+We also measure different settings of TorchInductor, including <code class="docutils literal notranslate"><span class="pre">default</span></code> (without cudagraphs),
+<code class="docutils literal notranslate"><span class="pre">with_cudagraphs</span> <span class="pre">(default</span> <span class="pre">+</span> <span class="pre">cudagraphs)</span></code>, <code class="docutils literal notranslate"><span class="pre">dynamic</span></code> (dynamic shapes, with cudagraphs where the device supports
+them), <code class="docutils literal notranslate"><span class="pre">cpp_wrapper</span></code>, <code class="docutils literal notranslate"><span class="pre">deterministic_perf</span></code>, and <code class="docutils literal notranslate"><span class="pre">aot_inductor</span></code>.</p>
 </section>
 <section id="can-i-check-if-my-pr-affects-torchinductor-s-performance-on-the-dashboard-before-merging">
 <h2>Can I check if my PR affects TorchInductor’s performance on the dashboard before merging?<a class="headerlink" href="#can-i-check-if-my-pr-affects-torchinductor-s-performance-on-the-dashboard-before-merging" title="Link to this heading">#</a></h2>
@@ -3453,7 +3459,7 @@ resources, please use this functionality wisely.</p>
 The <a class="reference external" href="https://github.com/pytorch/pytorch/actions/workflows/inductor-perf-test-nightly.yml">workflow page</a>
 is a good place to look for logs from some of the recent runs.
 In those logs, you can search for lines like
-<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">benchmarks/dynamo/huggingface.py</span> <span class="pre">--performance</span> <span class="pre">--cold-start-latency</span> <span class="pre">--inference</span> <span class="pre">--amp</span> <span class="pre">--backend</span> <span class="pre">inductor</span> <span class="pre">--disable-cudagraphs</span> <span class="pre">--device</span> <span class="pre">cuda</span></code>
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">benchmarks/dynamo/huggingface.py</span> <span class="pre">--performance</span> <span class="pre">--cold-start-latency</span> <span class="pre">--inference</span> <span class="pre">--bfloat16</span> <span class="pre">--backend</span> <span class="pre">inductor</span> <span class="pre">--disable-cudagraphs</span> <span class="pre">--use-warm-peak-memory</span> <span class="pre">--device</span> <span class="pre">cuda</span></code>
 and run them locally if you have a GPU working with PyTorch 2.0.
 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">benchmarks/dynamo/huggingface.py</span> <span class="pre">-h</span></code> will give you a detailed explanation on options of the benchmarking script.</p>
 </section>
@@ -3832,7 +3838,7 @@ and run them locally if you have a GPU working with PyTorch 2.0.
        "headline": "PyTorch 2.0 Performance Dashboard",
        "description": "PyTorch Documentation. Explore PyTorch, an open-source machine learning library that accelerates the path from research prototyping to production deployment.",
        "url": "/user_guide/torch_compiler/torch.compiler_performance_dashboard.html",
-       "articleBody": "PyTorch 2.0 Performance Dashboard# Created On: May 04, 2023 | Last Updated On: Jul 13, 2026 Author: Bin Bao and Huy Do PyTorch 2.0\u2019s performance is tracked nightly on this dashboard. The performance collection runs on 12 GCP A100 nodes every night. Each node contains a 40GB A100 Nvidia GPU and a 6-core 2.2GHz Intel Xeon CPU. The corresponding CI workflow file can be found here. How to read the dashboard?# The landing page shows tables for all three benchmark suites we measure, TorchBench, Huggingface, and TIMM, and graphs for one benchmark suite with the default setting. For example, the default graphs currently show the AMP training performance trend in the past 7 days for TorchBench. Droplists on the top of that page can be selected to view tables and graphs with different options. In addition to the pass rate, there are 3 key performance metrics reported there: Geometric mean speedup, Mean compilation time, and Peak memory footprint compression ratio. Both Geometric mean speedup and Peak memory footprint compression ratio are compared against the PyTorch eager performance, and the larger the better. Each individual performance number on those tables can be clicked, which will bring you to a view with detailed numbers for all the tests in that specific benchmark suite. What is measured on the dashboard?# All the dashboard tests are defined in this function. The exact test configurations are subject to change, but at the moment, we measure both inference and training performance with AMP precision on the three benchmark suites. We also measure different settings of TorchInductor, including default, with_cudagraphs (default + cudagraphs), and dynamic (default + dynamic_shapes). Can I check if my PR affects TorchInductor\u2019s performance on the dashboard before merging?# Individual dashboard runs can be triggered manually by clicking the Run workflow button here and submitting with your PR\u2019s branch selected. This will kick off a whole dashboard run with your PR\u2019s changes. Once it is done, you can check the results by selecting the corresponding branch name and commit ID on the performance dashboard UI. Be aware that this is an expensive CI run. With the limited resources, please use this functionality wisely. How can I run any performance test locally?# The exact command lines used during a complete dashboard run can be found in any recent CI run logs. The workflow page is a good place to look for logs from some of the recent runs. In those logs, you can search for lines like python benchmarks/dynamo/huggingface.py --performance --cold-start-latency --inference --amp --backend inductor --disable-cudagraphs --device cuda and run them locally if you have a GPU working with PyTorch 2.0. python benchmarks/dynamo/huggingface.py -h will give you a detailed explanation on options of the benchmarking script.",
+       "articleBody": "PyTorch 2.0 Performance Dashboard# Created On: May 04, 2023 | Last Updated On: Dec 30, 2026 Author: Bin Bao and Huy Do PyTorch 2.0\u2019s performance is tracked nightly on this dashboard. The performance collection runs on 12 GCP A100 nodes every night. Each node contains a 40GB A100 Nvidia GPU and a 6-core 2.2GHz Intel Xeon CPU. The corresponding CI workflow file can be found here. How to read the dashboard?# The landing page shows tables for all three benchmark suites we measure, TorchBench, Huggingface, and TIMM, and graphs for one benchmark suite with the default setting. For example, the default graphs currently show the AMP training performance trend in the past 7 days for TorchBench. Droplists on the top of that page can be selected to view tables and graphs with different options. In addition to the pass rate, there are 3 key performance metrics reported there: Geometric mean speedup, Mean compilation time, and Peak memory footprint compression ratio. Both Geometric mean speedup and Peak memory footprint compression ratio are compared against the PyTorch eager performance, and the larger the better. On CUDA and ROCm, the default, cpp_wrapper and deterministic_perf settings measure peak memory over one call after warmup, so it leaves out compilation. On those devices the aot_inductor number is the peak of compiling and loading the model and includes no inference call, and the remaining settings, dynamic among them, measure peak memory over compilation and warmup. Each individual performance number on those tables can be clicked, which will bring you to a view with detailed numbers for all the tests in that specific benchmark suite. What is measured on the dashboard?# All the dashboard tests are defined in this function. The exact test configurations are subject to change, but at the moment, we measure training performance with AMP precision and inference performance with bfloat16 precision (AMP on some CPU runners) on the three benchmark suites. We also measure different settings of TorchInductor, including default (without cudagraphs), with_cudagraphs (default + cudagraphs), dynamic (dynamic shapes, with cudagraphs where the device supports them), cpp_wrapper, deterministic_perf, and aot_inductor. Can I check if my PR affects TorchInductor\u2019s performance on the dashboard before merging?# Individual dashboard runs can be triggered manually by clicking the Run workflow button here and submitting with your PR\u2019s branch selected. This will kick off a whole dashboard run with your PR\u2019s changes. Once it is done, you can check the results by selecting the corresponding branch name and commit ID on the performance dashboard UI. Be aware that this is an expensive CI run. With the limited resources, please use this functionality wisely. How can I run any performance test locally?# The exact command lines used during a complete dashboard run can be found in any recent CI run logs. The workflow page is a good place to look for logs from some of the recent runs. In those logs, you can search for lines like python benchmarks/dynamo/huggingface.py --performance --cold-start-latency --inference --bfloat16 --backend inductor --disable-cudagraphs --use-warm-peak-memory --device cuda and run them locally if you have a GPU working with PyTorch 2.0. python benchmarks/dynamo/huggingface.py -h will give you a detailed explanation on options of the benchmarking script.",
        "author": {
          "@type": "Organization",
          "name": "PyTorch Contributors",
@@ -3844,7 +3850,7 @@ and run them locally if you have a GPU working with PyTorch 2.0.
          "@id": "/user_guide/torch_compiler/torch.compiler_performance_dashboard.html"
        },
        "datePublished": "May 04, 2023T00:00:00Z",
-       "dateModified": "Jul 13, 2026T00:00:00Z"
+       "dateModified": "Dec 30, 2026T00:00:00Z"
      }
  </script>
   <script>

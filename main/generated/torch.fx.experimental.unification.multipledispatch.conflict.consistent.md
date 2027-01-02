@@ -1,6 +1,6 @@
 # torch.fx.experimental.unification.multipledispatch.conflict.consistent
 
-torch.fx.experimental.unification.multipledispatch.conflict.consistent(*a*, *b*)[[source]](https://github.com/pytorch/pytorch/blob/3dc0b476454026dd52220ae691c48ecb2557bd96/torch/fx/experimental/unification/multipledispatch/conflict.py#L66)
+torch.fx.experimental.unification.multipledispatch.conflict.consistent(*a*, *b*)[[source]](https://github.com/pytorch/pytorch/blob/2732945ca229279061674d34b6baaa94db5c34c2/torch/fx/experimental/unification/multipledispatch/conflict.py#L66)
 
 It is possible for an argument list to satisfy both A and B
 

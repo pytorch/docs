@@ -1,12 +1,14 @@
 # torch.compiler.load_compiled_function
 
-torch.compiler.load_compiled_function(*file*, ***, *f_globals=None*, *external_data=None*)[[source]](https://github.com/pytorch/pytorch/blob/3dc0b476454026dd52220ae691c48ecb2557bd96/torch/compiler/__init__.py#L1044)
+torch.compiler.load_compiled_function(*file*, ***, *f_globals=None*, *external_data=None*)[[source]](https://github.com/pytorch/pytorch/blob/2732945ca229279061674d34b6baaa94db5c34c2/torch/compiler/__init__.py#L1044)
 
 Load an aot-compiled function from a file.
 
-Warning
-
-This API is currently experimental and subject to change.
+Deprecated since version 2.17: `load_compiled_function` and `torch.compile(...).aot_compile()` will be
+removed in 2.19. Use [`torch.compiler.precompile.capture()`](../torch.compiler_api.html#torch.compiler.precompile.capture) and
+[`torch.compiler.precompile.load()`](../torch.compiler_api.html#torch.compiler.precompile.load) instead (`torch.precompile` for
+short); [Migrating from aot_compile](../user_guide/torch_compiler/torch.compiler_precompile.html#torch-compiler-precompile-migrating) maps each call to its
+replacement.
 
 When `f_globals` is passed and a global is itself the source of a kept
 guard, the returned callable re-reads that global from it before every call,

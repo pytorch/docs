@@ -155,6 +155,25 @@ computations shift from FP16/BF16 BMM to FP32/TF32 BMM/Matmul.
 For scenarios where reduced-precision reductions are preferred for speed, they can be enabled
 with the following setting: `torch.backends.cuda.allow_fp16_bf16_reduction_math_sdp(True)`.
 
+## Denormal values in FP32 atomic additions on NVIDIA GPUs
+
+On NVIDIA GPUs, FP32 atomic additions flush denormal inputs and results to zero (see the
+PTX ISA documentation for `atom` and `red`). Operations that accumulate FP32 values with
+atomic additions therefore return zero where the exact result is a denormal number (smaller
+in magnitude than about 1.2e-38). FP64 atomic additions keep denormal values. Examples
+include [`torch.Tensor.index_add_()`](../generated/torch.Tensor.index_add_.html#torch.Tensor.index_add_), [`torch.Tensor.scatter_add_()`](../generated/torch.Tensor.scatter_add_.html#torch.Tensor.scatter_add_) and
+[`torch.Tensor.scatter_reduce_()`](../generated/torch.Tensor.scatter_reduce_.html#torch.Tensor.scatter_reduce_) with `reduce="sum"`. With
+[`torch.use_deterministic_algorithms()`](../generated/torch.use_deterministic_algorithms.html#torch.use_deterministic_algorithms) enabled, these use non-atomic implementations and keep
+denormal values.
+
+The FlashAttention backend of [`torch.nn.functional.scaled_dot_product_attention()`](../generated/torch.nn.functional.scaled_dot_product_attention.html#torch.nn.functional.scaled_dot_product_attention) also
+accumulates the gradient with respect to the query in FP32 with atomic additions, including
+when deterministic algorithms are enabled, so denormal values of that gradient are flushed to
+zero. The gradients with respect to the key and value are not affected. This mainly matters
+for inputs with very small magnitudes, such as BF16 values near the smallest normal number;
+use the memory-efficient or math backend (via [`torch.nn.attention.sdpa_kernel()`](../generated/torch.nn.attention.sdpa_kernel.html#torch.nn.attention.sdpa_kernel))
+if such gradients must be preserved.
+
 ## Reduced Precision FP16 and BF16 GEMMs and Convolutions on AMD Instinct MI200 devices
 
 On AMD Instinct MI200 GPUs, the FP16 and BF16 V_DOT2 and MFMA matrix instructions flush

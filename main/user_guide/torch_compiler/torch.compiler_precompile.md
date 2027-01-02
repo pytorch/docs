@@ -1,10 +1,5 @@
 # Ahead-of-Time Compilation with torch.precompile
 
-Warning
-
-`torch.precompile` is a prototype API. Its signatures, error types and artifact
-format may change between releases without a deprecation cycle.
-
 `torch.precompile` compiles a function ahead of time. One process captures the
 function while it runs and writes the compiled result to two files. Another
 process loads those files and runs the function without compiling anything.
@@ -280,9 +275,10 @@ Python job.
 
 ## Migrating from `aot_compile`
 
-This table maps each call of the
-[torch.compile(...).aot_compile()](torch.compiler_aot_compile.html#torch-compiler-aot-compile) API to its
-`torch.precompile` counterpart.
+`torch.precompile` replaces the
+[torch.compile(...).aot_compile()](torch.compiler_aot_compile.html#torch-compiler-aot-compile) API, which is
+deprecated since PyTorch 2.17 and will be removed in 2.19. This table maps each
+call of that API to its `torch.precompile` counterpart.
 
 | With `aot_compile` | With `torch.precompile` |
 | --- | --- |

@@ -1,6 +1,6 @@
 # torch.xpu.memory.caching_allocator_alloc
 
-torch.xpu.memory.caching_allocator_alloc(*size*, *device=None*, *stream=None*)[[source]](https://github.com/pytorch/pytorch/blob/3dc0b476454026dd52220ae691c48ecb2557bd96/torch/xpu/memory.py#L39)
+torch.xpu.memory.caching_allocator_alloc(*size*, *device=None*, *stream=None*)[[source]](https://github.com/pytorch/pytorch/blob/2732945ca229279061674d34b6baaa94db5c34c2/torch/xpu/memory.py#L39)
 
 Perform a memory allocation using the XPU memory allocator.
 

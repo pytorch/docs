@@ -1,6 +1,6 @@
 # torch.fx.experimental.meta_tracer.torch_abs_override
 
-torch.fx.experimental.meta_tracer.torch_abs_override(*input*, ***, *out=None*)[[source]](https://github.com/pytorch/pytorch/blob/3dc0b476454026dd52220ae691c48ecb2557bd96/torch/fx/experimental/meta_tracer.py#L68)
+torch.fx.experimental.meta_tracer.torch_abs_override(*input*, ***, *out=None*)[[source]](https://github.com/pytorch/pytorch/blob/2732945ca229279061674d34b6baaa94db5c34c2/torch/fx/experimental/meta_tracer.py#L68)
 
 Return type:
 

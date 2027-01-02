@@ -1,6 +1,6 @@
 # torch.mps.is_initialized
 
-torch.mps.is_initialized()[[source]](https://github.com/pytorch/pytorch/blob/3dc0b476454026dd52220ae691c48ecb2557bd96/torch/mps/__init__.py#L29)
+torch.mps.is_initialized()[[source]](https://github.com/pytorch/pytorch/blob/2732945ca229279061674d34b6baaa94db5c34c2/torch/mps/__init__.py#L29)
 
 Return whether the MPS backend is initialized in this process.
 

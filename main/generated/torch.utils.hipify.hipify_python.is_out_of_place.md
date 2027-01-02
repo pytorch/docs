@@ -1,6 +1,6 @@
 # torch.utils.hipify.hipify_python.is_out_of_place
 
-torch.utils.hipify.hipify_python.is_out_of_place(*rel_filepath*)[[source]](https://github.com/pytorch/pytorch/blob/3dc0b476454026dd52220ae691c48ecb2557bd96/torch/utils/hipify/hipify_python.py#L611)
+torch.utils.hipify.hipify_python.is_out_of_place(*rel_filepath*)[[source]](https://github.com/pytorch/pytorch/blob/2732945ca229279061674d34b6baaa94db5c34c2/torch/utils/hipify/hipify_python.py#L611)
 
 Return type:
 

@@ -1,6 +1,6 @@
 # torch.accelerator.memory.ipc_collect
 
-torch.accelerator.memory.ipc_collect()[[source]](https://github.com/pytorch/pytorch/blob/3dc0b476454026dd52220ae691c48ecb2557bd96/torch/accelerator/memory.py#L349)
+torch.accelerator.memory.ipc_collect()[[source]](https://github.com/pytorch/pytorch/blob/2732945ca229279061674d34b6baaa94db5c34c2/torch/accelerator/memory.py#L349)
 
 Force collect [accelerator](../torch.html#accelerators) device memory released by IPC (Inter Process Communication).
 
